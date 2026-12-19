@@ -29,13 +29,17 @@ namespace CercleRoyalEscrimeTournaisien.Models
         { 
             get
             {
-                string guid =  ListTireurs.Max(x => x.Key.ToString());
+                BaseDeDonnéesMapper baseDeDonnéesMapper = new BaseDeDonnéesMapper();
+                List<TableListeTireursData> tableTireurs = baseDeDonnéesMapper.GetTableListeTireursData(ServerTmp, period2026_2027, false);
+                IDictionary<Guid, string>  ListTireursTmp = tableTireurs.ToDictionary(g => new Guid(g.GuidTireur), g => g.Prenom + " " + g.Nom);
+
+
+                string guid = ListTireursTmp.Max(x => x.Key.ToString());
                 string hex = guid.Replace("-", "");
 
                 // convertir en entier 128 bits
                 System.Numerics.BigInteger value = System.Numerics.BigInteger.Parse("0" + hex, System.Globalization.NumberStyles.HexNumber);
 
-                // +1
                 value += 1;
                 string newHex = value.ToString("x").PadLeft(32, '0');
 
@@ -44,9 +48,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
                     newHex.Substring(8, 4) + "-" +
                     newHex.Substring(12, 4) + "-" +
                     newHex.Substring(16, 4) + "-" +
-                    newHex.Substring(20);
-
-                
+                    newHex.Substring(20);                
 
                 return newGuidGenerated;
             } 
@@ -162,7 +164,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
             get
             {
                 BaseDeDonnéesMapper baseDeDonnéesMapper = new BaseDeDonnéesMapper();
-                List<TableListeTireursData> tableTireurs = baseDeDonnéesMapper.GetTableListeTireursData(ServerTmp, period2026_2027);
+                List<TableListeTireursData> tableTireurs = baseDeDonnéesMapper.GetTableListeTireursData(ServerTmp, period2026_2027, true);
                 return tableTireurs.ToDictionary(g => new Guid(g.GuidTireur), g => g.Prenom + " " + g.Nom);
             }
         }
@@ -186,7 +188,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
             get
             {
                 BaseDeDonnéesMapper baseDeDonnéesMapper = new BaseDeDonnéesMapper();
-                List<TableListeTireursData> tableTireurs = baseDeDonnéesMapper.GetTableListeTireursData(ServerTmp, period2026_2027);
+                List<TableListeTireursData> tableTireurs = baseDeDonnéesMapper.GetTableListeTireursData(ServerTmp, period2026_2027, true);
                return tableTireurs.Where(x=>x.GuidTireur != "239ED9DA-CB35-4E54-9610-CC872D07F90E").OrderBy(x=>x.Prenom).ToDictionary(
                         x => x.GuidTireur,
                         x => new ClassPresence
@@ -207,7 +209,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
                 }
 
                 BaseDeDonnéesMapper baseDeDonnéesMapper = new BaseDeDonnéesMapper();
-                List<TableListeTireursData> tableTireurs = baseDeDonnéesMapper.GetTableListeTireursData(ServerTmp, period2026_2027);
+                List<TableListeTireursData> tableTireurs = baseDeDonnéesMapper.GetTableListeTireursData(ServerTmp, period2026_2027, true);
 
                 List<TableDesLecons> tableDesLecons = baseDeDonnéesMapper.GetTableDesLecons(ArmeSelected, ServerTmp, period2026_2027);
 
@@ -244,7 +246,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
             get
             {
                 BaseDeDonnéesMapper baseDeDonnéesMapper = new BaseDeDonnéesMapper();
-                return baseDeDonnéesMapper.GetTableListeTireursData(ServerTmp, period2026_2027);
+                return baseDeDonnéesMapper.GetTableListeTireursData(ServerTmp, period2026_2027, true);
             } 
         }
         public string ScoreTireur1 { get; set; }
@@ -725,7 +727,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
             AgesList = new List<ClassAge>() { };
 
             BaseDeDonnéesMapper baseDeDonnéesMapper = new BaseDeDonnéesMapper();
-            List<TableListeTireursData> tableTireurs = baseDeDonnéesMapper.GetTableListeTireursData(ServerTmp, period2026_2027);
+            List<TableListeTireursData> tableTireurs = baseDeDonnéesMapper.GetTableListeTireursData(ServerTmp, period2026_2027, true);
 
             foreach (var tireur in tableTireurs)
             {

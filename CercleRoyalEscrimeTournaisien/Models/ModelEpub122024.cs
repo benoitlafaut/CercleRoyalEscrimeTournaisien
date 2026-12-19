@@ -80,6 +80,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
             }
         }
         public string TimeArretAutomatique { get; set; }
+        public string Rate { get; set; } = "0.7";
         public List<EnumLanguageItem> CheckBoxLanguageItemsForLanguageDefault 
         { 
             get

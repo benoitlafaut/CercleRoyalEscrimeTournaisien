@@ -7,7 +7,6 @@ using System.IO;
 using System.Linq;
 using System.Runtime.Serialization.Formatters.Binary;
 using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 using System.Web.Mvc;
 using System.Web.UI;
 
@@ -72,7 +71,7 @@ namespace CercleRoyalEscrimeTournaisien
         }
 
         [HttpPost]
-        public async Task<ActionResult> stockerCurrentRowInDB(string currentRow, string fileNameBook)
+        public ActionResult StockerCurrentRowInDB(string currentRow, string fileNameBook)
         {
             UpdateInDBForNumberOfPage(fileNameBook, currentRow);
 
@@ -122,6 +121,10 @@ namespace CercleRoyalEscrimeTournaisien
 
             return isMobileDeviceDetected;
         }
+
+
+
+        #region private methods
         private void UpdateInDBForNumberOfPage(string fileNameBook, string currentPage)
         {
             var path = Server.MapPath("/App_Data/francais.accdb");
@@ -143,7 +146,6 @@ namespace CercleRoyalEscrimeTournaisien
             }
 
             string mySelectQuery = "INSERT INTO TableListBooks (NameOfBook, Page) Values ('" + fileNameBook + "'," + currentPage + ")";
-            //string mySelectQuery = "UPDATE TableListBooks SET Page = '" + currentPage + "' where NameOfBook = '" + fileNameBook + "'";
             OleDbConnection myConnection = new OleDbConnection(ConnectionString);
 
             OleDbCommand myCommand = new OleDbCommand(mySelectQuery, myConnection);
@@ -153,7 +155,6 @@ namespace CercleRoyalEscrimeTournaisien
             OleDbDataReader myReader = myCommand.ExecuteReader(CommandBehavior.CloseConnection);
             myCommand.Connection.Close();
         }
-
         private ClassNumberOfPage CheckInDBForNumberOfPage(string titreBook)
         {
             titreBook = Regex.Replace(titreBook, @"[àâäéèêëîïôöùûüçÀÂÄÉÈÊËÎÏÔÖÙÛÜÇ']", " ");
@@ -161,14 +162,14 @@ namespace CercleRoyalEscrimeTournaisien
             var path = Server.MapPath("/App_Data/francais.accdb");
             string ConnectionString = "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" + path + ";Persist Security Info=True";
 
-            string mySelectQuery = " SELECT * FROM TableListBooks where NameOfBook = ?";           
+            string mySelectQuery = " SELECT * FROM TableListBooks where NameOfBook = ?";
 
             using (var conn = new OleDbConnection(ConnectionString))
             {
                 conn.Open();
                 using (var cmd = new OleDbCommand(mySelectQuery, conn))
                 {
-                    cmd.Parameters.AddWithValue("?", titreBook );
+                    cmd.Parameters.AddWithValue("?", titreBook);
 
                     using (var reader = cmd.ExecuteReader())
                     {
@@ -216,8 +217,6 @@ namespace CercleRoyalEscrimeTournaisien
             OleDbDataReader myReader = myCommand.ExecuteReader(CommandBehavior.CloseConnection);
             myCommand.Connection.Close();
         }
-
-        #region renderRazorView
         private T GetValue<T>(string key)
         {
             string value = (string)System.Web.HttpContext.Current.Session[key];
@@ -249,56 +248,13 @@ namespace CercleRoyalEscrimeTournaisien
                 return Convert.ToBase64String(stream.ToArray());
             }
         }
-        private string RenderRazorViewToString(string viewName, object model)
-        {
-            return RenderRazorViewToString(viewName, model, string.Empty);
-        }
+       
         private string ChangeCharactesr(string result)
         {
             return result.Replace("— ", "").Replace("- ", "").Replace("&rsquo;", "'").Replace("&nbsp;", "").Replace("&mdash;", "").Replace("&ndash;", "");
-        }
+        }       
 
-        private string RenderRazorViewToString(string viewName, object model, string Prefix)
-        {
-            var viewDataForPrefix = new ViewDataDictionary
-            {
-                TemplateInfo = new TemplateInfo { HtmlFieldPrefix = Prefix }
-            };
-            return RenderRazorViewToString(viewName, model, viewDataForPrefix);
-        }
-        private string RenderRazorViewToString(string viewName, object model, ViewDataDictionary ViewdataDictionary)
-        {
-            ViewData = ViewdataDictionary;
-            ViewData.Model = model;
-
-            using (var sw = new StringWriter())
-            {
-                var viewResult = ViewEngines.Engines.FindPartialView(ControllerContext, viewName);
-                var viewContext = new ViewContext(ControllerContext, viewResult.View, ViewData, TempData, sw);
-                viewResult.View.Render(viewContext, sw);
-                viewResult.ViewEngine.ReleaseView(ControllerContext, viewResult.View);
-                return sw.GetStringBuilder().ToString();
-            }
-        }
-
-        [HttpPost]
-        public async Task<ActionResult> AddNewsletterInDB(string newsletter)
-        {
-            var path = Server.MapPath("/App_Data/francais.accdb");
-            string ConnectionString = "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" + path + ";Persist Security Info=True";
-
-            string mySelectQuery = "INSERT INTO TableNewsletter (NewsletterEmail) Values ('" + newsletter + "')";
-            OleDbConnection myConnection = new OleDbConnection(ConnectionString);
-
-            OleDbCommand myCommand = new OleDbCommand(mySelectQuery, myConnection);
-
-            myCommand.Connection.Open();
-
-            OleDbDataReader myReader = myCommand.ExecuteReader(CommandBehavior.CloseConnection);
-            myCommand.Connection.Close();
-
-            return Json(new { success = true }, JsonRequestBehavior.AllowGet);
-        }
+       
         #endregion
     }
 }

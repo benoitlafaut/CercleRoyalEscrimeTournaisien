@@ -10,12 +10,16 @@ namespace CercleRoyalEscrimeTournaisien.Mappers
     public class BaseDeDonnéesMapper
     {     
 
-        public List<TableListeTireursData> GetTableListeTireursData(HttpServerUtilityBase serverTmp, string période)
+        public List<TableListeTireursData> GetTableListeTireursData(HttpServerUtilityBase serverTmp, string période, bool hasRemoveAllTireursWithDateFinFilled)
         {
             List<TableListeTireursData> tireursDataList = this.GetValueStartsWith<List<TableListeTireursData>>("ChargerTableListeTireursDataSession");
-            if (tireursDataList != null)
+
+            if (hasRemoveAllTireursWithDateFinFilled) 
             {
-                return tireursDataList;
+                if (tireursDataList != null)
+                {
+                    return tireursDataList;
+                } 
             }
 
             tireursDataList = new List<TableListeTireursData>() { };
@@ -91,8 +95,11 @@ namespace CercleRoyalEscrimeTournaisien.Mappers
                     }
                 }
             }
-            
-            tireursDataList.RemoveAll(x => !string.IsNullOrEmpty(x.DateFinDEscrime));
+
+            if (hasRemoveAllTireursWithDateFinFilled)
+            {
+                tireursDataList.RemoveAll(x => !string.IsNullOrEmpty(x.DateFinDEscrime));
+            }
 
             System.Web.HttpContext.Current.Session.Add("ChargerTableListeTireursDataSession", tireursDataList.OrderBy(t => t.Prenom).ToList());
 

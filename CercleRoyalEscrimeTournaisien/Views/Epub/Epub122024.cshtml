@@ -84,7 +84,10 @@
 <script>
 
     $(".glyphicon-plus").click(function (e) {
-        ExpandCollapseNew(e);
+        if (e.target.className != "ClassRate" && e.target.className != "ClassRateDiv" )
+        { 
+            ExpandCollapseNew(e);
+        }
     });
 
     function ExpandCollapseNew(element) {

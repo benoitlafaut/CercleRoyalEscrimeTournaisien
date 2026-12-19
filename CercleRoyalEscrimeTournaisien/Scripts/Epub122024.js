@@ -25,6 +25,12 @@ $(document).ready(function () {
         ChangeDirection(direction);
     });
 
+    
+    document.getElementById('buttonRate').addEventListener('click', function (e) {
+        e.stopPropagation();
+        $('.ClassIconMobile.glyphicon-minus').click();
+    });
+
     if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
         $(".separatorMarge").addClass("MargeMobile");
         $(".imgGsm").addClass('zoomImgForMobile');
@@ -224,7 +230,7 @@ function ListenSentence(element, isContinue) {
         onerror: function (e) {
             alert(e);
         },
-        rate: 0.7
+        rate: $("#Rate").val()
     });
 }
 
@@ -437,7 +443,7 @@ function ChargerEpub(currentRow) {
         $("#inputRangeSpan").text(currentRow + '/' + $("#RowsToReadCount").val());
         wheelLoad();
         $("#inputRange").val(currentRow);
-        stockerCurrentRowInDB();
+        StockerCurrentRowInDB();
     }
     else {
         let allfilesSelect = $("#inputFile").get(0).files;
@@ -483,11 +489,11 @@ function ChargerEpub(currentRow) {
     }
 }
 
-function stockerCurrentRowInDB()
+function StockerCurrentRowInDB()
 {
     $.ajax({
         type: "POST",
-        url: "/Epub/stockerCurrentRowInDB",
+        url: "/Epub/StockerCurrentRowInDB",
         data: { currentRow: $("#CurrentStep").val(), fileNameBook: $("#FileNameBook").val() },
         success: function (result) {            
         }
@@ -514,7 +520,7 @@ function FillTable() {
         if (className != "fra" && $('.ClassSecondCheckboxNearFlag[value="fra"]').is(':checked')) {
             let text_fra_Id = 'row_fra' + i.toString();
             TranslateOtherLanguageThanFrench(row, 'fra', text_fra_Id, className);
-            html += "<li class='ClassToListen ClassDecalerParRapportLangueBegin ClassCountry_fra" + "' onclick=PlayText(this)><span id='" + text_fra_Id + "'>"  + "</span></li>";
+            html += "<li class='ClassToListen ClassDecalerParRapportLangueBegin ClassCountry_fra" + "' onclick=PlayText(this)><span id='" + text_fra_Id + "'>" + "</span></li>";
         }
 
         if (className != "dut" && $('.ClassSecondCheckboxNearFlag[value="dut"]').is(':checked')) {
@@ -545,7 +551,9 @@ function FillTable() {
             let text_ita_Id = 'row_ita' + i.toString();
             TranslateOtherLanguageThanFrench(row, 'ita', text_ita_Id, className);
             html += "<li class='ClassToListen ClassDecalerParRapportLangueBegin ClassCountry_ita" + "' onclick=PlayText(this)><span id='" + text_ita_Id + "'>" + "</span></li>";
-        }     
+        }
+
+        html += "<hr class='ClassHREpub'>";
     }
 
     html += "</ul>";
@@ -581,8 +589,6 @@ function PlayText(element) {
 
     if ($(".ClassColorLectureCurrent").length > 0)
     {
-        //var positionLectureCurrent = $(".ClassColorLectureCurrent").position().top - 30;
-        //$("#tableBody").scrollTop(positionLectureCurrent);
         $(".ClassColorLectureCurrent")[0].scrollIntoView({
             behavior: "smooth",
             block: "center"
@@ -594,7 +600,7 @@ function PlayText(element) {
             $('.ClassColorLectureCurrent').removeClass('ClassColorLectureCurrent');
             $(element).removeClass('ClassToListen');
         },
-        rate: 0.7
+        rate: $("#Rate").val()
     });
 }
 
@@ -607,9 +613,7 @@ function GetDeductLanguageBegin(element) {
     return classOfElement;
 }
 
-function GetClassLanguageBegin() {
-    return "play" + $(".ClassSecondCheckboxNearFlag:checked").val();
-}
+
 
 function ListenSentence(i, language) {
     $("#tdInTable_" + i + "_").css('color', 'blue');
@@ -618,6 +622,6 @@ function ListenSentence(i, language) {
         onend: function () {
             $("#tdInTable_" + i + "_").css('color', 'black');
         },
-        rate: 0.7
+        rate: $("#Rate").val()
     });
 }

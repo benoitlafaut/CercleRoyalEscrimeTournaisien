@@ -528,43 +528,7 @@ namespace CercleRoyalEscrimeTournaisien
             return Json(new { modelViewEpubFile = RenderRazorViewToString("ScreenPDFPage", modelViewEpubFile) }, JsonRequestBehavior.AllowGet);
         }
 
-        [HttpGet]
-        public JsonResult GetUrlForBD(string NomBDSelected, int BookIndexSelected)
-        {
-            BookIndexSelected -=1 ;
-
-            ModelViewEpubFile modelViewEpubFile = new ModelViewEpubFile
-            {
-                NomBD = NomBDSelected
-            };
-            List<ModelViewBook> searchResponse = this.GetValueStartsWith<List<ModelViewBook>>("NewBooksListSelect_" + NomBDSelected);
-            modelViewEpubFile.NewBooksListSelect.AddRange(searchResponse);
-            string urlBD = searchResponse[Convert.ToInt32(BookIndexSelected)].Url;
-
-            modelViewEpubFile.BookSelected= urlBD;
-
-            string result = string.Empty;
-            WebRequest wrGETURL;
-            wrGETURL = WebRequest.Create(urlBD);
-            wrGETURL.Proxy = WebProxy.GetDefaultProxy();
-
-            using (var stream = wrGETURL.GetResponse().GetResponseStream())
-            using (var reader = new StreamReader(stream, Encoding.UTF8))
-            {
-                result = reader.ReadToEnd();
-            }
-
-            HtmlAgilityPack.HtmlDocument doc = new HtmlAgilityPack.HtmlDocument();
-            doc.Load(new StringReader(result));
-
-            string[] separatingStrings = { "docUrl", "docBuyLink" };
-            string[] words = result.Split(separatingStrings, System.StringSplitOptions.RemoveEmptyEntries);
-            string[] words2 = words[1].Split(Convert.ToChar(34));
-            var urlNew = words2[2].Replace("\\", "").Replace(":\"", "");
-
-
-            return Json(new { urlNew, modelViewEpubFile = RenderRazorViewToString("ScreenPDFPage", modelViewEpubFile) }, JsonRequestBehavior.AllowGet);
-        }
+        
 
         [HttpPost]
         [AllowAnonymous]

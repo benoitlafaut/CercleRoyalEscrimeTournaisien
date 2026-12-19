@@ -55,7 +55,7 @@
         });
 
         $(document).click(function (e) {
-            if (e.target.className != 'ClassWord') {
+            if (e.target.className != 'ClassWord' && e.target.className != 'ClassRate') {
                 if (!$(e.target).closest(".modal-content").length) {
                     var modal = document.getElementById("myModalTraductionPopup");
                     modal.style.display = "none";

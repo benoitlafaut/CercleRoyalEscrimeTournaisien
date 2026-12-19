@@ -158,7 +158,7 @@ namespace WebApplication1.Models
         {
             string period2026_2027 = "2026-2027";
             BaseDeDonnéesMapper baseDeDonnéesMapper = new BaseDeDonnéesMapper();
-            List<TableListeTireursData> tableTireurs = baseDeDonnéesMapper.GetTableListeTireursData(ServerTmp, period2026_2027);
+            List<TableListeTireursData> tableTireurs = baseDeDonnéesMapper.GetTableListeTireursData(ServerTmp, period2026_2027, true);
 
             foreach (TableListeTireursData tireurData in tableTireurs)
             {

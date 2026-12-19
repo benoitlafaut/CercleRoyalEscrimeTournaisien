@@ -1117,24 +1117,7 @@ namespace CercleRoyalEscrimeTournaisien
             }
         }
 
-        [HttpPost]
-        public async Task<ActionResult> AddNewsletterInDB(string newsletter)
-        {
-            var path = Server.MapPath("/App_Data/francais.accdb");
-            string ConnectionString = "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" + path + ";Persist Security Info=True";
-
-            string mySelectQuery = "INSERT INTO TableNewsletter (NewsletterEmail) Values ('" + newsletter + "')";
-            OleDbConnection myConnection = new OleDbConnection(ConnectionString);
-
-            OleDbCommand myCommand = new OleDbCommand(mySelectQuery, myConnection);
-
-            myCommand.Connection.Open();
-
-            OleDbDataReader myReader = myCommand.ExecuteReader(CommandBehavior.CloseConnection);
-            myCommand.Connection.Close();
-
-            return Json(new { success = true }, JsonRequestBehavior.AllowGet);
-        }
+       
         #endregion
     }
 

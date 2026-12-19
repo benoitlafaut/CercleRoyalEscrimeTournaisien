@@ -399,7 +399,7 @@ namespace WebApplication1.Models
         {
             List<MembreData> membres = new List<MembreData>() { };
             BaseDeDonnéesMapper baseDeDonnéesMapper = new BaseDeDonnéesMapper();
-            List<TableListeTireursData> tireursDataList = baseDeDonnéesMapper.GetTableListeTireursData(serverTmp, period2026_2027);
+            List<TableListeTireursData> tireursDataList = baseDeDonnéesMapper.GetTableListeTireursData(serverTmp, period2026_2027, true);
 
             foreach (TableListeTireursData tableListeTireursData  in tireursDataList)
             {

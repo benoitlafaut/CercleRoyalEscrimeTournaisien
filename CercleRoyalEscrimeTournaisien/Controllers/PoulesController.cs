@@ -584,7 +584,7 @@ namespace CercleRoyalEscrimeTournaisien
             PoulesViewModel poulesViewModel = new PoulesViewModel(Server);
 
             BaseDeDonnéesMapper baseDeDonnéesMapper = new BaseDeDonnéesMapper();
-            List<TableListeTireursData> tableTireurs = baseDeDonnéesMapper.GetTableListeTireursData(Server, period2026_2027);
+            List<TableListeTireursData> tableTireurs = baseDeDonnéesMapper.GetTableListeTireursData(Server, period2026_2027,true);
 
             List<string> tireursList =  poulesViewModel.PoulesDuJourList.Select(x=>x.Tireur).ToList();
             List<string> guidTireurList = new List<string>() { };
@@ -1121,7 +1121,7 @@ namespace CercleRoyalEscrimeTournaisien
 
 
             BaseDeDonnéesMapper baseDeDonnéesMapper = new BaseDeDonnéesMapper();
-            List<TableListeTireursData> tableTireurs = baseDeDonnéesMapper.GetTableListeTireursData(Server, period2026_2027);
+            List<TableListeTireursData> tableTireurs = baseDeDonnéesMapper.GetTableListeTireursData(Server, period2026_2027,true);
             List<TableListeTireursData> tableTireursFiltered = tableTireurs.Where(x => tireurs.Contains(x.GuidTireur)).ToList();
 
             List<TableListeTireursData> tableTireursFilteredWithCategorieU11 = new List<TableListeTireursData>() { };
