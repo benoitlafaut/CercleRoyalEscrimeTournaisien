@@ -213,51 +213,10 @@ namespace CercleRoyalEscrimeTournaisien
         }
 
 
-        [HttpGet]
-        public JsonResult searchWorlds(string wordInputOne, string wordInputTwo)
-        {
-            ModelViewDico modelViewDico = new ModelViewDico();
-
-            if (wordInputOne.Length < 3)
-            {
-                return Json(new { modelViewDico = RenderRazorViewToString("Dico", modelViewDico) }, JsonRequestBehavior.AllowGet);
-            }
-
-            var path = Server.MapPath("/App_Data/francais.accdb");
-            string ConnectionString = "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" + path + ";Persist Security Info=True";
-
-            string mySelectQuery = " SELECT * FROM TTradFrancais where ftradFrancais like '%" + wordInputOne + "%'";
-
-            if (!string.IsNullOrEmpty(wordInputTwo))
-            {
-                mySelectQuery += "and ftradFrancais like '%" + wordInputTwo + "%'";
-            }
-
-            OleDbConnection myConnection = new OleDbConnection(ConnectionString);
-
-            OleDbCommand myCommand = new OleDbCommand(mySelectQuery, myConnection);
-
-            myCommand.Connection.Open();
-
-            OleDbDataReader myReader = myCommand.ExecuteReader(CommandBehavior.CloseConnection);
-
-            while (myReader.Read())
-            {
-                modelViewDico.WordsOutputList.Add(new classWord()
-                {
-                    Definition = (string)myReader["ftradFrancais"],
-                    Word = (string)myReader["fMotFrancais"]
-                });
-            }
-
-            modelViewDico.WordInputOne = wordInputOne;
-            modelViewDico.WordInputTwo = wordInputTwo;
-
-            return Json(new { modelViewDico = RenderRazorViewToString("Dico", modelViewDico) }, JsonRequestBehavior.AllowGet);
-        }
+        
 
         [HttpPost]
-        public JsonResult ChargerEpub(ModelViewEpubFile modelViewEpubFile, string IsToListenNew, int addLines)
+        public JsonResult ChargerEpub(ModelViewEpubFile modelViewEpubFile)
         {
             if (modelViewEpubFile.RowsEpub.Count == 0 && Request.Files.Count > 0)
             {
@@ -317,7 +276,7 @@ namespace CercleRoyalEscrimeTournaisien
                 .LastOrDefault(x => x.StartsWith(key));
 
             if (string.IsNullOrEmpty(lastSessionKey))
-                return default(T);
+                return default;
 
             return (T)Deserialize((string)System.Web.HttpContext.Current.Session[lastSessionKey]);
         }
@@ -530,28 +489,7 @@ namespace CercleRoyalEscrimeTournaisien
 
         
 
-        [HttpPost]
-        [AllowAnonymous]
-        [ValidateAntiForgeryToken]
-        public ActionResult LogOnAsync(ModelLogon model, string returnUrl)
-        {
-            ModelLogonValidator modelLogonValidator = new ModelLogonValidator();
-            ValidationResult validationResult = modelLogonValidator.Validate(model);
-
-            if (validationResult.IsValid)
-            {
-                return View("LogonSuccess", new EscrimeursListe(Server));
-            }
-            else
-            {
-                foreach (var error in validationResult.Errors)
-                {
-                    ModelState.AddModelError(error.PropertyName, error.ErrorMessage);
-                }
-                return View("Logon", model);
-            }
-
-        }
+      
 
       
     }

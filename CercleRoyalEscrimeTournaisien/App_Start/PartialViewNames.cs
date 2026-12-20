@@ -19,9 +19,9 @@
         public const string QuelquesSitesInteressants = "QuelquesSitesInteressants";
         public const string MainPage = "MainPage";
         public const string AdministrationPage_Presence = "AdministrationPage_Presence";
-        public const string NosCoursTireurSelectionnePointPositif = "NosCoursTireurSelectionnePointPositif";
-        public const string NosCoursTireurSelectionnePointNegatif = "NosCoursTireurSelectionnePointNegatif";
-        public const string NosCoursTireurSelectionnePointDAttentionPourTous = "NosCoursTireurSelectionnePointDAttentionPourTous";
+        //public const string NosCoursTireurSelectionnePointPositif = "NosCoursTireurSelectionnePointPositif";
+        //public const string NosCoursTireurSelectionnePointNegatif = "NosCoursTireurSelectionnePointNegatif";
+        //public const string NosCoursTireurSelectionnePointDAttentionPourTous = "NosCoursTireurSelectionnePointDAttentionPourTous";
         public const string Epub122024_Entete = "Epub122024_Entete";
         public const string Epub122024_Body = "Epub122024_Body";
         public const string NormesMatériel = "NormesMatériel";

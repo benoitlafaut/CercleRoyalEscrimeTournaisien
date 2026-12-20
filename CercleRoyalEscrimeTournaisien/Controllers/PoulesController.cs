@@ -360,7 +360,24 @@ namespace CercleRoyalEscrimeTournaisien
             return Json(new { ok = true, redirectUrl = Url.Action("AfficherLesPoules", "Poules") });
         }
 
-        
+        [OutputCache(Location = OutputCacheLocation.None, NoStore = true)]
+        [HttpGet]
+        public ActionResult GoToPouleForOneTireur(string guidTireur)
+        {
+            string period2026_2027 = "2026-2027";
+
+            BaseDeDonnéesMapper baseDeDonnéesMapper = new BaseDeDonnéesMapper();
+            List<TableListeTireursData> tableTireurs = baseDeDonnéesMapper.GetTableListeTireursData(Server, period2026_2027, true);
+            TableListeTireursData tireur = tableTireurs.FirstOrDefault(x => x.GuidTireur == guidTireur);
+
+            PoulesViewModel poulesViewModel = new PoulesViewModel(Server)
+            {
+                ScreenIndex = ClassEnumScreen.EnumScreen.AfficherLesDatesPrecedentes,
+                TireurSelected = tireur.GuidTireur
+            };
+
+            return View(Constantes.Poules, poulesViewModel);
+        }
 
         [OutputCache(Location = OutputCacheLocation.None, NoStore = true)]
         public ActionResult AfficherLesDatesPrecedentes()

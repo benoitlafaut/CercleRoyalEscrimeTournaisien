@@ -19,8 +19,10 @@ namespace CercleRoyalEscrimeTournaisien
         [OutputCache(Location = OutputCacheLocation.None, NoStore = true)]
         public ActionResult Epub122024()
         {
-            ModelEpub122024 modelEpub122024 = new ModelEpub122024();
-            modelEpub122024.IsMobileDeviceDetected = IsMobileDeviceDetected();
+            ModelEpub122024 modelEpub122024 = new ModelEpub122024
+            {
+                IsMobileDeviceDetected = IsMobileDeviceDetected()
+            };
             return View(Constantes.Epub122024, modelEpub122024);
         }
 
@@ -152,7 +154,7 @@ namespace CercleRoyalEscrimeTournaisien
 
             myCommand.Connection.Open();
 
-            OleDbDataReader myReader = myCommand.ExecuteReader(CommandBehavior.CloseConnection);
+            myCommand.ExecuteReader(CommandBehavior.CloseConnection);
             myCommand.Connection.Close();
         }
         private ClassNumberOfPage CheckInDBForNumberOfPage(string titreBook)
@@ -214,7 +216,7 @@ namespace CercleRoyalEscrimeTournaisien
 
             myCommand.Connection.Open();
 
-            OleDbDataReader myReader = myCommand.ExecuteReader(CommandBehavior.CloseConnection);
+            myCommand.ExecuteReader(CommandBehavior.CloseConnection);
             myCommand.Connection.Close();
         }
         private T GetValue<T>(string key)
@@ -224,7 +226,7 @@ namespace CercleRoyalEscrimeTournaisien
             if (value != null)
                 return (T)Deserialize(value);
             else
-                return default(T);
+                return default;
         }
         private static object Deserialize(string str)
         {

@@ -18,7 +18,7 @@ namespace CercleRoyalEscrimeTournaisien
         public string PartialViewToShow { get; set; }
         public string Titre { get; set; }
         public TypeArme Arme { get; set; }
-        public Tireur Tireur { get; set; }
+        public TableListeTireursData Tireur { get; set; }
         public List<RemarqueData> RemarquesData { get; set; }
     }
 

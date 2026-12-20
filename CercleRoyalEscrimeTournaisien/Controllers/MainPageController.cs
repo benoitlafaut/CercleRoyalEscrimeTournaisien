@@ -1,4 +1,5 @@
 ﻿using CercleRoyalEscrimeTournaisien.ClassPublic;
+using CercleRoyalEscrimeTournaisien.Mappers;
 using CercleRoyalEscrimeTournaisien.Models;
 using FluentValidation.Results;
 using OfficeOpenXml;
@@ -29,8 +30,10 @@ namespace CercleRoyalEscrimeTournaisien
         {
             System.Web.HttpContext.Current.Session.Add(Constantes.CurrentPage, Constantes.Serialize(Constantes.Video));
 
-            ModelMainPage mainPage = new ModelMainPage();
-            mainPage.HasPubAlreadyShowed = Models.MainModel.HasPubAlreadyShowed;
+            ModelMainPage mainPage = new ModelMainPage
+            {
+                HasPubAlreadyShowed = Models.MainModel.HasPubAlreadyShowed
+            };
 
             if (Models.MainModel.HasPubAlreadyShowed)
             {
@@ -54,7 +57,7 @@ namespace CercleRoyalEscrimeTournaisien
         [Route("NosCoursParTireurLogin")]
         public ActionResult NosCoursParTireurLogin()
         {
-            NosCoursParTireurLoginModel nosCoursParTireurLoginModel = new NosCoursParTireurLoginModel();
+            NosCoursParTireurLoginModel nosCoursParTireurLoginModel = new NosCoursParTireurLoginModel(Server);
             return View(nosCoursParTireurLoginModel);
         }
 
@@ -231,7 +234,8 @@ namespace CercleRoyalEscrimeTournaisien
         [OutputCache(Location = OutputCacheLocation.None, NoStore = true)]
         public ActionResult NosCoursTireurSelectionne()
         {
-            Tireur tireurSelectionne = this.GetValueStartsWith<Tireur>("tireurSelectionne");
+            TableListeTireursData tireurSelectionne = this.GetValueStartsWith<TableListeTireursData>("tireurSelectionne");
+            
             if (tireurSelectionne == null)
             {
                 return RedirectToAction("NosCoursParTireurLogin", "MainPage");
@@ -246,10 +250,10 @@ namespace CercleRoyalEscrimeTournaisien
             
             return View(Constantes.NosCoursTireurSelectionne, nosCoursTireurSelectionneModel);
         }
-
-        private void SauvegardeInDB(Tireur tireurSelectionne)
+        private void SauvegardeInDB(TableListeTireursData tireurSelectionne)
         {
-            try {
+            try
+            {
                 var path = Server.MapPath("/App_Data/tireursLog.accdb");
                 string ConnectionString = "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" + path + ";Persist Security Info=True";
                 OleDbConnection myConnection = new OleDbConnection(ConnectionString);
@@ -258,7 +262,7 @@ namespace CercleRoyalEscrimeTournaisien
                 using (OleDbCommand cmd = new OleDbCommand(query, myConnection))
                 {
                     myConnection.Open();
-                    cmd.Parameters.AddWithValue("TireurLoggé", tireurSelectionne.UserName);
+                    cmd.Parameters.AddWithValue("TireurLoggé", tireurSelectionne.Prenom + " " + tireurSelectionne.Nom);
                     cmd.Parameters.AddWithValue("DateLog", DateTime.Now.ToString("dd/MM/yyyy HH:mm"));
                     cmd.ExecuteNonQuery();
                 }
@@ -269,6 +273,7 @@ namespace CercleRoyalEscrimeTournaisien
             {
             }
         }
+
 
         private static object Deserialize(string str)
         {
@@ -285,7 +290,7 @@ namespace CercleRoyalEscrimeTournaisien
                 .LastOrDefault(x => x.StartsWith(key));
 
             if (string.IsNullOrEmpty(lastSessionKey))
-                return default(T);
+                return default;
 
             return (T)Deserialize((string)System.Web.HttpContext.Current.Session[lastSessionKey]);
         }
@@ -326,20 +331,25 @@ namespace CercleRoyalEscrimeTournaisien
         }
 
         [HttpPost]
-        public JsonResult NosCoursParTireurLoginButtonSuivant(TireurIndex userNameSelectionne, string passwordSelectionne)
+        public JsonResult NosCoursParTireurLoginButtonSuivant(string userNameSelectionne, string passwordSelectionne)
         {
-            NosCoursParTireurLoginModel nosCoursParTireurLoginModel = new NosCoursParTireurLoginModel() { };
+            string[] nomAndPrenom = userNameSelectionne.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
 
-            Tireur tireur = nosCoursParTireurLoginModel.Tireurs.FirstOrDefault(x => x.UserNameIndex == userNameSelectionne);
 
-            bool isSuccessful = CheckGuid(tireur, passwordSelectionne);
-# if DEBUG
-            //isSuccessful = true;
-#endif
-            System.Web.HttpContext.Current.Session.Add("tireurSelectionne", Serialize(new Tireur()));
+            string period2026_2027 = "2026-2027";
+
+            BaseDeDonnéesMapper baseDeDonnéesMapper = new BaseDeDonnéesMapper();
+            List<TableListeTireursData>  tireursData = baseDeDonnéesMapper.GetTableListeTireursData(Server, period2026_2027, true);
+
+            TableListeTireursData tireurData = tireursData.FirstOrDefault(x => x.Prenom == nomAndPrenom[0] && x.Nom == nomAndPrenom[1]);
+
+            bool isSuccessful = tireurData.GuidTireur == passwordSelectionne || passwordSelectionne == GuidConstantes.GuidAllAuthorisation.ToString().ToUpper(); 
+      
+            System.Web.HttpContext.Current.Session.Add("tireurSelectionne", Serialize(new TableListeTireursData()));
+            
             if (isSuccessful)
             {
-                System.Web.HttpContext.Current.Session.Add("tireurSelectionne", Serialize(tireur));
+                System.Web.HttpContext.Current.Session.Add("tireurSelectionne", Serialize(tireurData));
             }
 
             return Json(new { isSuccessful }, JsonRequestBehavior.AllowGet);
@@ -358,92 +368,7 @@ namespace CercleRoyalEscrimeTournaisien
             }
         }
 
-        private bool CheckGuid(Tireur tireur, string passwordSelectionne)
-        {
-            passwordSelectionne = passwordSelectionne.ToUpper();
-
-            if (passwordSelectionne == GuidConstantes.GuidAllAuthorisation.ToString().ToUpper()) { return true; }
-
-            switch (tireur.UserNameIndex)
-            {
-                case IndexTireurConstantes.TireurIndex.RémiSoyez:
-                    return passwordSelectionne == GuidConstantes.GuidRémiSoyez.ToString();
-                case IndexTireurConstantes.TireurIndex.ElodieMass:
-                    return passwordSelectionne.ToUpper() == GuidConstantes.GuidElodieMass.ToString().ToUpper();
-                case IndexTireurConstantes.TireurIndex.FélixTrannoy:
-                    return passwordSelectionne.ToUpper() == GuidConstantes.GuidFélixTrannoy.ToString().ToUpper();
-                case IndexTireurConstantes.TireurIndex.OscarDeblocq:
-                    return passwordSelectionne.ToUpper() == GuidConstantes.GuidOscarDeblocq.ToString().ToUpper();
-                case IndexTireurConstantes.TireurIndex.FabriceRazanajao:
-                    return passwordSelectionne.ToUpper() == GuidConstantes.GuidFabriceRazanajao.ToString().ToUpper();
-                case IndexTireurConstantes.TireurIndex.AbelMotte:
-                    return passwordSelectionne.ToUpper() == GuidConstantes.GuidAbelMotte.ToString().ToUpper();
-                case IndexTireurConstantes.TireurIndex.BaptisteMotte:
-                    return passwordSelectionne.ToUpper() == GuidConstantes.GuidBaptisteMotte.ToString().ToUpper();
-                case IndexTireurConstantes.TireurIndex.ArthurCouturiaux:
-                    return passwordSelectionne.ToUpper() == GuidConstantes.GuidArthurCouturiaux.ToString().ToUpper();
-                case IndexTireurConstantes.TireurIndex.JordanMestdagh:
-                    return passwordSelectionne.ToUpper() == GuidConstantes.GuidJordanMestdagh.ToString().ToUpper();
-                case IndexTireurConstantes.TireurIndex.MartinSiu:
-                    return passwordSelectionne.ToUpper() == GuidConstantes.GuidMartinSiu.ToString().ToUpper();
-                case IndexTireurConstantes.TireurIndex.RaedwaldVercouter:
-                    return passwordSelectionne.ToUpper() == GuidConstantes.GuidRaedwaldVercouter.ToString().ToUpper();
-                case IndexTireurConstantes.TireurIndex.AuroreCarlier:
-                    return passwordSelectionne.ToUpper() == GuidConstantes.GuidAuroreCarlier.ToString().ToUpper();
-                case IndexTireurConstantes.TireurIndex.AnaelleIvanov:
-                    return passwordSelectionne.ToUpper() == GuidConstantes.GuidAnaelleIvanov.ToString().ToUpper();
-                case IndexTireurConstantes.TireurIndex.LiliMestdag:
-                    return passwordSelectionne.ToUpper() == GuidConstantes.GuidLiliMestdag.ToString().ToUpper();
-                case IndexTireurConstantes.TireurIndex.MaeVantroyen:
-                    return passwordSelectionne.ToUpper() == GuidConstantes.GuidMaeVantroyen.ToString().ToUpper();
-                case IndexTireurConstantes.TireurIndex.AmadoSimon:
-                    return passwordSelectionne.ToUpper() == GuidConstantes.GuidAmadoSimon.ToString().ToUpper();
-                case IndexTireurConstantes.TireurIndex.RebeccaVandy:
-                    return passwordSelectionne.ToUpper() == GuidConstantes.GuidRebeccaVandy.ToString().ToUpper();
-                case IndexTireurConstantes.TireurIndex.EliotPunchoo:
-                    return passwordSelectionne.ToUpper() == GuidConstantes.GuidEliotPunchoo.ToString().ToUpper();
-                case IndexTireurConstantes.TireurIndex.NoelMarieDransart:
-                    return passwordSelectionne.ToUpper() == GuidConstantes.GuidNoelMarieDransart.ToString().ToUpper();
-                case IndexTireurConstantes.TireurIndex.NayaBeaucamp:
-                    return passwordSelectionne.ToUpper() == GuidConstantes.GuidNayaBeaucamp.ToString().ToUpper();
-                case IndexTireurConstantes.TireurIndex.BarnabéBeaucamp:
-                    return passwordSelectionne.ToUpper() == GuidConstantes.GuidBarnabéBeaucamp.ToString().ToUpper();
-                case IndexTireurConstantes.TireurIndex.RomainBracquart:
-                    return passwordSelectionne.ToUpper() == GuidConstantes.GuidRomainBracquart.ToString().ToUpper();
-                case IndexTireurConstantes.TireurIndex.BenedictCosentini:
-                    return passwordSelectionne.ToUpper() == GuidConstantes.GuidBenedictCosentini.ToString().ToUpper();
-                case IndexTireurConstantes.TireurIndex.ThéoCuchevalRasson:
-                    return passwordSelectionne.ToUpper() == GuidConstantes.GuidThéoCucheval_Rasson.ToString().ToUpper();
-                case IndexTireurConstantes.TireurIndex.JeanMarcCucheval:
-                    return passwordSelectionne.ToUpper() == GuidConstantes.GuidJeanMarcCucheval.ToString().ToUpper();
-                case IndexTireurConstantes.TireurIndex.OscarDucrot:
-                    return passwordSelectionne.ToUpper() == GuidConstantes.GuidOscarDucrot.ToString().ToUpper();
-                case IndexTireurConstantes.TireurIndex.AmelLawrizy:
-                    return passwordSelectionne.ToUpper() == GuidConstantes.GuidAmelLawrizy.ToString().ToUpper();
-                case IndexTireurConstantes.TireurIndex.GwendalLecomte:
-                    return passwordSelectionne.ToUpper() == GuidConstantes.GuidGwendalLecomte.ToString().ToUpper();
-                case IndexTireurConstantes.TireurIndex.SolalSchrouf:
-                    return passwordSelectionne.ToUpper() == GuidConstantes.GuidSolalSchrouf.ToString().ToUpper();
-                case IndexTireurConstantes.TireurIndex.LucasVerheye:
-                    return passwordSelectionne.ToUpper() == GuidConstantes.GuidLucasVerheye.ToString().ToUpper();
-                case IndexTireurConstantes.TireurIndex.SiméonTrovato:
-                    return passwordSelectionne.ToUpper() == GuidConstantes.GuidSiméonTrovato.ToString().ToUpper();
-                case IndexTireurConstantes.TireurIndex.GabrielSegard:
-                    return passwordSelectionne.ToUpper() == GuidConstantes.GuidGabrielSegard.ToString().ToUpper();
-                case IndexTireurConstantes.TireurIndex.EstebanDuthye:
-                    return passwordSelectionne.ToUpper() == GuidConstantes.GuidEstebanDuthye.ToString().ToUpper();
-                case IndexTireurConstantes.TireurIndex.FlorianBauffe:
-                    return passwordSelectionne.ToUpper() == GuidConstantes.GuidFlorianBauffe.ToString().ToUpper();
-                case IndexTireurConstantes.TireurIndex.MatthieuTanis:
-                    return passwordSelectionne.ToUpper() == GuidConstantes.GuidMatthieuTanis.ToString().ToUpper();
-                case IndexTireurConstantes.TireurIndex.EleonoraColpaert:
-                    return passwordSelectionne.ToUpper() == GuidConstantes.GuidEleonoraColpaert.ToString().ToUpper();
-                case IndexTireurConstantes.TireurIndex.MarcPersyn:
-                    return passwordSelectionne.ToUpper() == GuidConstantes.GuidMarcPersyn.ToString().ToUpper();
-                default:
-                    return false;
-            }
-        }
+        
 
         [HttpPost]
         public JsonResult ChargerEpubNew28012024()
@@ -464,45 +389,7 @@ namespace CercleRoyalEscrimeTournaisien
             return result.Replace("&rsquo;", "'").Replace("&nbsp;", "").Replace("&mdash;", "").Replace("&ndash;", "");
         }
 
-        [HttpGet]
-        public JsonResult searchWorlds(string wordInputOne)
-        {
-
-            wordInputOne = wordInputOne.Split('(')[0].Trim();
-
-            ModelViewDico modelViewDico = new ModelViewDico();
-
-            if (wordInputOne.Length < 3)
-            {
-                return Json(new { modelViewDico = RenderRazorViewToString("Dico", modelViewDico) }, JsonRequestBehavior.AllowGet);
-            }
-
-            var path = Server.MapPath("/App_Data/francais.accdb");
-            string ConnectionString = "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" + path + ";Persist Security Info=True";
-
-            string mySelectQuery = " SELECT * FROM TTradFrancais where ftradFrancais like '%" + wordInputOne + "%'";
-
-            OleDbConnection myConnection = new OleDbConnection(ConnectionString);
-
-            OleDbCommand myCommand = new OleDbCommand(mySelectQuery, myConnection);
-
-            myCommand.Connection.Open();
-
-            OleDbDataReader myReader = myCommand.ExecuteReader(CommandBehavior.CloseConnection);
-
-            while (myReader.Read())
-            {
-                modelViewDico.WordsOutputList.Add(new classWord()
-                {
-                    Definition = (string)myReader["ftradFrancais"],
-                    Word = (string)myReader["fMotFrancais"]
-                });
-            }
-
-            modelViewDico.WordInputOne = wordInputOne;
-
-            return Json(new { wordsOutputList = modelViewDico.WordsOutputList, modelViewDico = RenderRazorViewToString("Dico", modelViewDico) }, JsonRequestBehavior.AllowGet);
-        }
+       
 
         [HttpGet]
         public JsonResult GetAllUrls(ModelBDFile modelBDFile)
@@ -536,7 +423,7 @@ namespace CercleRoyalEscrimeTournaisien
         [HttpPost]
         [AllowAnonymous]
         [ValidateAntiForgeryToken]
-        public  ActionResult LogonControl(ModelLogon model, string returnUrl)
+        public  ActionResult LogonControl(ModelLogon model)
         {
             ModelLogonValidator modelLogonValidator = new ModelLogonValidator();
             ValidationResult validationResult = modelLogonValidator.Validate(model);
@@ -559,8 +446,10 @@ namespace CercleRoyalEscrimeTournaisien
         [HttpPost]
         public Task<ActionResult> TakeAccountTireursOK(string  isNotTakeAccountTireursOK, string period)
         {
-            EscrimeursListe escrimeursListe = new EscrimeursListe(Server, period);
-            escrimeursListe.IsNotTakeAccountTireursOK = isNotTakeAccountTireursOK == "true";
+            EscrimeursListe escrimeursListe = new EscrimeursListe(Server, period)
+            {
+                IsNotTakeAccountTireursOK = isNotTakeAccountTireursOK == "true"
+            };
             return Task.FromResult<ActionResult>(View("AdministrationPage", escrimeursListe));
         }
 
@@ -762,7 +651,7 @@ namespace CercleRoyalEscrimeTournaisien
         }
 
         [HttpGet]
-        public ActionResult DownloadButtonRapportAnnuel(string anneeSelectedInput, string type)
+        public ActionResult DownloadButtonRapportAnnuel(string anneeSelectedInput)
         {
             #region Get All rows with year input selected
             List<ClassExcelRow> excelRows = new List<ClassExcelRow>() { };
@@ -814,12 +703,12 @@ namespace CercleRoyalEscrimeTournaisien
             List<string> différentsPotsRecettes = recettes.GroupBy(x => x.Pots).SelectMany(g => g.Select(p => p.Pots)).Distinct().ToList();
 
             decimal totalDépenses = dépenses.Sum(x => Convert.ToDecimal(x.MontantNegatif));
-            totalDépenses = totalDépenses * -1;
+            totalDépenses *=  -1;
             decimal totalRecettes = recettes.Sum(x => Convert.ToDecimal(x.MontantPositif));
             decimal solde = totalRecettes - totalDépenses;
 
 
-            ExcelPackage.LicenseContext = OfficeOpenXml.LicenseContext.NonCommercial;
+            ExcelPackage.LicenseContext = LicenseContext.NonCommercial;
             var stream = new MemoryStream();
             var package = new ExcelPackage(stream);
             var workSheet = package.Workbook.Worksheets.Add("Rapport_" + DateTime.Now.ToString("ddMMyyyy"));

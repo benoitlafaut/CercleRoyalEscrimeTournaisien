@@ -1,5 +1,8 @@
-﻿namespace CercleRoyalEscrimeTournaisien
+﻿using System;
+
+namespace CercleRoyalEscrimeTournaisien
 {
+    [Serializable]
     public class TableListeTireursData
     {
         public string Periode { get; set; }
