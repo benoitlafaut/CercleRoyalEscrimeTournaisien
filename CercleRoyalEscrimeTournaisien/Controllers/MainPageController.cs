@@ -1,7 +1,11 @@
 ﻿using CercleRoyalEscrimeTournaisien.ClassPublic;
 using CercleRoyalEscrimeTournaisien.Mappers;
 using CercleRoyalEscrimeTournaisien.Models;
+using DocumentFormat.OpenXml.ExtendedProperties;
+using dotless.Core.Response;
 using FluentValidation.Results;
+using HtmlAgilityPack;
+using Microsoft.Playwright;
 using OfficeOpenXml;
 using OfficeOpenXml.Style;
 using System;
@@ -10,19 +14,24 @@ using System.Data;
 using System.Data.OleDb;
 using System.IO;
 using System.Linq;
+using System.Net;
+using System.Net.Http;
 using System.Runtime.Serialization.Formatters.Binary;
+using System.Text;
 using System.Threading.Tasks;
 using System.Web;
 using System.Web.Mvc;
 using System.Web.UI;
 using WebApplication1.Models;
 using static CercleRoyalEscrimeTournaisien.IndexTireurConstantes;
+using static Syncfusion.XlsIO.Parser.Biff_Records.ExternSheetRecord;
 
 namespace CercleRoyalEscrimeTournaisien
 {
     [RoutePrefix("MainPage")]
     public class MainPageController : Controller
     {
+        private static readonly HttpClient SharedClient = new HttpClient();
 
         [OutputCache(Location = OutputCacheLocation.None, NoStore = true)]
         [Route("Video")]
@@ -55,9 +64,20 @@ namespace CercleRoyalEscrimeTournaisien
 
         [OutputCache(Location = OutputCacheLocation.None, NoStore = true)]
         [Route("NosCoursParTireurLogin")]
-        public ActionResult NosCoursParTireurLogin()
+        public ActionResult NosCoursParTireurLogin(string index)
         {
             NosCoursParTireurLoginModel nosCoursParTireurLoginModel = new NosCoursParTireurLoginModel(Server);
+
+            if (!string.IsNullOrEmpty(index))
+            {
+                string period2026_2027 = "2026-2027";
+                BaseDeDonnéesMapper baseDeDonnéesMapper = new BaseDeDonnéesMapper();
+                List<TableListeTireursData> tableTireurs = baseDeDonnéesMapper.GetTableListeTireursData(Server, period2026_2027, true);
+                TableListeTireursData tireurSelectionne = tableTireurs.FirstOrDefault(x => x.Index.ToString() == index);
+                if (tireurSelectionne == null) { return View(nosCoursParTireurLoginModel); }
+                nosCoursParTireurLoginModel.UserNameSelectionne = tireurSelectionne.Prenom + " " + tireurSelectionne.Nom;
+            }
+            
             return View(nosCoursParTireurLoginModel);
         }
 
@@ -243,7 +263,7 @@ namespace CercleRoyalEscrimeTournaisien
 
             SauvegardeInDB(tireurSelectionne);
 
-            NosCoursTireurSelectionneModel nosCoursTireurSelectionneModel = new NosCoursTireurSelectionneModel() 
+            NosCoursTireurSelectionneModel nosCoursTireurSelectionneModel = new NosCoursTireurSelectionneModel(Server) 
             { 
                 TireurSelectionne = tireurSelectionne
             };            
@@ -464,7 +484,10 @@ namespace CercleRoyalEscrimeTournaisien
             return Task.FromResult<ActionResult>(View("AdministrationPage", escrimeursListe));
 
         }
+          
+       
 
+       
         [HttpGet]
         public Task<ActionResult> SwitchToDossierPhotos(Guid switchToDossierPhotosGuid)
         {

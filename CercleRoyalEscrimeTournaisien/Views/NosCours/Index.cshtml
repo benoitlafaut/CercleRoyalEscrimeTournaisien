@@ -1,0 +1,55 @@
+﻿@model CercleRoyalEscrimeTournaisien.Models.AddUrlToDBModel
+    
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" ></script>
+
+<div style="min-height: 25px; display: flex; align-items: center; gap: 5px;">
+    <span style="min-width:50px;">Sujet :</span>
+    @Html.TextBoxFor(x => x.Sujet, new { style = "width: 500px;" })
+</div>
+<div style="min-height: 25px; display: flex; align-items: center; gap: 5px;">
+    <span style="min-width:50px;">Url :</span>
+    @Html.TextBoxFor(x => x.Url1, new { style = "width: 500px;" })
+</div>
+
+<div style="min-height: 25px; display: flex; align-items: center; gap: 5px;">
+    <span style="min-width:50px;">Url :</span>
+    @Html.TextBoxFor(x => x.Url2, new { style = "width: 500px;" })
+</div>
+
+<div style="min-height: 25px; display: flex; align-items: center; gap: 5px;">
+    <span style="min-width:50px;">Date :</span>
+    @Html.TextBoxFor(m => m.Date, "{0:dd/MM/yyyy}", new { @class = "form-control", type = "date" })
+
+</div>
+
+<div style="min-height: 25px; display: flex; align-items: center; gap: 5px;">
+    <span style="min-width:225px;">Pour qui appartient cette vidéo ? </span>
+    @Html.DropDownListFor(model => model.ForWhoBelongVideoSelected, new SelectList(Model.ListDesTireursForNosCours, "Key", "Value", Model.ForWhoBelongVideoSelected), new { style = "width: 200px;", @class = "form-control", @onchange = "ChargerEpubChoisi()" })
+</div>
+
+<div style="min-height: 25px; display: flex; align-items: center; gap: 5px;">
+    <button class="btn btn-success" onclick="SaveUrl();" type="button">Sauvegarder</button>
+</div>
+
+<script>
+    function SaveUrl() {
+        $.ajax({
+            type: "POST",
+            contentType: 'application/json',
+            url: "/NosCours/SaveUrl",
+            data: JSON.stringify({
+                sujet: $("#Sujet").val(),
+                date: $("#Date").val(),
+                url1: $("#Url1").val(),
+                url2: $("#Url2").val(),
+                forWhoBelongVideoSelected: $("#ForWhoBelongVideoSelected").val()
+            }),
+            success: function (result) {
+                alert('Sauvegardé');
+                $("#Sujet").val('');
+                $("#Url1").val('');
+                $("#Url2").val('');
+            }
+        });
+    }
+</script>

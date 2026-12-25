@@ -42,6 +42,7 @@ namespace CercleRoyalEscrimeTournaisien.Mappers
                             {
                                 Periode = (string)reader["Periode"],
                                 GuidTireur = (string)reader["GuidTireur"],
+                                Index = (int)reader["index"],
                                 Prenom = (string)reader["Prenom"],
                                 Nom = (string)reader["Nom"],
                                 Birthdate = (string)reader["Birthdate"],

@@ -7,6 +7,7 @@ namespace CercleRoyalEscrimeTournaisien
     {
         public string Periode { get; set; }
         public string GuidTireur { get; set; }
+        public int Index { get; set; }
         public string Prenom { get; set; }
         public string Nom { get; set; }
         public string Birthdate { get; set; }

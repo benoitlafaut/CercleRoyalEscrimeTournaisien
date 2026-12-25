@@ -10,191 +10,56 @@
 
 @Html.AntiForgeryToken()
 
-<div style="text-align: right; display: flex;">
-    <table style=" width: 98%; text-align: left; ">
-        <tr>
-            <td style="width:36%">
-                Tireuse/tireur : @Model.TireurSelectionne.Prenom @Model.TireurSelectionne.Nom (né(e) en @Model.BirthDate - Catégorie : @Model.Categorie)
-            </td>
-            <td><a style="color: blue;  text-decoration: underline;" href="#" onclick="GoToPouleForOneTireur('@Model.TireurSelectionne.GuidTireur');">Poules</a></td>
-        </tr>
-    </table>
-
-    <i class="fa fa-bars fa-beat" onclick="ShowStartPage();" style="color: red; font-size: 30px; width: 2%;"></i>
+<div style="display: grid; grid-template-columns: 98.5% 1.5%; height: 2em; ">
+    <div>
+        Tireuse/tireur : @Model.TireurSelectionne.Prenom @Model.TireurSelectionne.Nom ( né(e) en @Model.BirthDate  -  @Model.Categorie  -  <a style="color: blue;  text-decoration: underline;" href="#" onclick="GoToPouleForOneTireur('@Model.TireurSelectionne.GuidTireur');">ses poules</a> )
+    </div>
+    <div>
+        <i class="fa fa-bars fa-beat" onclick="ShowStartPage();" style="color: red; font-size: 30px; "></i>
+    </div>
 </div>
 
-<input style="width:100px;height:40px;" type="button" value="open pdf " onclick="OpenAvi();" />
-
-
-@*<div style="font-size:16px;margin-bottom:5px;">
-
-    <table>
-        <tr>
-            <td style=" width: 14%; text-align: left;">Explication sur les couleurs:</td>
-            <td style=" width: 10%; text-align: center;">Tireuse/tireur : @Model.TireurSelectionne.Prenom @Model.TireurSelectionne.Nom (@Model.Categorie)</td>
-            <td style=" width: 23%; text-align: center;">Cliquer <a style="text-decoration:underline;" href="@urlCategorie" target="_blank">ici</a> pour avoir la liste des catégories de tous les tireurs du club</td>
-
-            <td style=" width: 13%; text-align: center;">
-                <div style="@stylePoules">
-                    <label>Poules terminées: </label>
-                    @Html.DropDownListFor(model => model.PouleSelectionnee, new SelectList(Model.PoulesFormatted, "Key", "Value", Model.PouleSelectionnee), new { @class = "form-control", @id = "DropDownListForPoules", @title = "Sélectionnez la poule pour la télécharger. Seul les poules complètes sont mises en ligne.", @style = "max-width:130px;" })
-                </div>
-
-            </td>
-        </tr>
-        <tr>
-            <td style=" width: 14%; text-align: left;color:blue;">La couleur bleue est une observation.</td>
-            <td style=" width: 10%; text-align: center;"><a style="text-decoration:underline;" href="@urlGestionPoules" target="_blank">Gestion des poules</a></td>
-            <td style=" width: 5%; text-align: center;"><a style="text-decoration:underline;" href="@urlGestionStatistiques" target="_blank">Statistiques</a></td>
-        </tr>
-        <tr>
-            <td style="color:green;">La couleur verte est un point positif.</td>
-        </tr>
-        <tr>
-            <td style="color:red;">La couleur rouge est à améliorer.</td>
-        </tr>
-    </table>
-
-    @foreach (var remarqueParDateNewLook in Model.RemarquesParDateNewLook)
-    {
-        if (remarqueParDateNewLook.IsShowPartialView)
-        {
-            <div class="row" style="display: flex; border-left: 6px solid goldenrod; border-bottom: 5px solid goldenrod; font-size: 20px; margin-left: 5px; margin-bottom: 28px; margin-top: 28px; width: 550px; ">
-                <span style=" margin-left: 11px;">@remarqueParDateNewLook.DateRemarque.ToString("dd/MM/yyyy") - @remarqueParDateNewLook.Titre</span>
-            </div>
-
-            switch (remarqueParDateNewLook.PartialViewToShow)
-            {
-                case PartialViewNames.NormesMatériel:
-                    <div id="@PartialViewNames.NormesMatériel" style="margin-left: 12px; margin-right: 12px; ">
-                        @Html.Partial(PartialViewNames.NormesMatériel, new Normes())
-                    </div>
-                    break;
-            }
-        }
-        else
-        {
-            if (remarqueParDateNewLook.IsSwitchToShowDossierPhotos)
-            {
-                <div class="row" style="display: flex; border-left: 6px solid goldenrod; border-bottom: 5px solid goldenrod; font-size: 20px; margin-left: 5px; margin-bottom: 28px; margin-top: 28px; width: 1450px; ">
-                    <span style=" margin-left: 11px;">@remarqueParDateNewLook.DateRemarque.ToString("dd/MM/yyyy") - @remarqueParDateNewLook.Titre</span>
-                </div>
-
-                <span style="text-decoration:underline;cursor:pointer;color:blue;" onclick="window.open('@Url.Action("SwitchToDossierPhotos", "MainPage", new { switchToDossierPhotosGuid = remarqueParDateNewLook.SwitchToDossierPhotosGuid })')">Cliquez ici pour voir les photos.</span>
-            }
-            else
-            {
-                <div class="row" style="display: flex; border-left: 6px solid goldenrod; border-bottom: 5px solid goldenrod; font-size: 20px; margin-left: 5px; margin-bottom: 28px; margin-top: 28px; width: 350px; ">
-                    <span style=" margin-left: 11px;">@remarqueParDateNewLook.DateRemarque.ToString("dd/MM/yyyy") - @remarqueParDateNewLook.Arme</span>
-                </div>
-
-                foreach (var remarqueData in remarqueParDateNewLook.RemarquesData)
-                {
-                    string textPositifOuNegatif = remarqueData.Remarque;
-                    string styleColor = remarqueData.PointPositifNégatifObservation == PointPositifNégatifObservationConstantes.PointPositifNégatifObservation.Positif ? "green" : remarqueData.PointPositifNégatifObservation == PointPositifNégatifObservationConstantes.PointPositifNégatifObservation.Négatif ? "red" : "blue";
-                    string styleDisplayVideo = remarqueData.HasUrlVideo ? "" : "display:none";
-                    string classDisplayVideo = remarqueData.HasUrlVideo ? "classDisplayVideo" : "";
-
-                    <div class="row" style="color:@styleColor;margin-top: 10px;margin-bottom: 10px;">
-                        <i title="Cliquez pour écouter le texte" onclick='LireTexte("@textPositifOuNegatif.Trim()", this, "True")' class="fa fa-headphones classPointPositifNegatif CursorIcon"></i>
-                        <i title="Regarder la vidéo" class="fa fa-video-camera CursorIcon @classDisplayVideo" style="@styleDisplayVideo" onclick='ChargerPopup("@remarqueData.UrlYoutubeVideo", "@textPositifOuNegatif");'></i>
-                        <i title="Téléchargez la vidéo" class="fa fa-download CursorIcon @classDisplayVideo" style="@styleDisplayVideo" onclick="window.location.href='@remarqueData.UrlVideo'"></i>
-                        <span>@Html.Raw(@textPositifOuNegatif)</span>
-                    </div>
-                }
-
-            }
-        }
-    }
-
-    <div>
-        @{
-            Html.RenderPartial("ModalPopup");
-        }
+@foreach (NosCoursData cours in Model.ListDesCoursPourTireurSelectionne)
+{
+    <div class="ClassDateDiv" style="cursor:pointer;width:30%" onclick="DownloadURLS(this,'@cours.Url1','@cours.Url2');">
+       <time class="date-grad">@cours.Date - @cours.Sujet</time>
     </div>
-</div>*@
-
-@*<script>
-    ExpandCollapse();
-    $(".fa-headphones").css('opacity', '0.1');
-    $(".fa-headphones").css('point-event', 'none');
-    $("body").css('overflow-y', 'scroll');
-
-    setTimeout(function () {
-        AdaptHeadPhone();
-    }, 3700);
-
-    responsiveVoice.cancel();
-    responsiveVoice.resume();
-
-    setTimeout(function () {
-        responsiveVoice.cancel();
-        responsiveVoice.resume();
-    }, 4000);
-
-    var acc = document.getElementsByClassName("accordion");
-    for (var i = 0; i < acc.length; i++) {
-        acc[i].addEventListener("click", function () {
-            this.classList.toggle("active");
-            var panel = this.nextElementSibling;
-            if (panel.style.display === "block") {
-                panel.style.display = "none";
-            } else {
-                panel.style.display = "block";
-            }
-        });
-    }
-
-
-    function ChargerPopup(url, texteToShow) {        
-        var modal = document.getElementById("myModal");
-        modal.style.display = "block";
-        $("#youtube-video").css('display', 'block');        
-
-        createYoutubeiFrame("youtube-video", url);
-
-        $("#youtube-video").prop('width', '95%');
-        $("#youtube-video").prop('height', '95%');
-
-        $("#labelTexte").text(texteToShow);
-    }
-
-    function createYoutubeiFrame(elementID, videoID) {        
-        player = new YT.Player(elementID, {
-            videoId: videoID,
-            playerVars: {
-                playsinline: 1,
-            },
-            events: {
-                'onReady': playerReadyEvent,
-            }
-        });
-
-        return player;
-    }
-   
-
-    $(".close").click(function () {
-        var modal = document.getElementById("myModal");
-        modal.style.display = "none";
-
-        var player = YT.get('youtube-video');
-        if (player != undefined) {
-            player.destroy();
-        }
-    });
-    
-    $('#DropDownListForPoules').change(function () {
-        var item = $(this);
-        if (item.val() == '') { return; }
-        window.open(item.val(), '_blank');
-    });
-</script>*@
-
+}
 
 <script>
-    function OpenAvi() {
-        window.open('https://os5.mycloud.com/action/share/256f92f1-1cc0-4e46-849c-2466a053d15d', '_blank');
-       /* window.open("https://prod-f3540d2dd604eff.wdckeystone.com/d08bba77-0ccc-485f-925a-3baac8ee425a/sdk/v2/files/z7ckukirrt2r3bcsf3l5m7zu/content?download=true&access_token=eyJraWQiOiJNOHNrM1VSdnZHMnhKZ3FkZDdYdGhWZnhyQVptdmVvMyIsImFsZyI6IlJTMjU2In0.eyJqdGkiOiJKV1QiLCJhdWQiOiJrZXlzdG9uZSIsImlzcyI6Im0ybS10b2tlbi1zZXJ2aWNlIiwic3ViIjoicHVibGljX3NoYXJlIiwic2NvcGVzIjoibmFzX3JlYWRfb25seSBuYXNfcmVhZF93cml0ZSIsImN1c3RvbUNsYWltcyI6eyJkZXZpY2VJZCI6ImQwOGJiYTc3LTBjY2MtNDg1Zi05MjVhLTNiYWFjOGVlNDI1YSIsImF1dGhfaWQiOiI5MjQwM2M4My0wOTRiLTQ5MDYtOTY2MS1hYjM3MWE4NmNhN2EifSwiZXhwIjoxNzk3NzYyMDY2fQ.LrF1CWW8suLkEbyuxz0gOj9LkMURUNlA3Hqz70b_Ls2DZFj1qsEM_7m86GrNmBmEOQOKuSi8LyH7cBwRgMruBATlSfFVdNT2C4M54cC64KyjLgJGsiEj4okcFhfYFLF_tSK-wFLOEoEGbzdZSNiNnW7415gsA-c5sg8S7BPzjUv09KOjWFEvB_hAtzigTmZGs94uSZk3cjNCQR5xlPtmvycZysMYMa1K-mbIkueaoCNKZW3UzKSZWJOckOZEuoDt3fVb2IKVyK4lCSe0koNHj9_pvFoU7UcJbMtjjfGE4csiPKQECUyx68CBVrgC68NR_g1twuZtuam12Pg49zjnUQ", "_blank", "noopener");*/
+    function DownloadURLS(element, url1, url2) {
+        const requests = [url1, url2]
+            .filter(url => url && url.trim() !== "")
+            .map(url => $.ajax({
+                type: "POST",
+                url: "/NosCours/VoirPdf",
+                data: { url: url }
+            }));
+
+        if (requests.length === 0) return;
+
+        if (element) element.classList.add("is-downloading");
+
+        Promise.allSettled(requests).then(results => {
+            const files = results
+                .filter(r => r.status === "fulfilled" && r.value && r.value.fileToDownload)
+                .map(r => r.value.fileToDownload);
+
+            files.forEach((fileUrl, index) => {
+                setTimeout(() => {
+                    const a = document.createElement("a");
+                    a.href = fileUrl;
+                    a.download = "";
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                }, index * 300);
+            });
+        }).finally(() => {
+            const delay = Math.max(400, requests.length * 350);
+            setTimeout(() => {
+                if (element) element.classList.remove("is-downloading");
+            }, delay);
+        });
     }
 </script>

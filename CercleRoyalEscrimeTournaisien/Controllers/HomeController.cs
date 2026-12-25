@@ -8,35 +8,15 @@ using HtmlAgilityPack;
 using System.IO;
 using CercleRoyalEscrimeTournaisien.Models;
 using System.Web.Script.Serialization;
-using System.Data.OleDb;
 using System.Data;
 using System.Reflection;
 using System.Runtime.Serialization.Formatters.Binary;
-using System.Net;
-using System.Text;
-//using System.ComponentModel.DataAnnotations;
-using System.Threading.Tasks;
-using WebApplication1.Models;
-using FluentValidation.Results;
-using System.Diagnostics;
+
 
 namespace CercleRoyalEscrimeTournaisien
 {
     public class HomeController : Controller
-    {
-        [OutputCache(Location = OutputCacheLocation.None, NoStore = true)]
-        public ActionResult Accueil()
-        {
-            Accueil accueil = new Accueil();
-            return View(accueil);
-        }
-
-        [OutputCache(Location = OutputCacheLocation.None, NoStore = true)]
-        public ActionResult Banniere()
-        {
-            MainModel.ScreenToShow = TypeScreenToShow.ScreenBannier;
-            return View(PartialViewNames.Banniere);
-        }
+    {     
 
         [OutputCache(Location = OutputCacheLocation.None, NoStore = true)]
         public ActionResult Redirect()
