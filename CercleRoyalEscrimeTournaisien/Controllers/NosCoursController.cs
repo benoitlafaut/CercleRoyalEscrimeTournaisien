@@ -1,15 +1,17 @@
-﻿using CercleRoyalEscrimeTournaisien.Models;
-using DocumentFormat.OpenXml.Drawing;
-using Microsoft.Playwright;
+﻿using CercleRoyalEscrimeTournaisien.Mappers;
+using CercleRoyalEscrimeTournaisien.Models;
 using System;
+using System.Collections.Generic;
 using System.Data.OleDb;
 using System.Globalization;
-using System.Threading.Tasks;
+using System.Linq;
+using System.Web;
 using System.Web.Mvc;
 using System.Web.UI;
 
+
 namespace CercleRoyalEscrimeTournaisien
-{
+{ 
     [RoutePrefix("NosCours")]
     public class NosCoursController : Controller
     {
@@ -56,32 +58,44 @@ namespace CercleRoyalEscrimeTournaisien
 
             return Json(new { Success = true });
         }
-        public async Task<JsonResult> VoirPdf(string url)
+
+        public ActionResult VoirPdf(string guidId, bool fileSrt = false)
         {
-            using (var playwright = await Playwright.CreateAsync())
+            List<Fichier> listDesFichiersPourTireurSelectionne = this.GetValueStartsWith<List<Fichier>>("GetListDesFichiersPourTireurSelectionne");
+            
+            Uri fileUrl;
+            if (fileSrt)
             {
-                var browser = await playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions
-                {
-                    Headless = true, // Passez à false pour observer le chargement / debug
-                    Channel = "chrome"
-                });
-                var context = await browser.NewContextAsync(new BrowserNewContextOptions
-                {
-                    AcceptDownloads = true
-                });
-                var page = await context.NewPageAsync();
-                page.SetDefaultTimeout(30000);
-
-                await page.GotoAsync(url, new PageGotoOptions
-                {
-                    WaitUntil = WaitUntilState.NetworkIdle
-                });
-
-                var button = page.Locator(".BrowserPreviewDownloadButton a");
-                string fileToDownload = button.GetAttributeAsync("href").Result;
-
-                return Json(new { fileToDownload }, JsonRequestBehavior.AllowGet);
+                fileUrl = listDesFichiersPourTireurSelectionne.FirstOrDefault(x => x.GuidId.ToString() == guidId).Url2Fichier;
             }
+            else
+            {
+                fileUrl = listDesFichiersPourTireurSelectionne.FirstOrDefault(x => x.GuidId.ToString() == guidId).Url1Fichier;
+            }
+
+            NosCoursDBMapper nosCoursDBMapper = new NosCoursDBMapper();
+            var download = nosCoursDBMapper.GetFile(fileUrl);
+            
+            var cookie = new HttpCookie("pdf_dl_" + guidId, "done")
+            {
+                Path = "/",
+                HttpOnly = false, // doit être lisible par JS
+                Expires = DateTime.UtcNow.AddMinutes(5)
+            };
+            Response.Cookies.Add(cookie);
+
+            return File(download.Stream.ToArray(), "application/octet-stream", download.FileName);
+        }
+
+        private T GetValueStartsWith<T>(string key)
+        {
+            var lastSessionKey = System.Web.HttpContext.Current.Session.Keys.Cast<string>()
+                .LastOrDefault(x => x.StartsWith(key));
+
+            if (string.IsNullOrEmpty(lastSessionKey))
+                return default(T);
+
+            return (T)Convert.ChangeType(System.Web.HttpContext.Current.Session[lastSessionKey], typeof(T));
         }
     }  
 }

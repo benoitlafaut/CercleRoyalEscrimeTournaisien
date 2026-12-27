@@ -1,8 +1,6 @@
 ﻿using CercleRoyalEscrimeTournaisien.Mappers;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using WebApplication1.Models;
 
 namespace CercleRoyalEscrimeTournaisien 
@@ -10,39 +8,37 @@ namespace CercleRoyalEscrimeTournaisien
     [Serializable]
     public class NosCoursTireurSelectionneModel
     {
-        private HttpServerUtilityBase _serverTmp { get; set; }
-        public NosCoursTireurSelectionneModel(HttpServerUtilityBase serverTmp)
+        public NosCoursTireurSelectionneModel()
         {
-            this._serverTmp = serverTmp;            
         }
-        public Categorie Categorie
+        public Categorie Categorie 
         {
-            get
-            {
-                return ListGuidTireur.SearchCategorie(Convert.ToDateTime(TireurSelectionne.Birthdate).Year);
-            }
-        }
+            get { return ListGuidTireur.SearchCategorie(Convert.ToDateTime(TireurSelectionne?.Birthdate).Year); }
+        }  
+        
         public string BirthDate
         {
-            get
-            {
-                return Convert.ToDateTime(TireurSelectionne.Birthdate).Year.ToString();
-            }
+            get { return Convert.ToDateTime(TireurSelectionne.Birthdate).Year.ToString(); }
         }       
        
         public TableListeTireursData TireurSelectionne { get; set; }
-
-        public List<NosCoursData> ListDesCoursPourTireurSelectionne 
+        public List<Fichier> ListDesFichiersPourTireurSelectionne 
         {
-            get
-            {
+            get 
+            { 
                 NosCoursDBMapper nosCoursDBMapper = new NosCoursDBMapper();
-                List<NosCoursData> nosCoursData = nosCoursDBMapper.GetTableNosCoursData(_serverTmp);
-
-                List<NosCoursData>  nosCoursDataTmp = nosCoursData.Where(x=>x.ForWhoBelongVideo == GuidConstantes.GuidAllTireurNosCours.ToString() || x.ForWhoBelongVideo == TireurSelectionne.GuidTireur).ToList();
-
-                return nosCoursDataTmp.OrderByDescending(x=>Convert.ToDateTime(x.Date)).ToList();
+                return nosCoursDBMapper.GetListDesFichiersPourTireurSelectionne(TireurSelectionne);
             }
         }
+    }
+
+    public class Fichier
+    {
+        public Guid GuidId { get; set; }
+        public string NomFichier { get; set; }
+        public Uri Url1Fichier { get; set; }
+        public Uri Url2Fichier { get; set; }
+        public string NomFichierWithoutExtension { get; set; }
+        public DateTime Date { get; set; }
     }
 }

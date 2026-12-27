@@ -369,6 +369,15 @@ namespace CercleRoyalEscrimeTournaisien
             BaseDeDonnéesMapper baseDeDonnéesMapper = new BaseDeDonnéesMapper();
             List<TableListeTireursData> tableTireurs = baseDeDonnéesMapper.GetTableListeTireursData(Server, period2026_2027, true);
             TableListeTireursData tireur = tableTireurs.FirstOrDefault(x => x.GuidTireur == guidTireur);
+            
+            if (tireur == null)
+            {
+                PoulesViewModel poulesViewModelNull = new PoulesViewModel(Server)
+                {
+                    ScreenIndex = ClassEnumScreen.EnumScreen.AfficherLesDatesPrecedentes,
+                };
+                return View(Constantes.Poules, poulesViewModelNull);
+            }
 
             PoulesViewModel poulesViewModel = new PoulesViewModel(Server)
             {

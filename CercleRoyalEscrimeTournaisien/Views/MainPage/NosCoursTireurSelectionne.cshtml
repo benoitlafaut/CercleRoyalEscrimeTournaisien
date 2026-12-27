@@ -8,58 +8,72 @@
     @Scripts.Render("~/bundles/NosCoursJS")
 </head>
 
+<style>
+    .ClassFontSize {
+        font-size: 14px;
+    }
+
+    @@media screen and (max-width: 767px) {
+        .ClassFontSize {
+            font-size: 9px;
+        }
+    }
+</style>
+
 @Html.AntiForgeryToken()
 
-<div style="display: grid; grid-template-columns: 98.5% 1.5%; height: 2em; ">
+<div style="display: grid; line-height: 18px; grid-template-columns: minmax(0, 1fr) auto; height: 2em; margin-bottom: 1em; ">
     <div>
-        Tireuse/tireur : @Model.TireurSelectionne.Prenom @Model.TireurSelectionne.Nom ( né(e) en @Model.BirthDate  -  @Model.Categorie  -  <a style="color: blue;  text-decoration: underline;" href="#" onclick="GoToPouleForOneTireur('@Model.TireurSelectionne.GuidTireur');">ses poules</a> )
+        <div class="ClassFontSize">@Model.TireurSelectionne.Prenom @Model.TireurSelectionne.Nom (né(e) en @Model.BirthDate  -  @Model.Categorie)</div>
+        <div style=" font-size: 13px;"><a style="color: blue;  text-decoration: underline;" href="#" onclick="GoToPouleForOneTireur('@Model.TireurSelectionne.GuidTireur');">Vers les poules</a></div>
     </div>
     <div>
         <i class="fa fa-bars fa-beat" onclick="ShowStartPage();" style="color: red; font-size: 30px; "></i>
     </div>
 </div>
 
-@foreach (NosCoursData cours in Model.ListDesCoursPourTireurSelectionne)
+@foreach (Fichier cours in Model.ListDesFichiersPourTireurSelectionne)
 {
-    <div class="ClassDateDiv" style="cursor:pointer;width:30%" onclick="DownloadURLS(this,'@cours.Url1','@cours.Url2');">
-       <time class="date-grad">@cours.Date - @cours.Sujet</time>
-    </div>
+    <a class="ClassDateDiv" style="display:block;cursor:pointer;width:100%;text-decoration:none;color:inherit;"
+       href="javascript:void(0);"
+       download="@cours.NomFichier"
+       onclick="downloadFiles('@Url.Action("VoirPdf", "NosCours", new { guidId = cours.GuidId, fileSrt = false})'); checkCookie('@cours.Url2Fichier', this, '@cours.GuidId','@Url.Action("VoirPdf", "NosCours", new { guidId = cours.GuidId, fileSrt = true})');">
+        <time class="date-grad">@cours.Date.ToString("dd/MM/yyyy") - @cours.NomFichier</time>
+    </a>
 }
 
 <script>
-    function DownloadURLS(element, url1, url2) {
-        const requests = [url1, url2]
-            .filter(url => url && url.trim() !== "")
-            .map(url => $.ajax({
-                type: "POST",
-                url: "/NosCours/VoirPdf",
-                data: { url: url }
-            }));
+     function downloadFiles( urlInput) {  
+         const a = document.createElement("a");
+         a.href = urlInput;         
+         a.style.display = "none";
+         document.body.appendChild(a);
+         a.click();
+         document.body.removeChild(a);         
+     }
 
-        if (requests.length === 0) return;
+    function checkCookie(url2Fichier, el, tokenId, urlInputWithSRT) {
+        const cookieName = "pdf_dl_" + tokenId;
+        document.cookie = cookieName + "=; Max-Age=0; path=/";
+        el.classList.add("is-downloading");
 
-        if (element) element.classList.add("is-downloading");
+        const startedAt = Date.now();
+        const timer = setInterval(() => {
+            const found = document.cookie.split("; ").some(c => c.startsWith(cookieName + "=done"));
+            if (found || Date.now() - startedAt > 120000) {
+                clearInterval(timer);
+                el.classList.remove("is-downloading");
+                document.cookie = cookieName + "=; Max-Age=0; path=/";
 
-        Promise.allSettled(requests).then(results => {
-            const files = results
-                .filter(r => r.status === "fulfilled" && r.value && r.value.fileToDownload)
-                .map(r => r.value.fileToDownload);
-
-            files.forEach((fileUrl, index) => {
-                setTimeout(() => {
+                if (url2Fichier != null && url2Fichier != "") {
                     const a = document.createElement("a");
-                    a.href = fileUrl;
-                    a.download = "";
+                    a.href = urlInputWithSRT;
+                    a.style.display = "none";
                     document.body.appendChild(a);
                     a.click();
-                    a.remove();
-                }, index * 300);
-            });
-        }).finally(() => {
-            const delay = Math.max(400, requests.length * 350);
-            setTimeout(() => {
-                if (element) element.classList.remove("is-downloading");
-            }, delay);
-        });
+                    document.body.removeChild(a);
+                }
+            }
+        }, 500);
     }
 </script>

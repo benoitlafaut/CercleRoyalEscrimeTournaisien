@@ -75,3 +75,10 @@
         transform: rotate(360deg);
     }
 }
+
+@media screen and (max-width: 767px) {
+    .date-grad {
+        font-size: 10px;
+        font-family: Geneva, Verdana, sans-serif;
+    }
+}
