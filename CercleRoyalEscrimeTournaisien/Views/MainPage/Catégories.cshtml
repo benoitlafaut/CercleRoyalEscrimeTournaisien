@@ -31,12 +31,12 @@
     <script type="text/javascript" src="//cdn.embed.ly/player-0.0.11.min.js"></script>
 }
 
+<div id="@PartialViewNames.StartPageNewHeader" style="margin-left: 12px; margin-right: 12px; ">
+    @Html.Partial(PartialViewNames.StartPageNewHeader)
+</div>
+
 <div style="overflow-y: scroll; height: 95vh; overflow-x: hidden; ">
     <div class="categorieToChangeClass jumbotronCatégories">
-        <div style="text-align:right;">
-            <i class="fa fa-bars fa-beat" onclick="ShowStartPage();" style="color: red; font-size: 30px;"></i>
-        </div>
-
         <p style="color: blue; text-decoration: underline;" class="cssForTitreCategories">Les catégories pour la saison <b>2026-2027</b></p>
         <div><span style="margin-right:15px;">@Model.RowsOfCol_1[1] (@Model.RowsOfCol_5[1])</span></div>
         <div><span style="margin-right:15px;">@Model.RowsOfCol_1[2] (@Model.RowsOfCol_5[2])</span></div>
@@ -50,7 +50,6 @@
         <div><span style="margin-right:15px;">@Model.RowsOfCol_1[10] (@Model.RowsOfCol_5[10])</span></div>
         <div><span style="margin-right:15px;">@Model.RowsOfCol_1[11] (@Model.RowsOfCol_5[11])</span></div>
     </div>
-
 
     <div id="@PartialViewNames.NormesMatériel" style="margin-left: 12px; margin-right: 12px; ">
         @Html.Partial(PartialViewNames.NormesMatériel, Model.Normes)

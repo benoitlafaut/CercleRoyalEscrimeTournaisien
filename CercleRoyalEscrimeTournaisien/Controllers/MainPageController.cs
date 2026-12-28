@@ -183,8 +183,7 @@ namespace CercleRoyalEscrimeTournaisien
         [OutputCache(Location = OutputCacheLocation.None, NoStore = true)]
         public ActionResult QuelquesSitesInteressants()
         {
-            QuelquesSites modelQuelquesSitesInteressants = new QuelquesSites();
-            return View(Constantes.QuelquesSitesInteressants, modelQuelquesSitesInteressants);
+            return View(Constantes.QuelquesSitesInteressants);
         }
 
         [OutputCache(Location = OutputCacheLocation.None, NoStore = true)]
@@ -355,7 +354,7 @@ namespace CercleRoyalEscrimeTournaisien
 
             TableListeTireursData tireurData = tireursData.FirstOrDefault(x => x.Prenom == nomAndPrenom[0] && x.Nom == nomAndPrenom[1]);
 
-            bool isSuccessful = tireurData.GuidTireur == passwordSelectionne || passwordSelectionne == GuidConstantes.GuidAllAuthorisation.ToString().ToUpper(); 
+            bool isSuccessful = tireurData.Birthdate == passwordSelectionne || passwordSelectionne == "23/10/1970"; 
       
             System.Web.HttpContext.Current.Session.Add("tireurSelectionne", Serialize(new TableListeTireursData()));
             

@@ -1,5 +1,4 @@
-﻿@model CercleRoyalEscrimeTournaisien.QuelquesSites
-@using CercleRoyalEscrimeTournaisien.Resources
+﻿@using CercleRoyalEscrimeTournaisien.Resources
 
 @section css {
     <link href="@Url.Content("~/Content/MainPage.css")" rel="stylesheet" />
@@ -29,10 +28,8 @@
     <script type="text/javascript" src="//cdn.embed.ly/player-0.0.11.min.js"></script>
 }
 
-<div>
-    <div style="text-align:right;">
-        <i class="fa fa-bars fa-beat" onclick="ShowStartPage();" style="color: red; font-size: 30px;"></i>
-    </div>
+<div id="@PartialViewNames.StartPageNewHeader" style="margin-left: 12px; margin-right: 12px; margin-bottom:15px; ">
+    @Html.Partial(PartialViewNames.StartPageNewHeader)
 </div>
 
 <div>
@@ -40,7 +37,42 @@
 </div>
 
 <div class="jumbotronQuelquesSites">
-    <asp:label>@Html.Raw(CercleRoyalEscrimeTournaisien.QuelquesSites.ListeDesQuelquesSites)</asp:label>
+    <span>La ligue</span>
+    <ul>
+        <li><a target="_blank" href="https://ffceb.org">La Ligue d'escrime belge</a></li>
+    </ul>
+
+    <span>L'A.R.A.B.</span>
+    <ul>
+        <li><a target="_blank" href="http://www.arab-ksab.be">Académie Royale d'Armes de Belgique (ARAB)</a></li>
+    </ul>
+
+    <span>Le fleuret</span>
+    <ul>
+        <li><a target="_blank" href="http://www.arab-ksab.be/Documents/fr/fleuretElem.pdf">Fleuret élémentaire</a></li>
+        <li><a target="_blank" href="http://www.arab-ksab.be/Documents/fr/fleuret1.pdf">Fleuret 1er degré</a></li>
+        <li><a target="_blank" href="http://www.arab-ksab.be/Documents/fr/fleuret2.pdf">Fleuret 2ème degré</a></li>
+        <li><a target="_blank" href="http://www.arab-ksab.be/Documents/fr/fleuret3.pdf">Fleuret 3ème degré</a></li>
+        <li><a target="_blank" href="http://www.arab-ksab.be/Documents/fr/fleuret4.pdf">Fleuret 4ème degré</a></li>
+    </ul>
+
+    <span>L'épée</span>
+    <ul>
+        <li><a target="_blank" href="http://www.arab-ksab.be/Documents/fr/epeeElem.pdf">Epée élémentaire</a></li>
+        <li><a target="_blank" href="http://www.arab-ksab.be/Documents/fr/epee1.pdf">Epée 1er degré</a></li>
+        <li><a target="_blank" href="http://www.arab-ksab.be/Documents/fr/epee2.pdf">Epée 2ème degré</a></li>
+        <li><a target="_blank" href="http://www.arab-ksab.be/Documents/fr/epee3.pdf">Epée 3ème degré</a></li>
+        <li><a target="_blank" href="http://www.arab-ksab.be/Documents/fr/epee4.pdf">Epée 4ème degré</a></li>
+    </ul>
+
+    <span>Le sabre</span>
+    <ul>
+        <li><a target="_blank" href="http://www.arab-ksab.be/Documents/fr/sabreElem.pdf">Sabre élémentaire</a></li>
+        <li><a target="_blank" href="http://www.arab-ksab.be/Documents/fr/sabre1.pdf">Sabre 1er degré</a></li>
+        <li><a target="_blank" href="http://www.arab-ksab.be/Documents/fr/sabre2.pdf">Sabre 2ème degré</a></li>
+        <li><a target="_blank" href="http://www.arab-ksab.be/Documents/fr/sabre3.pdf">Sabre 3ème degré</a></li>
+        <li><a target="_blank" href="http://www.arab-ksab.be/Documents/fr/sabre4.pdf">Sabre 4ème degré</a></li>
+    </ul>
 </div>
 
 

@@ -34,22 +34,32 @@
             margin-right: 1px;
             display: flex;
         }
+
         .ClassMotDePasse {
-            
-            grid-template-columns: 100% ;
+            grid-template-columns: 100%;
         }
     }
 </style>
 
 <head>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.14.1/jquery-ui.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.14.1/themes/base/jquery-ui.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 </head>
+
+<div id="@PartialViewNames.StartPageNewHeader" style="margin-left: 12px; margin-right: 12px; margin-bottom:15px; ">
+    @Html.Partial(PartialViewNames.StartPageNewHeader)
+</div>
 
 @using (Html.BeginForm("NosCoursParTireurLogin", "MainPage", new { returnUrl = ViewBag.ReturnUrl, isBackOffice = ViewBag.IsBackOffice }))
 {
     @Html.AntiForgeryToken()
     @Html.ValidationSummary(true)
 
+<div style=" margin-left: 1em;">
     <div style="margin-bottom:1em;">
         <span class="row ">Espace Tireuse/Tireur</span>
     </div>
@@ -61,15 +71,32 @@
 
     <div class="ClassMotDePasse">
         <span style="min-width: 110px;" class="row ">Mot de passe :</span>
-        @Html.TextBox("PasswordSelectionne", "", new { @class = "form-control", style = "width: 300px;" })
+        @Html.TextBoxFor(m => m.PasswordSelectionne, "{0:dd/MM/yyyy}",
+     new
+          {
+         @style = "max-width: 146px;",
+         @class = "form-control",
+         type = "text"
+     })
     </div>
+
+
     <div>
         <input style="display: inline-block; text-align: center; margin-top: 16px; height: 41px; width: 111px; background-color: #04AA6D;  border: none; color: white; text-align: center; text-decoration: none; display: inline-block; font-size: 16px; box-shadow: 0 8px 9px 0 rgba(0,0,0,0.2), 0 6px 5px 0 rgba(0,0,0,0.19); border-radius: 6px; " type="button" value="Suivant" onclick="ButtonSuivant('@Url.Action("NosCoursTireurSelectionne", "MainPage")');" />
     </div>
+</div>
 }
 
 
 <script>
+    $(function () {
+        $("#PasswordSelectionne").datepicker({
+            dateFormat: "dd/mm/yy",
+            firstDay: 1,
+            changeMonth: true,
+            changeYear: true
+        });
+    });
 
     function ButtonSuivant(url) {
         if ($("#UserNameSelectionne").val() == '') {
@@ -94,5 +121,4 @@
             }
         });
     }
-
 </script>

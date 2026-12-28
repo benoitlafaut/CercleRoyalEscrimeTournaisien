@@ -7,137 +7,93 @@
 <html>
 <head>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link href="@Url.Content("~/Content/StartPageNew.css")" rel="stylesheet" type="text/css" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
 </head>
 
-<body style=" margin: 0px;">
+<body>
     @Html.Hidden("PhotoDepart", "1")
     @Html.Hidden("PhotoDepart", "1")
 
-    <div class="navbar" style=" align-items: center; display: flex; ">
-        <h1 id="h1BannerTop">Cercle Royal Escrime Tournai ASBL<br /> <span style="font-size:13px;">(Numéro d'entreprise 1029.793.570)</span></h1>
+    <div id="@PartialViewNames.StartPageNewHeader" style="margin-left: 12px; margin-right: 12px; ">
+        @Html.Partial(PartialViewNames.StartPageNewHeader)
+    </div>    
 
-        <div id="dropDownList" class="dropdown">
-            <button class="dropbtn">
-                Menu principal
-                <i class="fa fa-caret-down"></i>
-            </button>
-            <div class="dropdown-content">
-                <a onclick="window.location.href = '/MainPage/Agenda/'">Agenda</a>
-                <hr style="margin:0" />
-                <a onclick="window.location.href = '/MainPage/Catégories/'">Catégories</a>
-                <hr style="margin:0" />
-                <a onclick="window.location.href = '/MainPage/Albums/'">Photos</a>
-                <hr style="margin:0" />
-                <a onclick="window.location.href = '/MainPage/Historique/'">Historique</a>
-                <hr style="margin:0" />
-                <a onclick="window.location.href = '/MainPage/Activités/'">Activités</a>
-                <hr style="margin:0" />
-                <a onclick="window.location.href = '/MainPage/QuelquesSitesInteressants/'">Quelques sites intéressants</a>
-                <hr style="margin:0" />
-                <a onclick="window.location.href = '/MainPage/NosCoursParTireurLogin/'">Espace Compte tireuse/tireur</a>
-                <hr style="margin:0" />
-                <a onclick="window.location.href = '/MainPage/NosCours/'">Nos cours</a>
-                <hr style="margin:0" />
-                <a onclick="window.location.href = '/MainPage/Video/'">Vidéos Youtube</a>
-                <hr style="margin:0" />
-                <a onclick="window.location.href = '/MainPage/Logon/'">Administration</a>
+    <div id="divForZoom">
+        <div id="spanTitre"><span>Le Cercle Royal d'Escrime de Tournai vous accueille à l'école communale du Château, 33 Avenue Leray.</span></div>
+
+        <div id="divGeneralForPhotosAndMaps" style="width:100%;">
+            <div id="planAndPhotos" style="float:left">
+                <h1 style="text-align: center; ">Voici le plan</h1>
+                <iframe id="iframeMaps" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2854.771919283993!2d3.387963612463313!3d50.61384077150552!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c2e00a4ae7319d%3A0x560260c151f31a6c!2s%C3%89cole%20communale%20du%20Ch%C3%A2teau!5e1!3m2!1sfr!2sbe!4v1732826174445!5m2!1sfr!2sbe" height="450" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+            <div id="planAndPhotos" class="slider-img" style="float:right">
+                <h1 style="text-align: center; ">Et l'accès à notre salle actuelle</h1>
+                <div style="display:flex;">
+                    <div id="colonne" style=" width: 3%; float: left; text-align: right;"></div>
+                    <div id="divPreviousButton"><button id="prev_button" onclick="passToPreviousPhoto();">❮</button></div>
+                    <div id="difForImage" style="background-image: url('/Home/Photos/NewEntree/1.jpg');float:left;"></div>
+                    <div id="divNextButton" style=" float: left; width: 5%; "><button id="next_button" onclick="passToNextPhoto();">❯</button></div>
+                </div>
             </div>
         </div>
-    </div>
-    <div id="spanTitre"><span>Le Cercle Royal d'Escrime de Tournai vous accueille à l'école communale du Château, 33 Avenue Leray.</span></div>
 
-    <div id="divGeneralForPhotosAndMaps" style="width:100%;">
-        <div id="planAndPhotos" style="float:left">
-            <h1 style="text-align: center; ">Voici le plan</h1>
-            <iframe id="iframeMaps" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2854.771919283993!2d3.387963612463313!3d50.61384077150552!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c2e00a4ae7319d%3A0x560260c151f31a6c!2s%C3%89cole%20communale%20du%20Ch%C3%A2teau!5e1!3m2!1sfr!2sbe!4v1732826174445!5m2!1sfr!2sbe" height="450" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
-            </iframe>
+        <div id="spanTitre" style="margin-bottom: 15px; font-size: 17px; font-family: monospace;">
+            <span class="ClassSpanTitreFirst">Pour toutes catégories (De 7 à 77 ans), </span>
+            <span>les entraînements se font</span>
         </div>
-        <div id="planAndPhotos" class="slider-img" style="float:right">
-            <h1 style="text-align: center; ">Et l'accès à notre salle actuelle</h1>
-            <div style="display:flex;">
-                <div id="colonne" style=" width: 3%; float: left; text-align: right;"></div>
-                <div id="divPreviousButton"><button id="prev_button" onclick="passToPreviousPhoto();">❮</button></div>
-                <div id="difForImage" style="background-image: url('/Home/Photos/NewEntree/1.jpg');float:left;"></div>
-                <div id="divNextButton" style=" float: left; width: 5%; "><button id="next_button" onclick="passToNextPhoto();">❯</button></div>
+
+        <div id="">
+            <div style="text-align: center; font-size: 17px; font-family: monospace;">
+                <label style=" min-width: 132px; display: inline-grid;">Les mercredis</label>
+                <label style="">de 18h à 19h30</label>
+            </div>
+            <div style="text-align: center; font-size: 17px; font-family: monospace;">
+                <label style="min-width: 132px; display: inline-grid;">Les vendredis</label>
+                <label>de 18h à 20h00</label>
+            </div>
+            <div style="text-align: center; font-size: 17px; font-family: monospace;">
+                <label style="min-width: 132px; display: inline-grid;">Les dimanches</label>
+                <label>de 10h à 12h00</label>
             </div>
         </div>
-    </div>
 
-    <div id="spanTitre" style="margin-bottom: 15px; font-size: 17px; font-family: monospace;">
-        <span class="ClassSpanTitreFirst">Pour toutes catégories (De 7 à 77 ans), </span>
-        <span>les entraînements se font</span>
-    </div>
+        <footer class="classFooter">
+            <div class="contact">
+                <div id="divBeforeHappyNewYear" style=" float: left; font-size: 14px; position: relative; width: 50%;">
+                    <p style="text-align: center; font-size: 16px; font-family: monospace;">Pour tout renseignement, vous pouvez nous contacter:</p>
+                    <p style="text-align:center; font-size: 17px; font-family: monospace;">
+                        Via notre maître d'Armes <br>
+                        Benoît Lafaut: 0478/34.78.95
+                    </p>
+                    <p style="text-align: center; font-size: 17px; font-family: monospace;">
+                        Via notre secrétaire <br>
+                        Régis Trannoy: 0472/28.97.41
+                    </p>
+                    <p style="text-align: center; font-size: 17px; font-family: monospace;">
+                        Via mail <br>
+                        escrime.tournai@gmail.com
+                    </p>
+                </div>
 
-    <div id="">
-        <div style="text-align: center; font-size: 17px; font-family: monospace;">
-            <label style=" min-width: 132px; display: inline-grid;">Les mercredis</label>
-            <label style="">de 18h à 19h30</label>
-        </div>
-        <div style="text-align: center; font-size: 17px; font-family: monospace;">
-            <label style="min-width: 132px; display: inline-grid;">Les vendredis</label>
-            <label>de 18h à 20h00</label>
-        </div>
-        <div style="text-align: center; font-size: 17px; font-family: monospace;">
-            <label style="min-width: 132px; display: inline-grid;">Les dimanches</label>
-            <label>de 10h à 12h00</label>
-        </div>
-    </div>
-
-    <footer class="classFooter">
-        <div class="contact">
-            <div id="divBeforeHappyNewYear" style=" float: left; font-size: 14px; position: relative; width: 50%;">
-                <p style="text-align: center; font-size: 16px; font-family: monospace;">Pour tout renseignement, vous pouvez nous contacter:</p>
-                <p style="text-align:center; font-size: 17px; font-family: monospace;">
-                    Via notre maître d'Armes <br>
-                    Benoît Lafaut: 0478/34.78.95
-                </p>
-                <p style="text-align: center; font-size: 17px; font-family: monospace;">
-                    Via notre secrétaire <br>
-                    Régis Trannoy: 0472/28.97.41
-                </p>
-                <p style="text-align: center; font-size: 17px; font-family: monospace;">
-                    Via mail <br>
-                    escrime.tournai@gmail.com
-                </p>
+                <div id="divAfterHappyNewYear" style=" font-size: 14px; width: 50%; ">
+                    <p style="text-align:center">
+                        Avec le soutien de la Ville de Tournai
+                    </p>
+                    <img style="width: 120px;height: 120px;margin-left: auto;margin-right: auto;display: block;" id="imgPhotoCommuneTournai" src="@communeTournaiPNG" />
+                </div>
             </div>
-
-            @*<img id="imgHappyNewYear" style="width: 250px;display: block;" src="@happyNewYear2025" />*@
-
-            <div id="divAfterHappyNewYear" style=" font-size: 14px; width: 50%; ">
-                <p style="text-align:center">
-                    Avec le soutien de la Ville de Tournai
-                </p>
-                <img style="width: 120px;height: 120px;margin-left: auto;margin-right: auto;display: block;" id="imgPhotoCommuneTournai" src="@communeTournaiPNG" />
-            </div>
-        </div>
-    </footer>
+        </footer>
+    </div>
 </body>
 </html>
 
 <script>
-
-    //window.SnowflakeConfig = {
-    //    size: 1.5,         // taille globale des flocons
-    //    speed: 0.7,         // vitesse de chute
-    //    opacity: 1,         // opacité moyenne
-    //    density: 1,         // quantité de flocons
-    //    quality: 2.5,         // qualité/résolution du canvas
-    //    index: 10,          // z-index pour passer devant/derrière
-    //    mount: document.body, // élément dans lequel monter le canvas
-    //    style: {
-    //        position: "fixed",
-    //        left: "0",
-    //        top: "0",
-    //        width: "100%",
-    //        height: "100%",
-    //        pointerEvents: "none" // important pour ne pas bloquer les clics
-    //    }
-    //};
+    
 
     $(document).ready(function () {
-        $("body").css('zoom', '0.8');
+        $("#divForZoom").css('zoom', '0.8');
+        setInterval(passToNextPhoto, 4000);    
     });
 
 function passToPreviousPhoto() {

@@ -1,10 +1,15 @@
 ﻿@model WebApplication1.Models.ModelLogon
 
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<div id="@PartialViewNames.StartPageNewHeader" style="margin-left: 12px; margin-right: 12px; margin-bottom:15px; ">
+    @Html.Partial(PartialViewNames.StartPageNewHeader)
 
+</div>
 @using (Html.BeginForm("LogonControl", "MainPage", new { returnUrl = ViewBag.ReturnUrl, isBackOffice = ViewBag.IsBackOffice }))
 {
     @Html.AntiForgeryToken()
-
+    
     <h1 style="text-align:center;">Logon</h1>
     <hr />
 
@@ -27,3 +32,7 @@
     </div>
 
 }
+
+<script>
+    $("body").css('margin', '0px;');
+</script>

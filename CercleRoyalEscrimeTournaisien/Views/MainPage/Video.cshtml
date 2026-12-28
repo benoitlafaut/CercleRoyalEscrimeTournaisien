@@ -37,10 +37,10 @@
 <body id="bodyMainPage">
 
     @Html.HiddenFor(model => model.CurrentVideo)
-
-    <div style="text-align:right;">
-        <i class="fa fa-bars fa-beat" onclick="ShowStartPage();" style="color: red; font-size: 30px;"></i>
+    <div id="@PartialViewNames.StartPageNewHeader" style="margin-left: 12px; margin-right: 12px; margin-bottom:15px; ">
+        @Html.Partial(PartialViewNames.StartPageNewHeader)
     </div>
+   
 
     <div>
         <table style=" margin-left: 12%;">

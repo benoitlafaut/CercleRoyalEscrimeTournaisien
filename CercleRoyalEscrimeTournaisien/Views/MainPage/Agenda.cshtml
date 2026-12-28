@@ -33,16 +33,15 @@
     <script type="text/javascript" src="//cdn.embed.ly/player-0.0.11.min.js"></script>
 }
 
+<div id="@PartialViewNames.StartPageNewHeader" style="margin-left: 12px; margin-right: 12px; ">
+    @Html.Partial(PartialViewNames.StartPageNewHeader)
+</div>
 
-<div class="jumbotronAgenda">
-    <div style="text-align:right;">
-        <i class="fa fa-bars fa-beat" onclick="ShowStartPage();" style="color: red; font-size: 30px;"></i>
-    </div>
+<div class="jumbotronAgenda">   
 
     <div style="text-align:center;font-size: 27px;margin-bottom:27px;">
         <label>@ResourceGlobal.TitleAgenda</label>
     </div>
-
 
     <div style="text-align: center; font-size: 27px; margin-bottom: 27px;">
         <input class="classButtonChangeMonth" type="button" value="<<" onclick="location.href='@Url.Action("ChangeMoisMoins1", "MainPage" ,new { DateCurrent = Model.DateCurrent })'" />
@@ -70,10 +69,7 @@
                 grid.Column(format: @<text><p class="@item.SixièmeJour.ClassOfCell">@item.SixièmeJour.NummerOfDay</p></text>),
                 grid.Column(format: @<text><p class="@item.SeptièmeJour.ClassOfCell">@item.SeptièmeJour.NummerOfDay</p></text>),
           })
-
     </div>
-
-
 
     <div id="idTexteEnDessousDuCalendar" style="text-align:center;">
         <label>@Html.Raw(@Model.TexteEnDessousDuCalendar)</label>
@@ -86,7 +82,6 @@
             if (this.innerText == "17" && @Model.DateCurrent.Month == "12") {
                 window.location.href = '/MainPage/PagePersoManager/';
             }
-            
         });
     });
 </script>

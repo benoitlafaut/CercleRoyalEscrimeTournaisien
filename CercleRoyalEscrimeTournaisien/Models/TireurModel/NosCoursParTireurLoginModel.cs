@@ -18,6 +18,7 @@ namespace CercleRoyalEscrimeTournaisien
 
         private void GetTireurs()
         {
+            System.Web.HttpContext.Current.Session.Remove("ChargerTableListeTireursDataSession");
             BaseDeDonnéesMapper baseDeDonnéesMapper = new BaseDeDonnéesMapper();
             Tireurs = baseDeDonnéesMapper.GetTableListeTireursData(_serverTmp, period2026_2027, true);         
         }

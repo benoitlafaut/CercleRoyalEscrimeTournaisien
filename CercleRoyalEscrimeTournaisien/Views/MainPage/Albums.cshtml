@@ -26,11 +26,13 @@
 }
 
 
+
 <div id="albums">
-    <div style="text-align:right;">
-        <i class="fa fa-bars fa-beat" onclick="ShowStartPage();" style="color: red; font-size: 30px;"></i>
+    <div id="@PartialViewNames.StartPageNewHeader" style="margin-left: 12px; margin-right: 12px; margin-bottom:15px; ">
+        @Html.Partial(PartialViewNames.StartPageNewHeader)
     </div>
-    <div style="width: 23%;">
+    
+    <div style="width: 23%; margin-left: 2em;">
         @Html.DropDownListFor(model => model.NumeroAlbumCurrent, new SelectList(Model.ListeDesAlbums, "Key", "Value", Model.NumeroAlbumCurrent), new { @class = "form-control", @onchange = "changeAlbums()" })
     </div>
 

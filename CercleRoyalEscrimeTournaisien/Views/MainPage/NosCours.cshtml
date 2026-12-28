@@ -1,14 +1,7 @@
 ﻿@using CercleRoyalEscrimeTournaisien.Resources
 @model CercleRoyalEscrimeTournaisien.NosCours
 
-@{
-var essai = "";
-}
-
-@section css {
-
-   
-
+@section css {  
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
     <script src="https://code.jquery.com/jquery-1.12.4.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
@@ -30,7 +23,7 @@ var essai = "";
 
     <script>
         $(window).load(function () {
-                $("body").css('overflow-y', 'scroll');
+               // $("body").css('overflow-y', 'scroll');
 
                 $('#buttonPrevious').on("click", function () {
                     $("#SelectedIndexTheme").val(parseInt($("#SelectedIndexTheme").val()) - 1);
@@ -86,128 +79,135 @@ var essai = "";
     </script>
 
 </head>
+<style>
+    .ClassDisplayGridLeftMenu {
+        display: grid;
+        grid-template-columns: 30% 70%;
+        margin-left:1em;
+    }
+
+    .ClassDisplayGridVideoAndImage {
+        display: grid;
+        grid-template-columns: 50% 50%;
+    }
+
+    .ClassButtonToRedirectNosCours {
+        height: 2em;
+        background-color: #04AA6D;
+        border-radius: 6px;
+        float: left;
+    }
+    .ClassHeightOfTitle {
+        height: 2em;
+        margin-left: 1em;
+    }
+
+    .item--1, .item--2, .item--3, .item--4, .item--5, .item--6, .item--7, .item--8, .item--9 {
+        font-size: 11px;
+        cursor: pointer;
+    }
+        .item--1:hover, .item--2:hover, .item--3:hover, .item--4:hover, .item--5:hover, .item--6:hover, .item--7:hover, .item--8:hover, .item--9:hover {
+            color: blue;
+        }
+
+    @@media screen and (max-width: 767px) {
+        .ClassDisplayGridLeftMenu {
+            grid-template-columns: 100%;
+        }
+
+        .ClassDisplayGridVideoAndImage {
+            grid-template-columns: 100%;
+        }
+        .ClassButtonToRedirectNosCours {
+            min-width: 16em;
+        }
+        
+    }  
+</style>
+<div id="@PartialViewNames.StartPageNewHeader" style="margin-left: 12px; margin-right: 12px; margin-bottom:15px; ">
+    @Html.Partial(PartialViewNames.StartPageNewHeader)
+</div>
 
 <div>
-    <div style="text-align:right;">
-        <i class="fa fa-bars fa-beat" onclick="ShowStartPage();" style="color: red; font-size: 30px;"></i>
+    <div class="ClassHeightOfTitle">
+        <button onclick="location.href='@Url.Action("NosCoursParTireurLogin", "MainPage")'" class="ClassButtonToRedirectNosCours btn btn-primary" type="button">Vers l'espace compte des tireurs</button>
     </div>
 </div>
 
-<div style="width: 100%; text-align: center; margin-top: 10px; margin-bottom: 10px;">
-    <button style="display: inline-block;  height: 41px; width: 195px; background-color: #04AA6D;  border: none; color: white; text-align: center; text-decoration: none; display: inline-block; font-size: 16px; box-shadow: 0 8px 9px 0 rgba(0,0,0,0.2), 0 6px 5px 0 rgba(0,0,0,0.19); border-radius: 6px; " class="btn btn-primary" type="button">Nos cours</button>
-    <button  onclick="location.href='@Url.Action("NosCoursParTireurLogin", "MainPage")'" style="float:right;display: inline-block;  height: 41px; width: 195px; background-color: #04AA6D;  border: none; color: white; text-align: center; text-decoration: none; display: inline-block; font-size: 16px; box-shadow: 0 8px 9px 0 rgba(0,0,0,0.2), 0 6px 5px 0 rgba(0,0,0,0.19); border-radius: 6px; " class="btn btn-primary" type="button">Coin des tireurs</button>
-</div>
+<div class="ClassDisplayGridLeftMenu">
+    <div>
+        <h4 style="height:0em;">Introduction à l'escrime</h4>
+        <ul style="list-style-type: disc; padding-left: 2em;">
+            <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block'); $('#videoIframe').attr('src','https://www.youtube.com/embed/K_xWIU3gDa4?autoplay=1'); showImage('/Home/Photos/ImagesPourCours/lesvaleursdelescrime.jpg');" class="drop-item"><a class="item--1">Les valeurs de l'escrime </a></li>
+            <li onclick="HideAndShowContent(); showImage('/Home/Photos/ImagesPourCours/reglesdesecurité.jpg');" class="drop-item"><a href="#" class="item--2">Les règles de sécurité</a></li>
+            <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block'); $('#videoIframe').attr('src', 'https://www.youtube.com/embed/rMjLZEYEbcs?start=0&end=127&autoplay=1');" class="drop-item"><a href="#" class="item--3">L'explication de l'escrime</a></li>
+            <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/rMjLZEYEbcs?start=513&end=537&autoplay=1');" class="drop-item"><a href="#" class="item--4">Les qualités de l'escrimeur</a></li>
+            <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/rMjLZEYEbcs?start=168&end=200&autoplay=1');" class="drop-item"><a href="#" class="item--5">L'équipement</a></li>
+            <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/rMjLZEYEbcs?start=136&end=158&autoplay=1');" class="drop-item"><a href="#" class="item--6">La piste</a></li>
+        </ul>
 
-<div>
-    <ul class="main__menu">
-        <li class="list-item">
-            <a href="#" class="widget item--js">
-                <span>Introduction à l'escrime</span>
-                <i class="ion ion-ios-partly-sunny-outline"></i>
-            </a>
-            <ul class="drop-menu menu-6">
-                <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block'); $('#videoIframe').attr('src','https://www.youtube.com/embed/K_xWIU3gDa4?autoplay=1'); showImage('/Home/Photos/ImagesPourCours/lesvaleursdelescrime.jpg');" class="drop-item"><a class="item--1">Les valeurs de l'escrime </a></li>
-                <li onclick="HideAndShowContent(); showImage('/Home/Photos/ImagesPourCours/reglesdesecurité.jpg');" class="drop-item"><a href="#" class="item--2">Les règles de sécurité</a></li>
-                <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block'); $('#videoIframe').attr('src', 'https://www.youtube.com/embed/rMjLZEYEbcs?start=0&end=127&autoplay=1');" class="drop-item"><a href="#" class="item--3">L'explication de l'escrime</a></li>
-                <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/rMjLZEYEbcs?start=513&end=537&autoplay=1');" class="drop-item"><a href="#" class="item--4">Les qualités de l'escrimeur</a></li>
-                <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/rMjLZEYEbcs?start=168&end=200&autoplay=1');" class="drop-item"><a href="#" class="item--5">L'équipement</a></li>
-                <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/rMjLZEYEbcs?start=136&end=158&autoplay=1');" class="drop-item"><a href="#" class="item--6">La piste</a></li>
-            </ul>
-        </li>
+        <h4 style="height:0em;">Les déplacements</h4>
+        <ul style="list-style-type: disc; padding-left: 2em;">
+            <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/rMjLZEYEbcs?start=232&end=264&autoplay=1');" class="drop-item"><a href="#" class="item--1">Introduction aux déplacements</a></li>
+            <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/rMjLZEYEbcs?start=291&end=297&autoplay=1');" class="drop-item"><a href="#" class="item--2">Une erreur fréquente des déplacements</a></li>
+            <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/rMjLZEYEbcs?start=263&end=274&autoplay=1');" class="drop-item"><a href="#" class="item--3">Le marché et le rompé - Partie 1</a></li>
+            <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/PPHrpJfwD64?start=53&end=61&autoplay=1');" class="drop-item"><a href="#" class="item--4">Le marché et le rompé - Partie 2</a></li>
+            <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/rMjLZEYEbcs?start=275&end=282&autoplay=1');" class="drop-item"><a href="#" class="item--5">La passe avant et la passe arrière</a></li>
+            <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/rMjLZEYEbcs?start=283&end=291&autoplay=1');" class="drop-item"><a href="#" class="item--6">Le bond avant et le bond arrière</a></li>
+            <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/PPHrpJfwD64?start=220&end=230&autoplay=1');" class="drop-item"><a href="#" class="item--7">La flèche</a></li>
+            <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/lRVTkVc8AJY?start=1&end=142&autoplay=1');" class="drop-item"><a href="#" class="item--8">La distance</a></li>
+        </ul>
 
-        <li class="list-item">
-            <a href="#" class="widget item--js">
-                <span>Les déplacements</span>
-                <i class="ion ion-ios-partly-sunny-outline"></i>
-            </a>
-            <ul class="drop-menu menu-8">
-                <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/rMjLZEYEbcs?start=232&end=264&autoplay=1');" class="drop-item"><a href="#" class="item--1">Introduction aux déplacements</a></li>
-                <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/rMjLZEYEbcs?start=291&end=297&autoplay=1');" class="drop-item"><a href="#" class="item--2">Une erreur fréquente des déplacements</a></li>
-                <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/rMjLZEYEbcs?start=263&end=274&autoplay=1');" class="drop-item"><a href="#" class="item--3">Le marché et le rompé - Partie 1</a></li>
-                <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/PPHrpJfwD64?start=53&end=61&autoplay=1');" class="drop-item"><a href="#" class="item--4">Le marché et le rompé - Partie 2</a></li>
-                <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/rMjLZEYEbcs?start=275&end=282&autoplay=1');" class="drop-item"><a href="#" class="item--5">La passe avant et la passe arrière</a></li>
-                <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/rMjLZEYEbcs?start=283&end=291&autoplay=1');" class="drop-item"><a href="#" class="item--6">Le bond avant et le bond arrière</a></li>
-                <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/PPHrpJfwD64?start=220&end=230&autoplay=1');" class="drop-item"><a href="#" class="item--7">La flèche</a></li>
-                <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/lRVTkVc8AJY?start=1&end=142&autoplay=1');" class="drop-item"><a href="#" class="item--8">La distance</a></li>
-            </ul>
-        </li>
+        <h4 style="height:0em;">Le fleuret</h4>
+        <ul style="list-style-type: disc; padding-left: 2em;">
+            <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/mFYFQ8clY80?start=7&end=151&autoplay=1');" class="drop-item"><a href="#" class="item--1">Les 4 positions de main - sixte, quarte, septime et octave</a></li>
+            <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/CbeKK_atvQY?autoplay=1');" class="drop-item"><a href="#" class="item--2">Les attaques simples</a></li>
+            <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/Q7Xbg05RzOM?autoplay=1');" class="drop-item"><a href="#" class="item--3">Les attaques composées</a></li>
+        </ul>
+ 
+        <h4 style="height:0em;">L'épée</h4>
+        <ul style="list-style-type: disc; padding-left: 2em;">
+            <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/JZF5Qwi4Ofo?start=4&end=9&autoplay=1');" class="drop-item"><a href="#" class="item--1">Les actions offensives - Le coup droit en fente</a></li>
+            <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/JZF5Qwi4Ofo?start=12&end=14&autoplay=1');" class="drop-item"><a href="#" class="item--2">Les actions offensives - Le coup droit en flèche</a></li>
+        </ul>
 
-        <li class="list-item">
-            <a href="#" class="widget item--js">
-                <span>Le fleuret</span>
-                <i class="ion ion-ios-partly-sunny-outline"></i>
-            </a>
-            <ul class="drop-menu menu-3">
-                <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/mFYFQ8clY80?start=7&end=151&autoplay=1');" class="drop-item"><a href="#" class="item--1">Les 4 positions de main - sixte, quarte, septime et octave</a></li>
-                <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/CbeKK_atvQY?autoplay=1');" class="drop-item"><a href="#" class="item--2">Les attaques simples</a></li>
-                <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/Q7Xbg05RzOM?autoplay=1');" class="drop-item"><a href="#" class="item--3">Les attaques composées</a></li>
-            </ul>
-        </li>
+        <h4 style="height:0em;">Le sabre</h4>
+        <ul style="list-style-type: disc; padding-left: 2em;">
+            <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/mFYFQ8clY80?start=176&end=216&autoplay=1');" class="drop-item"><a href="#" class="item--1">Les 3 positions de main - la tierce, la quarte et la quinte</a></li>
+        </ul>
 
-        <li class="list-item">
-            <a href="#" class="widget item--js">
-                <span>L'épée</span>
-                <i class="ion ion-ios-partly-sunny-outline"></i>
-            </a>
-            <ul class="drop-menu menu-2">
-                <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/JZF5Qwi4Ofo?start=4&end=9&autoplay=1');"  class="drop-item"><a href="#" class="item--1">Les actions offensives - Le coup droit en fente</a></li>
-                <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/JZF5Qwi4Ofo?start=12&end=14&autoplay=1');" class="drop-item"><a href="#" class="item--2">Les actions offensives - Le coup droit en flèche</a></li>
-            </ul>
-        </li>
+        <h4 style="height:0em;">Les armes</h4>
+        <ul style="list-style-type: disc; padding-left: 2em;">
+            <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/rMjLZEYEbcs?start=300&end=309&autoplay=1');" class="drop-item"><a href="#" class="item--1">Introduction aux armes</a></li>
+            <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/ozPcWw-MOQM?start=15&end=52&autoplay=1');" class="drop-item"><a href="#" class="item--3">La garde à l'épée</a></li>
+            <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/rMjLZEYEbcs?start=310&end=351&autoplay=1');showImage('/Home/Photos/ImagesPourCours/lefleuret.jpg')" class="drop-item"><a href="#" class="item--4">Le fleuret </a></li>
+            <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/rMjLZEYEbcs?start=353&end=378&autoplay=1');showImage('/Home/Photos/ImagesPourCours/epée.jpg')" class="drop-item"><a href="#" class="item--5">L'épée </a></li>
+            <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/rMjLZEYEbcs?start=379&end=410&autoplay=1');showImage('/Home/Photos/ImagesPourCours/lesabre.jpg')" class="drop-item"><a href="#" class="item--6">Le sabre </a></li>
+            <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/rMjLZEYEbcs?start=486&end=507&autoplay=1');" class="drop-item"><a href="#" class="item--7">Qui a le point?</a></li>
+            <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/rMjLZEYEbcs?start=596&end=694&autoplay=1');" class="drop-item"><a href="#" class="item--8">Un peu d'arbitrage</a></li>
+        </ul>
 
-        <li class="list-item">
-            <a href="#" class="widget item--js">
-                <span>Le sabre</span>
-                <i class="ion ion-ios-partly-sunny-outline"></i>
-            </a>
-            <ul class="drop-menu menu-1">
-                <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/mFYFQ8clY80?start=176&end=216&autoplay=1');" class="drop-item"><a href="#" class="item--1">Les 3 positions de main - la tierce, la quarte et la quinte</a></li>
-            </ul>
-        </li>
-
-        <li class="list-item">
-            <a href="#" class="widget item--js">
-                <span>Les armes</span>
-                <i class="ion ion-ios-partly-sunny-outline"></i>
-            </a>
-            <ul class="drop-menu menu-8">
-                <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/rMjLZEYEbcs?start=300&end=309&autoplay=1');" class="drop-item"><a href="#" class="item--1">Introduction aux armes</a></li>
-                <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/ozPcWw-MOQM?start=15&end=52&autoplay=1');" class="drop-item"><a href="#" class="item--3">La garde à l'épée</a></li>
-                <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/rMjLZEYEbcs?start=310&end=351&autoplay=1');showImage('/Home/Photos/ImagesPourCours/lefleuret.jpg')" class="drop-item"><a href="#" class="item--4">Le fleuret </a></li>
-                <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/rMjLZEYEbcs?start=353&end=378&autoplay=1');showImage('/Home/Photos/ImagesPourCours/epée.jpg')" class="drop-item"><a href="#" class="item--5">L'épée </a></li>
-                <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/rMjLZEYEbcs?start=379&end=410&autoplay=1');showImage('/Home/Photos/ImagesPourCours/lesabre.jpg')" class="drop-item"><a href="#" class="item--6">Le sabre </a></li>
-                <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/rMjLZEYEbcs?start=486&end=507&autoplay=1');" class="drop-item"><a href="#" class="item--7">Qui a le point?</a></li>
-                <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/rMjLZEYEbcs?start=596&end=694&autoplay=1');" class="drop-item"><a href="#" class="item--8">Un peu d'arbitrage</a></li>
-            </ul>
-        </li>
-
-        <li class="list-item">
-            <a href="#" class="widget item--js">
-                <span>Les différentes positions</span>
-                <i class="ion ion-ios-partly-sunny-outline"></i>
-            </a>
-            <ul class="drop-menu menu-3">
-                <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/rMjLZEYEbcs?start=546&end=552&autoplay=1');"  class="drop-item"><a href="#" class="item--1">Le salut</a></li>
-                <li onclick="HideAndShowContent(); showImage('/Home/Photos/ImagesPourCours/lapositiondattente.jpg');" class="drop-item"><a href="#" class="item--2">La position d'attente</a></li>
-                <li onclick="HideAndShowContent(); showImage('/Home/Photos/ImagesPourCours/lapositionpreparatoire.jpg');" class="drop-item"><a href="#" class="item--3">La position préparatoire</a></li>
-            </ul>
-        </li>
-
-        <li class="list-item">
-            <a href="#" class="widget item--js">
-                <span>Théories à télécharger</span>
-                <i class="ion ion-ios-partly-sunny-outline"></i>
-            </a>
-            <ul class="drop-menu menu-3">
-                <li class="drop-item"><a href="/FileToUpload/NosCours/La position en garde au fleuret et épée.docx" class="item--1">La position en garde au fleuret et épée</a></li>
-                <li class="drop-item"><a href="/FileToUpload/NosCours/Les 4 positions de main de base au  fleuret.docx" class="item--2">Les 4 positions de main de base au  fleuret</a></li>
-                <li class="drop-item"><a href="/FileToUpload/NosCours/Les gestes d'arbitre.docx" class="item--3">Les gestes de l'arbitre</a></li>
-            </ul>
-        </li>
-    </ul>
-</div>
-
-<div id="DIVimage" onclick="ShowMaximumImage();" style="cursor: zoom-in; opacity: 1; display: none; height: 300px; width: 300px; border: 1px solid darkolivegreen; margin-top: 10px; background-size: contain; background-position: center; object-fit: cover; background-repeat: no-repeat;">
+        <h4 style="height:0em;">Les différentes positions</h4>
+        <ul style="list-style-type: disc; padding-left: 2em;">
+            <li onclick="HideAndShowContent(); $('.styleIframeVideo').css('display', 'block');  $('#videoIframe').attr('src', 'https://www.youtube.com/embed/rMjLZEYEbcs?start=546&end=552&autoplay=1');" class="drop-item"><a href="#" class="item--1">Le salut</a></li>
+            <li onclick="HideAndShowContent(); showImage('/Home/Photos/ImagesPourCours/lapositiondattente.jpg');" class="drop-item"><a href="#" class="item--2">La position d'attente</a></li>
+            <li onclick="HideAndShowContent(); showImage('/Home/Photos/ImagesPourCours/lapositionpreparatoire.jpg');" class="drop-item"><a href="#" class="item--3">La position préparatoire</a></li>
+        </ul>
+  
+        <h4 style="height:0em;">Théories à télécharger</h4>
+        <ul style="list-style-type: disc; padding-left: 2em;">
+            <li class="drop-item"><a href="/FileToUpload/NosCours/La position en garde au fleuret et épée.docx" class="item--1">La position en garde au fleuret et épée</a></li>
+            <li class="drop-item"><a href="/FileToUpload/NosCours/Les 4 positions de main de base au  fleuret.docx" class="item--2">Les 4 positions de main de base au  fleuret</a></li>
+            <li class="drop-item"><a href="/FileToUpload/NosCours/Les gestes d'arbitre.docx" class="item--3">Les gestes de l'arbitre</a></li>
+        </ul>
+    </div>
+    <div class="ClassDisplayGridVideoAndImage">
+        <div>
+            <iframe id="videoIframe" width="100%" height="100%" title="YouTube video player" frameborder="0" allow="autoplay;accelerometer;  clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div id="DIVimage" onclick="ShowMaximumImage();" style="cursor: zoom-in; opacity: 1; display: none; border: 1px solid darkolivegreen; margin-top: 10px; background-size: contain; background-position: center; object-fit: cover; background-repeat: no-repeat;">
+        </div>
+    </div>
 </div>
 
 <div id="DivImageFull" onclick="HideImage();" style="position: absolute; background: white; top: 0px; left: 0px; display: none; width: 100%; height: 99%; ">
@@ -215,9 +215,6 @@ var essai = "";
     </div>
 </div>
 
-<div class="styleIframeVideo">
-    <iframe id="videoIframe" width="600px" height="500px" class="" src="" title="YouTube video player" frameborder="0" allow="autoplay;accelerometer;  clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</div>
 
 <script>
     function HideAndShowContent() {
@@ -239,8 +236,8 @@ var essai = "";
         }
 
         if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
-            $("#videoIframe").prop('width', '300px');
-            $("#videoIframe").prop('height', '250px');
+            $("#videoIframe").prop('width', '100%');
+            $("#videoIframe").prop('height', '100%');
         }
     }
 
@@ -268,9 +265,7 @@ var essai = "";
                 }, 600)
             });
         });
-    }
-
-    
+    }    
 
     $(document).ready(function () {
         if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {

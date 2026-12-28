@@ -24,6 +24,7 @@
         //public const string NosCoursTireurSelectionnePointDAttentionPourTous = "NosCoursTireurSelectionnePointDAttentionPourTous";
         public const string Epub122024_Entete = "Epub122024_Entete";
         public const string Epub122024_Body = "Epub122024_Body";
+        public const string StartPageNewHeader = "StartPageNewHeader";
         public const string NormesMatériel = "NormesMatériel";
         public const string PoulesEliminationsDirectes = "PoulesEliminationsDirectes";
         public const string AfficherLesPoules = "AfficherLesPoules";
