@@ -4,6 +4,163 @@
     var communeTournaiPNG = Url.Content("~/Home/Photos/NewEpub28012024/CommuneTournai.PNG");
     var happyNewYear2025 = Url.Content("~/Home/Photos/PhotosDemarrage/happyNewYear2025.JPG");
 }
+
+<style>
+    .hero {
+        background: linear-gradient(115deg, #10243df5, #174568ee);
+        color: white;
+        padding: 22px 0 22px;
+        position: relative;
+    }
+    .wrap {
+        max-width: 1160px;
+        margin: auto;
+        padding: 0 24px;
+    }
+    .eyebrow {
+        text-transform: uppercase;
+        letter-spacing: .2em;
+        color: #e6bd71;
+        font-size: 12px;
+        font-weight: 800;
+    }
+    .hero h1 {
+        font-size: clamp(35px, 5vw, 61px);
+        line-height: 1.1;
+        max-width: 15em;
+        margin: 17px 0;
+    }
+    .hero .btn {
+        display: inline-block;
+        background: #d7a951;
+        color: #172a3e;
+        border-radius: 9px;
+        padding: 14px 22px;
+        font-weight: 750;
+        margin-top: 15px;
+    }
+    .card {
+        background: white;
+        border: 1px solid #e5ebf1;
+        border-radius: 17px;
+        overflow: hidden;
+        box-shadow: 0 8px 30px #12263b0c;
+    }
+    .card-content {
+        padding: 24px;
+    }
+    .map {
+        width: 100%;
+        height: 350px;
+        border: 0;
+        display: block;
+    }
+    .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+    }
+    .photo {
+        height: 350px;
+        background: #e4eaf0 url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAAA4CAYAAACohjseAAACTklEQVRoge2azVXCQBRGLx4LoATsAFds04GUEDvACggVoBVgB5QgS2ZlC5RAB7oYIYTMTN78KBlP7jkuJEzIZWbe+wKM9vv9F/+Yu1tfwG8zCObOveGx0Z9fRQSz2azxv1KqUVP+/QwOgrkzCObOIJg7g2DupBScA5/AOOE5o0klOAE2wBRYJzpnElIJbqhnrgQWic4bTQrBCiiuHlujZ/PmxAoWwNJy7IMe7McYwTF6abqObyPOn4QYwQ26uLgouHHRCRVcoNtC6udeU6JbTzAhglPs+87GqYX4UF6MqzzHnvEVPO073+LhO66kub+XBFZlX8HgF0IeAkrMxSvkjfUSnBPfwMuOc5TYK3PI1hALThwv7IsrBHTN8IJ2qHAiFQxaHg5sIeAt9bVIBCs83zUBthDwChw7xk7wWE1dggUB615IQXtJHpHN4hxhb3UJdkWxFCzQheWSCjgIxoqWqktQEsVSYCo6K8E4Uda1CcbEK19MIeAd2SwWSiln6zIJBvWbSKa0t8OzcOxSKTWxHTQJpm4JUq6DxO7nrwvnUrXN4K1Y02xJkr0IMFVKVaYDox5+R38EHqj74RZ5PXjk6vaqj5+LjtFJ58SLx9hWW+ujIDTvPA7oqiod16CvgtAMASu6I5yRPgtCHQIOyCJci74LXoYASRBv0XdBqEOANIg3yEEQ6hBQIYtwZ3IRhDoESJs/kJcg6Ka/w2MWcxM85U5x889NEHTReUIWxLMUBB0ADpIn5ioIurJ29kXTrw1zQXTPmvMMihgEc2cQzJ1vY2dnFCtjvvYAAAAASUVORK5CYII=) center / cover no-repeat;
+        position: relative;
+    }
+    .photo-controls {
+        position: absolute;
+        bottom: 16px;
+        right: 16px;
+        display: flex;
+        gap: 9px;
+    }
+        .photo-controls button {
+            background: #10243ddc;
+            color: white;
+            border: 1px solid #ffffff80;
+            border-radius: 50%;
+            width: 43px;
+            height: 43px;
+            font-size: 22px;
+        }
+    .hour {
+        background: white;
+        padding: 28px 24px;
+        border-radius: 15px;
+        border-top: 4px solid #d7a951;
+        box-shadow: 0 7px 22px #10243d0a;
+    }
+    .hours-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 37px;
+        margin-top: 30px;
+        width: 53%;
+    }
+    .hour span {
+        display: block;
+        margin-top: 10px;
+        font-size: 17px;
+    }
+    .contact-line strong {
+        display: block;
+        color: #10243d;
+        margin-bottom:5px;
+    }
+    .card-content {
+        padding: 24px;
+    }
+
+    .card {
+        background: white;
+        border: 1px solid #e5ebf1;
+        border-radius: 17px;
+        overflow: hidden;
+        box-shadow: 0 8px 30px #12263b0c;
+    }
+    .contact-grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        gap: 24px;
+    }
+    .contact-line a {
+        color: #205d8a;
+    }
+    .contact-line {
+        padding: 6px 0;
+    }
+
+    @@media screen and (max-width: 767px) {
+        .hour {            
+            padding: 28px 12px;           
+        }
+        .hours-grid {            
+            gap: 12px;
+        }
+        .contact-grid {            
+            grid-template-columns: auto;           
+        }
+        h2 {           
+            font-size: 0.8em;           
+        }
+        .grid {
+            grid-template-columns: auto;
+        }
+        .hero h1 {
+            font-size: clamp(12px, 5vw, 61px);
+        }
+        .hero {
+            padding: 22px 24px 22px;
+            margin: 12px 12px;
+        }
+        .hour span {
+            min-width: 6.7em;
+            font-size: 10px;
+        }
+        .wrap p{
+            font-size:14px;
+        }
+    }
+</style>
+
 <html>
 <head>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
@@ -16,49 +173,158 @@
 
     <div id="@PartialViewNames.StartPageNewHeader" style="margin-left: 12px; margin-right: 12px; ">
         @Html.Partial(PartialViewNames.StartPageNewHeader)
-    </div>    
+    </div>
 
-    <div id="divForZoom">
-        <div id="spanTitre"><span>Le Cercle Royal d'Escrime de Tournai vous accueille à l'école communale du Château, 33 Avenue Leray.</span></div>
+    @*<div id="divForZoom">
+            <div id="spanTitre"><span>Le Cercle Royal d'Escrime de Tournai vous accueille à l'école communale du Château, 33 Avenue Leray.</span></div>
 
-        <div id="divGeneralForPhotosAndMaps" style="width:100%;">
-            <div id="planAndPhotos" style="float:left">
-                <h1 style="text-align: center; ">Voici le plan</h1>
-                <iframe id="iframeMaps" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2854.771919283993!2d3.387963612463313!3d50.61384077150552!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c2e00a4ae7319d%3A0x560260c151f31a6c!2s%C3%89cole%20communale%20du%20Ch%C3%A2teau!5e1!3m2!1sfr!2sbe!4v1732826174445!5m2!1sfr!2sbe" height="450" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
-                </iframe>
+            <div id="divGeneralForPhotosAndMaps" style="width:100%;">
+                <div id="planAndPhotos" style="float:left">
+                    <h1 style="text-align: center; ">Voici le plan</h1>
+                    <iframe id="iframeMaps" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2854.771919283993!2d3.387963612463313!3d50.61384077150552!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c2e00a4ae7319d%3A0x560260c151f31a6c!2s%C3%89cole%20communale%20du%20Ch%C3%A2teau!5e1!3m2!1sfr!2sbe!4v1732826174445!5m2!1sfr!2sbe" height="450" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+                <div id="planAndPhotos" class="slider-img" style="float:right">
+                    <h1 style="text-align: center; ">Et l'accès à notre salle actuelle</h1>
+                    <div style="display:flex;">
+                        <div id="colonne" style=" width: 3%; float: left; text-align: right;"></div>
+                        <div id="divPreviousButton"><button id="prev_button" onclick="passToPreviousPhoto();">❮</button></div>
+                        <div id="difForImage" style="background-image: url('/Home/Photos/NewEntree/1.jpg');float:left;"></div>
+                        <div id="divNextButton" style=" float: left; width: 5%; "><button id="next_button" onclick="passToNextPhoto();">❯</button></div>
+                    </div>
+                </div>
             </div>
-            <div id="planAndPhotos" class="slider-img" style="float:right">
-                <h1 style="text-align: center; ">Et l'accès à notre salle actuelle</h1>
-                <div style="display:flex;">
-                    <div id="colonne" style=" width: 3%; float: left; text-align: right;"></div>
-                    <div id="divPreviousButton"><button id="prev_button" onclick="passToPreviousPhoto();">❮</button></div>
-                    <div id="difForImage" style="background-image: url('/Home/Photos/NewEntree/1.jpg');float:left;"></div>
-                    <div id="divNextButton" style=" float: left; width: 5%; "><button id="next_button" onclick="passToNextPhoto();">❯</button></div>
+
+            <div id="spanTitre" style="margin-bottom: 15px; font-size: 17px; font-family: monospace;">
+                <span class="ClassSpanTitreFirst">Pour toutes catégories (De 7 à 77 ans), </span>
+                <span>les entraînements se font</span>
+            </div>
+
+            <div id="">
+                <div style="text-align: center; font-size: 17px; font-family: monospace;">
+                    <label style=" min-width: 132px; display: inline-grid;">Les mercredis</label>
+                    <label style="">de 18h à 19h30</label>
+                </div>
+                <div style="text-align: center; font-size: 17px; font-family: monospace;">
+                    <label style="min-width: 132px; display: inline-grid;">Les vendredis</label>
+                    <label>de 18h à 20h00</label>
+                </div>
+                <div style="text-align: center; font-size: 17px; font-family: monospace;">
+                    <label style="min-width: 132px; display: inline-grid;">Les dimanches</label>
+                    <label>de 10h à 12h00</label>
+                </div>
+            </div>
+
+            <footer class="classFooter">
+                <div class="contact">
+                    <div id="divBeforeHappyNewYear" style=" float: left; font-size: 14px; position: relative; width: 50%;">
+                        <p style="text-align: center; font-size: 16px; font-family: monospace;">Pour tout renseignement, vous pouvez nous contacter:</p>
+                        <p style="text-align:center; font-size: 17px; font-family: monospace;">
+                            Via notre maître d'Armes <br>
+                            Benoît Lafaut: 0478/34.78.95
+                        </p>
+                        <p style="text-align: center; font-size: 17px; font-family: monospace;">
+                            Via notre secrétaire <br>
+                            Régis Trannoy: 0472/28.97.41
+                        </p>
+                        <p style="text-align: center; font-size: 17px; font-family: monospace;">
+                            Via mail <br>
+                            escrime.tournai@gmail.com
+                        </p>
+                    </div>
+
+                    <div id="divAfterHappyNewYear" style=" font-size: 14px; width: 50%; ">
+                        <p style="text-align:center">
+                            Avec le soutien de la Ville de Tournai
+                        </p>
+                        <img style="width: 120px;height: 120px;margin-left: auto;margin-right: auto;display: block;" id="imgPhotoCommuneTournai" src="@communeTournaiPNG" />
+                    </div>
+                </div>
+            </footer>
+        </div>*@
+
+    <section class="hero">
+        <div class="wrap">
+            <div class="eyebrow">Bienvenue sur la piste</div>
+            <h1>Découvrez l'escrime à Tournai</h1>
+            <p>Un sport de précision, de respect et de passion. Le Cercle Royal d'Escrime de Tournai vous accueille pour partager le plaisir de tirer, de 7 à 77 ans.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="wrap">
+            <h2>Retrouvez-nous à la salle à l'école communale du Château, 33 Avenue Leray, à Tournai</h2>
+            <div class="grid">
+                <article class="card">
+                    <div class="card-content">
+                        <h3>Notre localisation</h3>
+                    </div>
+                    <iframe class="map" title="Plan d'accès à l'école communale du Château" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2854.771919283993!2d3.387963612463313!3d50.61384077150552!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c2e00a4ae7319d%3A0x560260c151f31a6c!2s%C3%89cole%20communale%20du%20Ch%C3%A2teau!5e1!3m2!1sfr!2sbe!4v1732826174445!5m2!1sfr!2sbe">
+                    </iframe>
+                </article>
+                <article class="card">
+                    <div class="card-content">
+                        <h3>L'accès à notre salle</h3>
+                        <p class="photo-caption">Quelques repères pour trouver facilement l'entrée.</p>
+                    </div>
+                    <div class="photo" id="difForImage" role="img" aria-label="Photo de l'accès à la salle" style="background-image: url(&quot;/Home/Photos/NewEntree/1.jpg&quot;);">
+                        <div class="photo-controls">
+                            <button onclick="passToPreviousPhoto();" type="button" id="prev" aria-label="Photo précédente">‹</button>
+                            <button onclick="passToNextPhoto();" type="button" id="next" aria-label="Photo suivante">›</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section hours" id="horaires">
+        <div class="wrap" style=" margin-top: 1em;">
+            <strong>Nos horaires d'entraînement · Entraînements ouverts à toutes les catégories</strong>           
+            <div class="hours-grid">
+                <div class="hour">
+                    <strong>Mercredi</strong>
+                    <span>18h00 à 19h30</span>
+                </div><div class="hour">
+                    <strong>Vendredi</strong>
+                    <span>18h00 à 20h00</span>
+                </div>
+                <div class="hour">
+                    <strong>Dimanche</strong>
+                    <span>10h00 à 12h00</span>
                 </div>
             </div>
         </div>
+    </section>
 
-        <div id="spanTitre" style="margin-bottom: 15px; font-size: 17px; font-family: monospace;">
-            <span class="ClassSpanTitreFirst">Pour toutes catégories (De 7 à 77 ans), </span>
-            <span>les entraînements se font</span>
+    <section class="section">
+        <div class="wrap">           
+            <h2>Une question ? Contactez-nous</h2>
+            <div class="contact-grid">
+                <div class="card card-content">
+                    <div class="contact-line">
+                        <strong>Maître d'armes · Benoît Lafaut</strong>
+                        <a href="tel:+32478347895">+32 (0)478 34 78 95</a>
+                    </div>
+                    <div class="contact-line">
+                        <strong>Secrétaire · Régis Trannoy</strong>
+                        <a href="tel:+32472289741">+32 (0)472 28 97 41</a>
+                    </div>
+                    <div class="contact-line">
+                        <strong>Par e-mail</strong>
+                        <a href="mailto:escrime.tournai@gmail.com">escrime.tournai@gmail.com</a>
+                    </div>
+                </div>
+                <div style="align-content: center; min-height: 10em;" class="card card-content support">
+                    <strong style=" text-align: center; display: block; margin-left: auto; margin-right: auto; ">Avec le soutien de la Ville de Tournai</strong>
+                    <img style="width: 120px;height: 120px;margin-left: auto;margin-right: auto;display: block;" id="imgPhotoCommuneTournai" src="@communeTournaiPNG" />
+                    @*<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAAA4CAYAAACohjseAAACTklEQVRoge2azVXCQBRGLx4LoATsAFds04GUEDvACggVoBVgB5QgS2ZlC5RAB7oYIYTMTN78KBlP7jkuJEzIZWbe+wKM9vv9F/+Yu1tfwG8zCObOveGx0Z9fRQSz2azxv1KqUVP+/QwOgrkzCObOIJg7g2DupBScA5/AOOE5o0klOAE2wBRYJzpnElIJbqhnrgQWic4bTQrBCiiuHlujZ/PmxAoWwNJy7IMe7McYwTF6abqObyPOn4QYwQ26uLgouHHRCRVcoNtC6udeU6JbTzAhglPs+87GqYX4UF6MqzzHnvEVPO073+LhO66kub+XBFZlX8HgF0IeAkrMxSvkjfUSnBPfwMuOc5TYK3PI1hALThwv7IsrBHTN8IJ2qHAiFQxaHg5sIeAt9bVIBCs83zUBthDwChw7xk7wWE1dggUB615IQXtJHpHN4hxhb3UJdkWxFCzQheWSCjgIxoqWqktQEsVSYCo6K8E4Uda1CcbEK19MIeAd2SwWSiln6zIJBvWbSKa0t8OzcOxSKTWxHTQJpm4JUq6DxO7nrwvnUrXN4K1Y02xJkr0IMFVKVaYDox5+R38EHqj74RZ5PXjk6vaqj5+LjtFJ58SLx9hWW+ujIDTvPA7oqiod16CvgtAMASu6I5yRPgtCHQIOyCJci74LXoYASRBv0XdBqEOANIg3yEEQ6hBQIYtwZ3IRhDoESJs/kJcg6Ka/w2MWcxM85U5x889NEHTReUIWxLMUBB0ADpIn5ioIurJ29kXTrw1zQXTPmvMMihgEc2cQzJ1vY2dnFCtjvvYAAAAASUVORK5CYII=" alt="Ville de Tournai" data-ka-blob-original-src="https://ageas-my.sharepoint.com/Home/Photos/NewEpub28012024/CommuneTournai.PNG">*@
+                </div>
+            </div>
         </div>
+    </section>
 
-        <div id="">
-            <div style="text-align: center; font-size: 17px; font-family: monospace;">
-                <label style=" min-width: 132px; display: inline-grid;">Les mercredis</label>
-                <label style="">de 18h à 19h30</label>
-            </div>
-            <div style="text-align: center; font-size: 17px; font-family: monospace;">
-                <label style="min-width: 132px; display: inline-grid;">Les vendredis</label>
-                <label>de 18h à 20h00</label>
-            </div>
-            <div style="text-align: center; font-size: 17px; font-family: monospace;">
-                <label style="min-width: 132px; display: inline-grid;">Les dimanches</label>
-                <label>de 10h à 12h00</label>
-            </div>
-        </div>
-
-        <footer class="classFooter">
+    @*<footer class="classFooter">
             <div class="contact">
                 <div id="divBeforeHappyNewYear" style=" float: left; font-size: 14px; position: relative; width: 50%;">
                     <p style="text-align: center; font-size: 16px; font-family: monospace;">Pour tout renseignement, vous pouvez nous contacter:</p>
@@ -83,8 +349,7 @@
                     <img style="width: 120px;height: 120px;margin-left: auto;margin-right: auto;display: block;" id="imgPhotoCommuneTournai" src="@communeTournaiPNG" />
                 </div>
             </div>
-        </footer>
-    </div>
+        </footer>*@
 </body>
 </html>
 
