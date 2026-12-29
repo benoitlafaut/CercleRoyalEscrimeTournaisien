@@ -36,16 +36,20 @@
     <div class="sujetHistorique"><span>@ResourceGlobal.Activite_Sujet</span></div>
 </div>
 
-<div style=" overflow-y: overlay; position: fixed; height: 81%; width: 99%; overflow-x: hidden; -webkit-box-shadow: 10px 9px 63px 8px grey;">
-    @foreach (ClassActivite activite in Model.ActivitesList)
+@foreach (ClassActivite activite in Model.ActivitesList)
+{
+    if (activite.IsTitre)
     {
-        if (activite.IsTitre)
-        {
-            <span style="" class="cssFormatDatePostage">@activite.Content</span>
-        }
-        else
-        {
-            <span style="" class="cssCadrePostage">@activite.Content</span>
-        }
+        <span style="" class="cssFormatDatePostage">@activite.Content</span>
     }
-</div>
+    else
+    {
+        <span style="" class="cssCadrePostage">@activite.Content</span>
+    }
+}
+
+<script>
+    $(document).ready(function () {
+        $("body").css('overflow-y', 'scroll');
+    });
+</script>

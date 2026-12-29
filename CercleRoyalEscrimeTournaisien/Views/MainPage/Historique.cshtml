@@ -1,7 +1,77 @@
 ﻿@using CercleRoyalEscrimeTournaisien.Resources
 @model CercleRoyalEscrimeTournaisien.Categories
 
+<style>
+    .titleHistorique {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 30px;
+    font-weight: bold;
+    color: #252525;
 
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+
+    border-top: 3px double #333;
+    border-bottom: 3px double #333;
+    border-left: none;
+
+    padding: 15px 10px;
+    margin: 35px auto 25px;
+
+    width: 90%;
+    max-width: 800px;
+}
+
+.ContentHistorique {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    line-height: 1.9;
+    color: #333;
+
+    background-color: #faf7ef;
+    border: 1px solid #e2d9c5;
+
+    padding: 30px 40px;
+    margin: 0 auto 35px;
+
+    width: 90%;
+    max-width: 900px;
+
+    text-align: justify;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+
+    position: relative;
+    left: 0;
+}
+
+.ContentHistorique p {
+    margin-bottom: 18px;
+}
+
+.ContentHistorique p:first-of-type::first-letter {
+    font-size: 48px;
+    font-weight: bold;
+    float: left;
+    line-height: 1;
+    margin-right: 8px;
+    color: #826a42;
+}
+
+@@media (max-width: 600px) {
+    .titleHistorique {
+        font-size: 23px;
+        letter-spacing: 1px;
+    }
+
+    .ContentHistorique {
+        width: 95%;
+        padding: 20px;
+        font-size: 16px;
+        text-align: left;
+    }
+}
+</style>
 
 @section css {
     <link href="@Url.Content("~/Content/MainPage.css")" rel="stylesheet" />
@@ -12,7 +82,6 @@
     <link href="@Url.Content("~/Content/MainPage.css")" rel="stylesheet" />
     <link href="@Url.Content("~/Content/ShowMenuPrincipal.css")" rel="stylesheet" />
     <link href="@Url.Content("~/Content/AgendaStyle.css")" rel="stylesheet" type="text/css" />
-    <link href="@Url.Content("~/Content/HistoriqueStyle.css")" rel="stylesheet" type="text/css" />
     <link href="@Url.Content("/Content/CategoriesStyle.css")" rel="stylesheet" type="text/css" />
 
     <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script>
@@ -34,10 +103,9 @@
 </div>
 
 <div>
-    <div class="sujetHistorique"><span>@ResourceHistorique.Historique_Sujet</span></div>
+    <div class="titleHistorique"><span>@ResourceHistorique.Historique_Sujet</span></div>
 </div>
 
-<div style="overflow-y: overlay; margin-top:15px;position: fixed; height: 80%; width: 97%; overflow-x: hidden;">
     <div class="titleHistorique"><span>@ResourceHistorique.Historique_Le_01_septembre_1884</span></div>
     <div class="ContentHistorique"><span>@ResourceHistorique.Historique_Le_01_septembre_1884_Content_1</span></div>
     <div class="ContentHistorique"><span>@ResourceHistorique.Historique_Le_01_septembre_1884_Content_2</span></div>
@@ -116,4 +184,9 @@
     <div class="ContentHistorique"><span class="classSallesArmes">@ResourceHistorique.Historique_Les_salles_D_armes_de_Tournai_Content_4_1</span><span>@ResourceHistorique.Historique_Les_salles_D_armes_de_Tournai_Content_4_2</span></div>
     <div class="ContentHistorique"><span class="classSallesArmes">@ResourceHistorique.Historique_Les_salles_D_armes_de_Tournai_Content_5_1</span><span>@ResourceHistorique.Historique_Les_salles_D_armes_de_Tournai_Content_5_2</span></div>
     <div class="ContentHistorique" style="margin-bottom:20px;"></div>
-</div>
+
+<script>
+    $(document).ready(function () {
+        $("body").css('overflow-y', 'scroll');
+    });    
+</script>
