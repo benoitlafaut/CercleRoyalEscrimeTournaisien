@@ -121,13 +121,27 @@
         grid-template-columns: 1.5fr 1fr;
         gap: 24px;
     }
-    .contact-line a {
-        color: #205d8a;
-    }
+    
     .contact-line {
         padding: 6px 0;
     }
+    .facebook-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 25px;
+        height: 25px;
+        background-color: #205d8a;
+        border-radius: 50%;
+        color: white;
+        font-size: 11px;
+        text-decoration: none;
+    }
 
+        .facebook-link:hover {
+            background-color: #205d8a;
+            color: white;
+        }
     @@media screen and (max-width: 767px) {
         .hour {            
             padding: 28px 12px;           
@@ -173,75 +187,7 @@
 
     <div id="@PartialViewNames.StartPageNewHeader" style="margin-left: 12px; margin-right: 12px; ">
         @Html.Partial(PartialViewNames.StartPageNewHeader)
-    </div>
-
-    @*<div id="divForZoom">
-            <div id="spanTitre"><span>Le Cercle Royal d'Escrime de Tournai vous accueille à l'école communale du Château, 33 Avenue Leray.</span></div>
-
-            <div id="divGeneralForPhotosAndMaps" style="width:100%;">
-                <div id="planAndPhotos" style="float:left">
-                    <h1 style="text-align: center; ">Voici le plan</h1>
-                    <iframe id="iframeMaps" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2854.771919283993!2d3.387963612463313!3d50.61384077150552!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c2e00a4ae7319d%3A0x560260c151f31a6c!2s%C3%89cole%20communale%20du%20Ch%C3%A2teau!5e1!3m2!1sfr!2sbe!4v1732826174445!5m2!1sfr!2sbe" height="450" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
-                    </iframe>
-                </div>
-                <div id="planAndPhotos" class="slider-img" style="float:right">
-                    <h1 style="text-align: center; ">Et l'accès à notre salle actuelle</h1>
-                    <div style="display:flex;">
-                        <div id="colonne" style=" width: 3%; float: left; text-align: right;"></div>
-                        <div id="divPreviousButton"><button id="prev_button" onclick="passToPreviousPhoto();">❮</button></div>
-                        <div id="difForImage" style="background-image: url('/Home/Photos/NewEntree/1.jpg');float:left;"></div>
-                        <div id="divNextButton" style=" float: left; width: 5%; "><button id="next_button" onclick="passToNextPhoto();">❯</button></div>
-                    </div>
-                </div>
-            </div>
-
-            <div id="spanTitre" style="margin-bottom: 15px; font-size: 17px; font-family: monospace;">
-                <span class="ClassSpanTitreFirst">Pour toutes catégories (De 7 à 77 ans), </span>
-                <span>les entraînements se font</span>
-            </div>
-
-            <div id="">
-                <div style="text-align: center; font-size: 17px; font-family: monospace;">
-                    <label style=" min-width: 132px; display: inline-grid;">Les mercredis</label>
-                    <label style="">de 18h à 19h30</label>
-                </div>
-                <div style="text-align: center; font-size: 17px; font-family: monospace;">
-                    <label style="min-width: 132px; display: inline-grid;">Les vendredis</label>
-                    <label>de 18h à 20h00</label>
-                </div>
-                <div style="text-align: center; font-size: 17px; font-family: monospace;">
-                    <label style="min-width: 132px; display: inline-grid;">Les dimanches</label>
-                    <label>de 10h à 12h00</label>
-                </div>
-            </div>
-
-            <footer class="classFooter">
-                <div class="contact">
-                    <div id="divBeforeHappyNewYear" style=" float: left; font-size: 14px; position: relative; width: 50%;">
-                        <p style="text-align: center; font-size: 16px; font-family: monospace;">Pour tout renseignement, vous pouvez nous contacter:</p>
-                        <p style="text-align:center; font-size: 17px; font-family: monospace;">
-                            Via notre maître d'Armes <br>
-                            Benoît Lafaut: 0478/34.78.95
-                        </p>
-                        <p style="text-align: center; font-size: 17px; font-family: monospace;">
-                            Via notre secrétaire <br>
-                            Régis Trannoy: 0472/28.97.41
-                        </p>
-                        <p style="text-align: center; font-size: 17px; font-family: monospace;">
-                            Via mail <br>
-                            escrime.tournai@gmail.com
-                        </p>
-                    </div>
-
-                    <div id="divAfterHappyNewYear" style=" font-size: 14px; width: 50%; ">
-                        <p style="text-align:center">
-                            Avec le soutien de la Ville de Tournai
-                        </p>
-                        <img style="width: 120px;height: 120px;margin-left: auto;margin-right: auto;display: block;" id="imgPhotoCommuneTournai" src="@communeTournaiPNG" />
-                    </div>
-                </div>
-            </footer>
-        </div>*@
+    </div>  
 
     <section class="hero">
         <div class="wrap">
@@ -312,44 +258,28 @@
                     </div>
                     <div class="contact-line">
                         <strong>Par e-mail</strong>
-                        <a href="mailto:escrime.tournai@gmail.com">escrime.tournai@gmail.com</a>
+                        <a href="mailto:escrime.tournai@gmail.com">
+                            <span>escrime.tournai@gmail.com</span>
+                        </a>&emsp;
+                        <a href="https://www.facebook.com/escrimetournai/"
+                           target=""
+                           rel="noopener noreferrer"
+                           style=""
+                           title="Retrouvez-nous sur Facebook"
+                           class="facebook-link">
+
+                            <i class="fa fa-facebook"></i>
+                        </a>
+
                     </div>
                 </div>
                 <div style="align-content: center; min-height: 10em;" class="card card-content support">
                     <strong style=" text-align: center; display: block; margin-left: auto; margin-right: auto; ">Avec le soutien de la Ville de Tournai</strong>
                     <img style="width: 120px;height: 120px;margin-left: auto;margin-right: auto;display: block;" id="imgPhotoCommuneTournai" src="@communeTournaiPNG" />
-                    @*<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAAA4CAYAAACohjseAAACTklEQVRoge2azVXCQBRGLx4LoATsAFds04GUEDvACggVoBVgB5QgS2ZlC5RAB7oYIYTMTN78KBlP7jkuJEzIZWbe+wKM9vv9F/+Yu1tfwG8zCObOveGx0Z9fRQSz2azxv1KqUVP+/QwOgrkzCObOIJg7g2DupBScA5/AOOE5o0klOAE2wBRYJzpnElIJbqhnrgQWic4bTQrBCiiuHlujZ/PmxAoWwNJy7IMe7McYwTF6abqObyPOn4QYwQ26uLgouHHRCRVcoNtC6udeU6JbTzAhglPs+87GqYX4UF6MqzzHnvEVPO073+LhO66kub+XBFZlX8HgF0IeAkrMxSvkjfUSnBPfwMuOc5TYK3PI1hALThwv7IsrBHTN8IJ2qHAiFQxaHg5sIeAt9bVIBCs83zUBthDwChw7xk7wWE1dggUB615IQXtJHpHN4hxhb3UJdkWxFCzQheWSCjgIxoqWqktQEsVSYCo6K8E4Uda1CcbEK19MIeAd2SwWSiln6zIJBvWbSKa0t8OzcOxSKTWxHTQJpm4JUq6DxO7nrwvnUrXN4K1Y02xJkr0IMFVKVaYDox5+R38EHqj74RZ5PXjk6vaqj5+LjtFJ58SLx9hWW+ujIDTvPA7oqiod16CvgtAMASu6I5yRPgtCHQIOyCJci74LXoYASRBv0XdBqEOANIg3yEEQ6hBQIYtwZ3IRhDoESJs/kJcg6Ka/w2MWcxM85U5x889NEHTReUIWxLMUBB0ADpIn5ioIurJ29kXTrw1zQXTPmvMMihgEc2cQzJ1vY2dnFCtjvvYAAAAASUVORK5CYII=" alt="Ville de Tournai" data-ka-blob-original-src="https://ageas-my.sharepoint.com/Home/Photos/NewEpub28012024/CommuneTournai.PNG">*@
                 </div>
             </div>
         </div>
-    </section>
-
-    @*<footer class="classFooter">
-            <div class="contact">
-                <div id="divBeforeHappyNewYear" style=" float: left; font-size: 14px; position: relative; width: 50%;">
-                    <p style="text-align: center; font-size: 16px; font-family: monospace;">Pour tout renseignement, vous pouvez nous contacter:</p>
-                    <p style="text-align:center; font-size: 17px; font-family: monospace;">
-                        Via notre maître d'Armes <br>
-                        Benoît Lafaut: 0478/34.78.95
-                    </p>
-                    <p style="text-align: center; font-size: 17px; font-family: monospace;">
-                        Via notre secrétaire <br>
-                        Régis Trannoy: 0472/28.97.41
-                    </p>
-                    <p style="text-align: center; font-size: 17px; font-family: monospace;">
-                        Via mail <br>
-                        escrime.tournai@gmail.com
-                    </p>
-                </div>
-
-                <div id="divAfterHappyNewYear" style=" font-size: 14px; width: 50%; ">
-                    <p style="text-align:center">
-                        Avec le soutien de la Ville de Tournai
-                    </p>
-                    <img style="width: 120px;height: 120px;margin-left: auto;margin-right: auto;display: block;" id="imgPhotoCommuneTournai" src="@communeTournaiPNG" />
-                </div>
-            </div>
-        </footer>*@
+    </section>   
 </body>
 </html>
 
