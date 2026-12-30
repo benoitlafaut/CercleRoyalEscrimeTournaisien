@@ -1,7 +1,6 @@
 ﻿using CercleRoyalEscrimeTournaisien.ClassPublic;
 using CercleRoyalEscrimeTournaisien.Mappers;
 using CercleRoyalEscrimeTournaisien.Models;
-using FluentValidation.Results;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -436,22 +435,19 @@ namespace CercleRoyalEscrimeTournaisien
         [ValidateAntiForgeryToken]
         public ActionResult LogonControl(ModelLogon model)
         {
-            ModelLogonValidator modelLogonValidator = new ModelLogonValidator();
-            ValidationResult validationResult = modelLogonValidator.Validate(model);
-
-            if (validationResult.IsValid)
+            if (model.Password != "1884Tournai1884")
             {
-                return View("AdministrationPage", new EscrimeursListe(Server));
-            }
-            else
-            {
-                foreach (var error in validationResult.Errors)
-                {
-                    ModelState.AddModelError(error.PropertyName, error.ErrorMessage);
-                }
+                ModelState.AddModelError("Password", "Le mot de passe n'est pas correct.");
                 return View("Logon", model);
             }
 
+            if (model.UserName != "EscrimeTournai")
+            {
+                ModelState.AddModelError("UserName", "Le username n'est pas correct.");
+                return View("Logon", model);
+            }
+
+            return View("AdministrationPage", new EscrimeursListe(Server));
         }
 
         [HttpPost]

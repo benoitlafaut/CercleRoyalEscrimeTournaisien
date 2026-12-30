@@ -55,9 +55,6 @@
     <Reference Include="EPPlus.System.Drawing, Version=6.1.1.0, Culture=neutral, PublicKeyToken=2308d35469c9bac0, processorArchitecture=MSIL">
       <HintPath>..\packages\EPPlus.System.Drawing.6.1.1\lib\net462\EPPlus.System.Drawing.dll</HintPath>
     </Reference>
-    <Reference Include="FluentValidation, Version=3.0.0.1, Culture=neutral, PublicKeyToken=a82054b837897c66, processorArchitecture=MSIL">
-      <HintPath>..\packages\FluentValidation.3.0.0.1\lib\Net40\FluentValidation.dll</HintPath>
-    </Reference>
     <Reference Include="HtmlAgilityPack, Version=1.11.42.0, Culture=neutral, PublicKeyToken=bd319b19eaf3b43a, processorArchitecture=MSIL">
       <HintPath>..\packages\HtmlAgilityPack.1.11.42\lib\Net45\HtmlAgilityPack.dll</HintPath>
     </Reference>
@@ -328,7 +325,6 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>ResourceHistorique.resx</DependentUpon>
     </Compile>
-    <Compile Include="Validator\ModelLogonValidator.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="App_Data\francais.accdb" />
@@ -1274,6 +1270,7 @@
     <Content Include="FileToUpload\FichesSignaletiques\Persyn_Marc.pdf" />
     <Content Include="FileToUpload\AGENDA_SAISON_2026_2027.docx" />
     <Content Include="App_Data\NosCours.laccdb" />
+    <Content Include="libman.json" />
     <None Include="packages.config" />
     <Content Include="Views\Home\Accueil.cshtml" />
     <Content Include="Views\Home\Accueil_Part_1.cshtml" />
@@ -1411,6 +1408,9 @@
       <Isolated>False</Isolated>
       <EmbedInteropTypes>True</EmbedInteropTypes>
     </COMReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Validator\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
