@@ -37,7 +37,7 @@
 
 <div style="overflow-y: scroll; height: 95vh; overflow-x: hidden; ">
     <div class="categorieToChangeClass jumbotronCatégories">
-        <p style="color: blue; text-decoration: underline;" class="cssForTitreCategories">Les catégories pour la saison <b>2026-2027</b></p>
+        <p style="color: blue; " class="cssForTitreCategories">Les catégories pour la saison <b>2026-2027</b></p>
         <div><span style="margin-right:15px;">@Model.RowsOfCol_1[1] (@Model.RowsOfCol_5[1])</span></div>
         <div><span style="margin-right:15px;">@Model.RowsOfCol_1[2] (@Model.RowsOfCol_5[2])</span></div>
         <div><span style="margin-right:15px;">@Model.RowsOfCol_1[3] (@Model.RowsOfCol_5[3])</span></div>
@@ -51,7 +51,7 @@
         <div><span style="margin-right:15px;">@Model.RowsOfCol_1[11] (@Model.RowsOfCol_5[11])</span></div>
     </div>
 
-    <div id="@PartialViewNames.NormesMatériel" style="margin-left: 12px; margin-right: 12px; ">
+    <div id="@PartialViewNames.NormesMatériel" style="margin-top:3em;margin-bottom:32px;margin-left: 12px; margin-right: 12px; ">
         @Html.Partial(PartialViewNames.NormesMatériel, Model.Normes)
     </div>
 </div>

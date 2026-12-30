@@ -32,7 +32,7 @@
         @Html.Partial(PartialViewNames.StartPageNewHeader)
     </div>
     
-    <div style="width: 23%; margin-left: 2em;">
+    <div style="width: 23%; margin-left: 1em;">
         @Html.DropDownListFor(model => model.NumeroAlbumCurrent, new SelectList(Model.ListeDesAlbums, "Key", "Value", Model.NumeroAlbumCurrent), new { @class = "form-control", @onchange = "changeAlbums()" })
     </div>
 

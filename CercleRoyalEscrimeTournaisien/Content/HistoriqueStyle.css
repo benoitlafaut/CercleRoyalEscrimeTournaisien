@@ -12,11 +12,12 @@
    margin-left:15px;
 }
 
-.ContentHistorique {    
+.ContentHistorique {
     left: 30px;
     position: relative;
     font-size: 13px;
     width: 92%;
+    white-space: pre;
 }
 
 .sujetHistorique {

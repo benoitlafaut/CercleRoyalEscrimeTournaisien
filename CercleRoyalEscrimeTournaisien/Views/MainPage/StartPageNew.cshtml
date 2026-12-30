@@ -15,7 +15,7 @@
     .wrap {
         max-width: 1160px;
         margin: auto;
-        padding: 0 24px;
+        padding: 0 10px;
     }
     .eyebrow {
         text-transform: uppercase;
@@ -142,18 +142,24 @@
             background-color: #205d8a;
             color: white;
         }
+    .ClassHREF{
+        display:flex;
+    }
+
     @@media screen and (max-width: 767px) {
         .hour {            
             padding: 28px 12px;           
         }
         .hours-grid {            
-            gap: 12px;
+            gap: 3px;
         }
         .contact-grid {            
             grid-template-columns: auto;           
         }
-        h2 {           
-            font-size: 0.8em;           
+        h2 {
+            font-size: 0.8em;
+            margin-top: 3em;
+            margin-bottom: 3em;
         }
         .grid {
             grid-template-columns: auto;
@@ -171,6 +177,15 @@
         }
         .wrap p{
             font-size:14px;
+        }
+        .contact-line a{
+            font-size:13px;
+        }
+        .ClassHREF {
+            display: grid;
+            grid-template-columns: 100%;
+            min-width: 28em;
+            row-gap: 0.4em;
         }
     }
 </style>
@@ -194,6 +209,10 @@
             <div class="eyebrow">Bienvenue sur la piste</div>
             <h1>Découvrez l'escrime à Tournai</h1>
             <p>Un sport de précision, de respect et de passion. Le Cercle Royal d'Escrime de Tournai vous accueille pour partager le plaisir de tirer, de 7 à 77 ans.</p>
+            <div class="ClassHREF">
+                <span><a style="color: white; margin-right: 1.5em; text-decoration: underline dotted;" href="#horaires">Nos horaires?</a></span>
+                <span><a style="color: white; margin-right: 1.5em; text-decoration: underline dotted;" href="#contact">Comment nous contacter?</a></span>
+            </div>
         </div>
     </section>
 
@@ -226,7 +245,7 @@
 
     <section class="section hours" id="horaires">
         <div class="wrap" style=" margin-top: 1em;">
-            <strong>Nos horaires d'entraînement · Entraînements ouverts à toutes les catégories</strong>           
+            <h2>Nos horaires d'entraînement · Entraînements ouverts à toutes les catégories</h2>           
             <div class="hours-grid">
                 <div class="hour">
                     <strong>Mercredi</strong>
@@ -243,7 +262,7 @@
         </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="contact">
         <div class="wrap">           
             <h2>Une question ? Contactez-nous</h2>
             <div class="contact-grid">

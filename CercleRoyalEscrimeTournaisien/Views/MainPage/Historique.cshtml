@@ -23,26 +23,23 @@
     max-width: 800px;
 }
 
-.ContentHistorique {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 17px;
-    line-height: 1.9;
-    color: #333;
-
-    background-color: #faf7ef;
-    border: 1px solid #e2d9c5;
-
-    padding: 30px 40px;
-    margin: 0 auto 35px;
-
-    width: 90%;
-    max-width: 900px;
-
-    text-align: justify;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-
-    position: relative;
-    left: 0;
+    .ContentHistorique {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 17px;
+        line-height: 1.9;
+        color: #333;
+        background-color: #faf7ef;
+        border: 1px solid #e2d9c5;
+        padding: 30px 40px;
+        margin: 0 auto 35px;
+        width: 90%;
+        max-width: 900px;
+        text-align: justify;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        position: relative;
+        left: 0;
+        /*white-space: pre;*/
+    }
 }
 
 .ContentHistorique p {
@@ -57,10 +54,13 @@
     margin-right: 8px;
     color: #826a42;
 }
-
+    .ContentHistorique span {
+        display: block; /* pour que chaque ressource passe à la ligne */
+        white-space: pre-line; /* conserve les retours à la ligne du .resx et réduit les espaces superflus */
+    }
 @@media (max-width: 600px) {
     .titleHistorique {
-        font-size: 23px;
+        font-size: 16px;
         letter-spacing: 1px;
     }
 
@@ -115,8 +115,10 @@
     <div class="ContentHistorique"><span>@ResourceHistorique.Historique_Le_01_septembre_1888_Content_1</span></div>
 
     <div class="titleHistorique"><span>@ResourceHistorique.Historique_Le_29_septembre_1896</span></div>
-    <div class="ContentHistorique"><span>@ResourceHistorique.Historique_Le_29_septembre_1896_Content_1</span></div>
-    <div class="ContentHistorique"><span>@ResourceHistorique.Historique_Le_29_septembre_1896_Content_2</span></div>
+    <div class="ContentHistorique">
+        <span>@ResourceHistorique.Historique_Le_29_septembre_1896_Content_1</span>
+        <span>@ResourceHistorique.Historique_Le_29_septembre_1896_Content_2</span>
+    </div>
 
     <div class="titleHistorique"><span>@ResourceHistorique.Historique_Le_12_avril_1903</span></div>
     <div class="ContentHistorique"><span>@ResourceHistorique.Historique_Le_12_avril_1903_Content_1</span></div>
@@ -137,10 +139,12 @@
     <div class="ContentHistorique"><span>@ResourceHistorique.Historique_Le_01_avril_1928_Content_1</span></div>
 
     <div class="titleHistorique"><span>@ResourceHistorique.Historique_Le_26_janvier_1930</span></div>
-    <div class="ContentHistorique"><span>@ResourceHistorique.Historique_Le_26_janvier_1930_Content_1</span></div>
-    <div class="ContentHistorique"><span>@ResourceHistorique.Historique_Le_26_janvier_1930_Content_2</span></div>
-    <div class="ContentHistorique"><span>@ResourceHistorique.Historique_Le_26_janvier_1930_Content_3</span></div>
-    <div class="ContentHistorique"><span>@ResourceHistorique.Historique_Le_26_janvier_1930_Content_4</span></div>
+    <div class="ContentHistorique">
+        <span>@ResourceHistorique.Historique_Le_26_janvier_1930_Content_1</span>
+        <span>@ResourceHistorique.Historique_Le_26_janvier_1930_Content_2</span>
+        <span>@ResourceHistorique.Historique_Le_26_janvier_1930_Content_3</span>
+        <span>@ResourceHistorique.Historique_Le_26_janvier_1930_Content_4</span>
+    </div>
 
     <div class="titleHistorique"><span>@ResourceHistorique.Historique_En_1935</span></div>
     <div class="ContentHistorique"><span>@ResourceHistorique.Historique_En_1935_Content_1</span></div>
@@ -149,9 +153,11 @@
     <div class="ContentHistorique"><span>@ResourceHistorique.Historique_En_1936_Content_1</span></div>
 
     <div class="titleHistorique"><span>@ResourceHistorique.Historique_Pendant_la_guerre_40_45</span></div>
-    <div class="ContentHistorique"><span>@ResourceHistorique.Historique_Pendant_la_guerre_40_45_Content_1</span></div>
-    <div class="ContentHistorique"><span>@ResourceHistorique.Historique_Pendant_la_guerre_40_45_Content_2</span></div>
-    <div class="ContentHistorique"><span>@ResourceHistorique.Historique_Pendant_la_guerre_40_45_Content_3</span></div>
+    <div class="ContentHistorique">
+        <span>@ResourceHistorique.Historique_Pendant_la_guerre_40_45_Content_1</span>
+        <span>@ResourceHistorique.Historique_Pendant_la_guerre_40_45_Content_2</span>
+        <span>@ResourceHistorique.Historique_Pendant_la_guerre_40_45_Content_3</span>
+    </div>
 
     <div class="titleHistorique"><span>@ResourceHistorique.Historique_Le_24_novembre_1964</span></div>
     <div class="ContentHistorique"><span>@ResourceHistorique.Historique_Le_24_novembre_1964_Content_1</span></div>
@@ -166,25 +172,29 @@
     <div class="ContentHistorique"><span>@ResourceHistorique.Historique_En_mai_1998_et_mai_2000_Content_1</span></div>
 
     <div class="titleHistorique"><span>@ResourceHistorique.Historique_Les_MAITRES_D_ARMES</span></div>
-    <div class="ContentHistorique"><span class="classMaitreArmes">@ResourceHistorique.Historique_Les_MAITRES_D_ARMES_Content_1_1</span><span>@ResourceHistorique.Historique_Les_MAITRES_D_ARMES_Content_1_2</span></div>
-    <div class="ContentHistorique"><span class="classMaitreArmes">@ResourceHistorique.Historique_Les_MAITRES_D_ARMES_Content_2_1</span><span>@ResourceHistorique.Historique_Les_MAITRES_D_ARMES_Content_2_2</span></div>
-    <div class="ContentHistorique"><span class="classMaitreArmes">@ResourceHistorique.Historique_Les_MAITRES_D_ARMES_Content_3_1</span><span>@ResourceHistorique.Historique_Les_MAITRES_D_ARMES_Content_3_2</span></div>
-    <div class="ContentHistorique"><span class="classMaitreArmes">@ResourceHistorique.Historique_Les_MAITRES_D_ARMES_Content_4_1</span><span>@ResourceHistorique.Historique_Les_MAITRES_D_ARMES_Content_4_2</span></div>
-    <div class="ContentHistorique"><span class="classMaitreArmes">@ResourceHistorique.Historique_Les_MAITRES_D_ARMES_Content_5_1</span><span>@ResourceHistorique.Historique_Les_MAITRES_D_ARMES_Content_5_2</span></div>
-    <div class="ContentHistorique"><span class="classMaitreArmes">@ResourceHistorique.Historique_Les_MAITRES_D_ARMES_Content_6_1</span><span>@ResourceHistorique.Historique_Les_MAITRES_D_ARMES_Content_6_2</span></div>
-    <div class="ContentHistorique"><span class="classMaitreArmes">@ResourceHistorique.Historique_Les_MAITRES_D_ARMES_Content_7_1</span><span>@ResourceHistorique.Historique_Les_MAITRES_D_ARMES_Content_7_2</span></div>
-    <div class="ContentHistorique"><span class="classMaitreArmes">@ResourceHistorique.Historique_Les_MAITRES_D_ARMES_Content_8_1</span><span>@ResourceHistorique.Historique_Les_MAITRES_D_ARMES_Content_8_2</span></div>
-    <div class="ContentHistorique"><span class="classMaitreArmes">@ResourceHistorique.Historique_Les_MAITRES_D_ARMES_Content_9_1</span><span>@ResourceHistorique.Historique_Les_MAITRES_D_ARMES_Content_9_2</span></div>
-    <div class="ContentHistorique" style="margin-top:15px"><span>@ResourceHistorique.Historique_Les_MAITRES_D_ARMES_Content_10</span></div>
+
+    <div class="ContentHistorique">
+        <span class="classMaitreArmes">@ResourceHistorique.Historique_Les_MAITRES_D_ARMES_Content_1_1</span>
+        <span class="classMaitreArmes">@ResourceHistorique.Historique_Les_MAITRES_D_ARMES_Content_2_1</span>
+        <span class="classMaitreArmes">@ResourceHistorique.Historique_Les_MAITRES_D_ARMES_Content_3_1</span>
+        <span class="classMaitreArmes">@ResourceHistorique.Historique_Les_MAITRES_D_ARMES_Content_4_1</span>
+        <span class="classMaitreArmes">@ResourceHistorique.Historique_Les_MAITRES_D_ARMES_Content_5_1</span>
+        <span class="classMaitreArmes">@ResourceHistorique.Historique_Les_MAITRES_D_ARMES_Content_6_1</span>
+        <span class="classMaitreArmes">@ResourceHistorique.Historique_Les_MAITRES_D_ARMES_Content_7_1</span>
+        <span class="classMaitreArmes">@ResourceHistorique.Historique_Les_MAITRES_D_ARMES_Content_8_1</span>
+        <span class="classMaitreArmes">@ResourceHistorique.Historique_Les_MAITRES_D_ARMES_Content_9_1</span>
+        <span class="classMaitreArmes">@ResourceHistorique.Historique_Les_MAITRES_D_ARMES_Content_10</span>
+    </div>
 
     <div class="titleHistorique"><span>@ResourceHistorique.Historique_Les_salles_D_armes_de_Tournai</span></div>
-    <div class="ContentHistorique"><span class="classSallesArmes">@ResourceHistorique.Historique_Les_salles_D_armes_de_Tournai_Content_1_1</span><span>@ResourceHistorique.Historique_Les_salles_D_armes_de_Tournai_Content_1_2</span></div>
-    <div class="ContentHistorique"><span class="classSallesArmes">@ResourceHistorique.Historique_Les_salles_D_armes_de_Tournai_Content_2_1</span><span>@ResourceHistorique.Historique_Les_salles_D_armes_de_Tournai_Content_2_2</span></div>
-    <div class="ContentHistorique"><span class="classSallesArmes">@ResourceHistorique.Historique_Les_salles_D_armes_de_Tournai_Content_3_1</span><span>@ResourceHistorique.Historique_Les_salles_D_armes_de_Tournai_Content_3_2</span></div>
-    <div class="ContentHistorique"><span class="classSallesArmes">@ResourceHistorique.Historique_Les_salles_D_armes_de_Tournai_Content_4_1</span><span>@ResourceHistorique.Historique_Les_salles_D_armes_de_Tournai_Content_4_2</span></div>
-    <div class="ContentHistorique"><span class="classSallesArmes">@ResourceHistorique.Historique_Les_salles_D_armes_de_Tournai_Content_5_1</span><span>@ResourceHistorique.Historique_Les_salles_D_armes_de_Tournai_Content_5_2</span></div>
-    <div class="ContentHistorique" style="margin-bottom:20px;"></div>
-
+    <div class="ContentHistorique">
+        <span class="classSallesArmes">@ResourceHistorique.Historique_Les_salles_D_armes_de_Tournai_Content_1_1</span>
+        <span class="classSallesArmes">@ResourceHistorique.Historique_Les_salles_D_armes_de_Tournai_Content_2_1</span>
+        <span class="classSallesArmes">@ResourceHistorique.Historique_Les_salles_D_armes_de_Tournai_Content_3_1</span>
+        <span class="classSallesArmes">@ResourceHistorique.Historique_Les_salles_D_armes_de_Tournai_Content_4_1</span>
+        <span class="classSallesArmes">@ResourceHistorique.Historique_Les_salles_D_armes_de_Tournai_Content_5_1</span>
+        <span class="classSallesArmes">@ResourceHistorique.Historique_Les_salles_D_armes_de_Tournai_Content_6_1</span>
+    </div>
 <script>
     $(document).ready(function () {
         $("body").css('overflow-y', 'scroll');
