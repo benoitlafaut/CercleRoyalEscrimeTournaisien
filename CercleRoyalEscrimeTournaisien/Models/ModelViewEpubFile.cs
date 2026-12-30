@@ -1,20 +1,13 @@
-﻿using HtmlAgilityPack;
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
 using System.IO;
+using System.Linq;
 using System.Net;
-using System.Text;
-using System.Web;
-using System.Runtime.Serialization.Formatters.Binary;
-using System.Windows.Forms;
-using System.Net.Http.Headers;
 using System.Net.Http;
-using System.Web.Mvc;
+using System.Reflection;
+using System.Runtime.Serialization.Formatters.Binary;
 using System.Threading.Tasks;
-using System.Collections;
-using Newtonsoft.Json;
+using System.Web;
 
 namespace CercleRoyalEscrimeTournaisien.Models
 {
@@ -33,7 +26,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
     public class ListNomBD
     {
         public const string BuckDanny_1 = "Buck Danny 1";
-        public const string BuckDanny_2 = "Buck Danny 2";        
+        public const string BuckDanny_2 = "Buck Danny 2";
         public const string RicHochet = "Ric Hochet";
         public const string Thorgal = "Thorgal";
         public const string Astérix = "Astérix";
@@ -55,7 +48,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
     {
         public const string SCRAMEUSTACHE = "https://vk.com/topic-203785966_47447898";
         public const string BuckDanny_1 = "https://vk.com/topic-203785966_47459886";
-        public const string BuckDanny_2 = "https://vk.com/topic-203785966_47459886?offset=20";       
+        public const string BuckDanny_2 = "https://vk.com/topic-203785966_47459886?offset=20";
         public const string RicHochet = "https://vk.com/topic-203785966_47446095";
         public const string Thorgal = "https://vk.com/topic-203785966_47425597";
         public const string Astérix = "https://vk.com/topic-203785966_47422638";
@@ -102,7 +95,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
         }
 
 
-        
+
         public List<ModelViewBook> NewBooksListSelect { get; set; }
         public ModelViewEpubFile()
         {
@@ -114,7 +107,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
 
         public List<ModelViewBook> DecodedOutputMessage(string nomBD, string url)
         {
-           
+
 
 
             //string fullUrl = url;
@@ -215,14 +208,14 @@ namespace CercleRoyalEscrimeTournaisien.Models
 
             return booksList;
         }
-        private static  Task<string> CallUrl(string fullUrl)
+        private static Task<string> CallUrl(string fullUrl)
         {
             HttpClient client = new HttpClient();
-            
+
             ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls13;
             client.DefaultRequestHeaders.Accept.Clear();
             var response = client.GetStringAsync(fullUrl);
-            return  response;
+            return response;
         }
         private string ReplaceInnerText(string text)
         {
@@ -239,7 +232,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
                  .Replace("&#244;", "ô")
                  .Replace("&#39;", "'");
         }
-      
+
         public List<string> PhrasesFrancaises
         {
 
@@ -357,7 +350,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
             }
         }
 
-        public void ClearRowsEpub ()
+        public void ClearRowsEpub()
         {
             rowsEpub = null;
         }
@@ -372,14 +365,14 @@ namespace CercleRoyalEscrimeTournaisien.Models
                     {
                         return new List<string>();
                     }
-                    rowsEpub =  GetValue<string[]>("rowsToRead").ToList();
+                    rowsEpub = GetValue<string[]>("rowsToRead").ToList();
                 }
 
                 return rowsEpub;
             }
         }
 
-      
+
         private T GetValue<T>(string key)
         {
             string value = (string)HttpContext.Current.Session[key];

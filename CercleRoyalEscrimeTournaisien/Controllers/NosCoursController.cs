@@ -11,7 +11,7 @@ using System.Web.UI;
 
 
 namespace CercleRoyalEscrimeTournaisien
-{ 
+{
     [RoutePrefix("NosCours")]
     public class NosCoursController : Controller
     {
@@ -33,7 +33,7 @@ namespace CercleRoyalEscrimeTournaisien
             string mySelectQuery = "INSERT INTO TableNosCours ([Sujet], [Date], [Url1], [Url2], [ForWhoBelongVideo])" +
                  " Values (@param1, @param2,@param3, @param4, @param5)";
 
-            if (DateTime.TryParseExact(date, "yyyy-MM-dd",CultureInfo.InvariantCulture,DateTimeStyles.None,out DateTime dateInput))
+            if (DateTime.TryParseExact(date, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime dateInput))
             {
                 dateOutput = dateInput.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture);
             }
@@ -62,7 +62,7 @@ namespace CercleRoyalEscrimeTournaisien
         public ActionResult VoirPdf(string guidId, bool fileSrt = false)
         {
             List<Fichier> listDesFichiersPourTireurSelectionne = this.GetValueStartsWith<List<Fichier>>("GetListDesFichiersPourTireurSelectionne");
-            
+
             Uri fileUrl;
             if (fileSrt)
             {
@@ -75,7 +75,7 @@ namespace CercleRoyalEscrimeTournaisien
 
             NosCoursDBMapper nosCoursDBMapper = new NosCoursDBMapper();
             var download = nosCoursDBMapper.GetFile(fileUrl);
-            
+
             var cookie = new HttpCookie("pdf_dl_" + guidId, "done")
             {
                 Path = "/",
@@ -97,5 +97,5 @@ namespace CercleRoyalEscrimeTournaisien
 
             return (T)Convert.ChangeType(System.Web.HttpContext.Current.Session[lastSessionKey], typeof(T));
         }
-    }  
+    }
 }

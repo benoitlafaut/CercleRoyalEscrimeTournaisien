@@ -26,12 +26,12 @@ namespace CercleRoyalEscrimeTournaisien.Models
             CalculerAgeDeChaqueTireur();
         }
         public string NewGuidCreated
-        { 
+        {
             get
             {
                 BaseDeDonnéesMapper baseDeDonnéesMapper = new BaseDeDonnéesMapper();
                 List<TableListeTireursData> tableTireurs = baseDeDonnéesMapper.GetTableListeTireursData(ServerTmp, period2026_2027, false);
-                IDictionary<Guid, string>  ListTireursTmp = tableTireurs.ToDictionary(g => new Guid(g.GuidTireur), g => g.Prenom + " " + g.Nom);
+                IDictionary<Guid, string> ListTireursTmp = tableTireurs.ToDictionary(g => new Guid(g.GuidTireur), g => g.Prenom + " " + g.Nom);
 
 
                 string guid = ListTireursTmp.Max(x => x.Key.ToString());
@@ -48,10 +48,10 @@ namespace CercleRoyalEscrimeTournaisien.Models
                     newHex.Substring(8, 4) + "-" +
                     newHex.Substring(12, 4) + "-" +
                     newHex.Substring(16, 4) + "-" +
-                    newHex.Substring(20);                
+                    newHex.Substring(20);
 
                 return newGuidGenerated;
-            } 
+            }
         }
         public string NewComerPrenom { get; set; }
         public string NewComerNom { get; set; }
@@ -64,14 +64,14 @@ namespace CercleRoyalEscrimeTournaisien.Models
         {
             get
             {
-                return PoulesList.ToDictionary(g => g.Poule, g => g.DescriptionDeLaPoule);                
+                return PoulesList.ToDictionary(g => g.Poule, g => g.DescriptionDeLaPoule);
             }
         }
         public HttpServerUtilityBase ServerTmp { get; set; }
         public List<ClassPoule> PoulesList { get; set; }
         public List<ClassAge> AgesList { get; set; }
         public List<ClassScore> ScoresList { get; set; }
-        public List<ClassScoreEliminationsDirectes> ScoresEliminitationsDirectesList { get; set; }        
+        public List<ClassScoreEliminationsDirectes> ScoresEliminitationsDirectesList { get; set; }
         public List<ClassScoreEliminationsDirectes> GetOrdreDesMatchs(List<ClassScoreEliminationsDirectes> scores)
         {
             List<ClassScoreEliminationsDirectes> scoresResult = new List<ClassScoreEliminationsDirectes>() { };
@@ -94,10 +94,10 @@ namespace CercleRoyalEscrimeTournaisien.Models
             int indexMatch)
         {
             int hauteurMatch = 100;
-            int facteur ;
-            if (nbMatchRound == 0) 
+            int facteur;
+            if (nbMatchRound == 0)
             {
-                facteur = nbMatchPremierTour/2;    
+                facteur = nbMatchPremierTour / 2;
             }
             else
             {
@@ -110,7 +110,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
             return hauteurDeLaPremiereLigne + ((facteur - 1) * hauteurMatch / 2)
                    + (indexMatch * facteur * hauteurMatch);
         }
-     
+
         public int GetRoundMaximum(string round)
         {
             if (string.IsNullOrWhiteSpace(round))
@@ -121,7 +121,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
             if (parts.Length == 2 && int.TryParse(parts[1], out int value))
             {
                 return value * 2;
-            }   
+            }
 
             return 0;
         }
@@ -146,7 +146,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
         public string DateDuJourForPresence { get; set; }
         public List<ClassPoulesDuJour> PoulesDuJourList { get; set; }
         public List<ClassDatesPourToutesLesPoules> DatesPourToutesLesPoulesList { get; set; }
-       
+
         public IDictionary<Guid, string> ListTireursToAddScore
         {
             get
@@ -189,14 +189,14 @@ namespace CercleRoyalEscrimeTournaisien.Models
             {
                 BaseDeDonnéesMapper baseDeDonnéesMapper = new BaseDeDonnéesMapper();
                 List<TableListeTireursData> tableTireurs = baseDeDonnéesMapper.GetTableListeTireursData(ServerTmp, period2026_2027, true);
-               return tableTireurs.Where(x=>x.GuidTireur != "239ED9DA-CB35-4E54-9610-CC872D07F90E").OrderBy(x=>x.Prenom).ToDictionary(
-                        x => x.GuidTireur,
-                        x => new ClassPresence
-                        {
-                            Nom = x.Nom,
-                            Prenom = x.Prenom,
-                            GuidTireur = x.GuidTireur
-                        });
+                return tableTireurs.Where(x => x.GuidTireur != "239ED9DA-CB35-4E54-9610-CC872D07F90E").OrderBy(x => x.Prenom).ToDictionary(
+                         x => x.GuidTireur,
+                         x => new ClassPresence
+                         {
+                             Nom = x.Nom,
+                             Prenom = x.Prenom,
+                             GuidTireur = x.GuidTireur
+                         });
             }
         }
         public List<TableDesLecons> ListDesLecons
@@ -231,23 +231,23 @@ namespace CercleRoyalEscrimeTournaisien.Models
 
                 foreach (TableDesLecons lecon in tableDesLecons)
                 {
-                        lecon.Nom = tableTireurs.FirstOrDefault(x => x.GuidTireur == lecon.GuidTireur).Nom;
-                        lecon.Prénom  = tableTireurs.FirstOrDefault(x => x.GuidTireur == lecon.GuidTireur).Prenom;
-                        lecon.Birthdate = tableTireurs.FirstOrDefault(x => x.GuidTireur == lecon.GuidTireur).Birthdate;
-                        lecon.Age = GetAge(tableTireurs.FirstOrDefault(x => x.GuidTireur == lecon.GuidTireur).Prenom + " " + tableTireurs.FirstOrDefault(x => x.GuidTireur == lecon.GuidTireur).Nom);
-                    
+                    lecon.Nom = tableTireurs.FirstOrDefault(x => x.GuidTireur == lecon.GuidTireur).Nom;
+                    lecon.Prénom = tableTireurs.FirstOrDefault(x => x.GuidTireur == lecon.GuidTireur).Prenom;
+                    lecon.Birthdate = tableTireurs.FirstOrDefault(x => x.GuidTireur == lecon.GuidTireur).Birthdate;
+                    lecon.Age = GetAge(tableTireurs.FirstOrDefault(x => x.GuidTireur == lecon.GuidTireur).Prenom + " " + tableTireurs.FirstOrDefault(x => x.GuidTireur == lecon.GuidTireur).Nom);
+
                 }
 
                 return tableDesLecons;
             }
         }
-        public List<TableListeTireursData> TableTireursPourconstruireLesPoules 
+        public List<TableListeTireursData> TableTireursPourconstruireLesPoules
         {
             get
             {
                 BaseDeDonnéesMapper baseDeDonnéesMapper = new BaseDeDonnéesMapper();
                 return baseDeDonnéesMapper.GetTableListeTireursData(ServerTmp, period2026_2027, true);
-            } 
+            }
         }
         public string ScoreTireur1 { get; set; }
         public string ScoreTireur2 { get; set; }
@@ -274,7 +274,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
             else
             {
                 return string.Empty;
-            }    
+            }
         }
         public string GetScore(Guid tireur1, Guid tireur2)
         {
@@ -293,7 +293,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
             else
             {
                 return string.Empty;
-            } 
+            }
         }
         public int GetQuestionMeneOuNon(Guid tireur1, Guid tireur2)
         {
@@ -325,10 +325,10 @@ namespace CercleRoyalEscrimeTournaisien.Models
         }
         public bool ExistEliminationsDirectes(string dateDuJourWithoutDay, string pouleSelected)
         {
-            return ScoresEliminitationsDirectesList.Any(x=>x.DateDeLaPoule == dateDuJourWithoutDay && x.PouleSelected == pouleSelected);
+            return ScoresEliminitationsDirectesList.Any(x => x.DateDeLaPoule == dateDuJourWithoutDay && x.PouleSelected == pouleSelected);
         }
-        public DateTime DateDAujourdhui 
-        { 
+        public DateTime DateDAujourdhui
+        {
             get
             {
                 string isOtherDateThanDateDuJour = this.GetValueStartsWith<string>("IsOtherDateThanDateDuJour");
@@ -349,9 +349,9 @@ namespace CercleRoyalEscrimeTournaisien.Models
         {
             get
             {
-//#if DEBUG
-//                return true;
-//#endif
+                //#if DEBUG
+                //                return true;
+                //#endif
                 return DateDAujourdhui.ToString("ddMMyyyy") == DateTime.Now.ToString("ddMMyyyy");
             }
         }
@@ -375,7 +375,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
                 case 4:
                     return new List<string>() { "1-4", "2-3", "1-3", "2-4", "3-4", "1-2" };
                 case 5:
-                    return new List<string>() { "1-5","2-4","3-5","1-4","2-3","4-5","1-3", "2-5", "3-4", "1-2" };
+                    return new List<string>() { "1-5", "2-4", "3-5", "1-4", "2-3", "4-5", "1-3", "2-5", "3-4", "1-2" };
                 case 6:
                     return new List<string>() { "1-6", "2-5", "3-4", "4-6", "3-5", "1-2", "2-4", "1-3", "5-6", "2-3", "1-4", "3-6", "1-5", "2-6", "4-5" };
                 case 7:
@@ -452,9 +452,9 @@ namespace CercleRoyalEscrimeTournaisien.Models
         {
             get
             {
-//#if DEBUG
-//                return true;
-//#endif
+                //#if DEBUG
+                //                return true;
+                //#endif
                 return DateDuJourOnlyDayLabel.ToLower() == "mercredi" || DateDuJourOnlyDayLabel.ToLower() == "vendredi" || DateDuJourOnlyDayLabel.ToLower() == "dimanche";
             }
         }
@@ -478,7 +478,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
                 return char.ToUpper(dateFormatee[0]) + dateFormatee.Substring(1);
             }
         }
-        public  string GetRoundSuivant(string roundSelected)
+        public string GetRoundSuivant(string roundSelected)
         {
             switch (roundSelected)
             {
@@ -552,7 +552,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
                 }
 
                 System.Web.HttpContext.Current.Session.Add("ChargerListeDesPoulesPotentiellesSession", PoulesList);
-            }                         
+            }
         }
         private void ChargerRésultatsDesPoulesDuJour()
         {
@@ -609,7 +609,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
 
                 System.Web.HttpContext.Current.Session.Add("ChargerRésultatsDesPoulesDuJourSession", ScoresList);
 
-            }      
+            }
         }
         private void ChargerRésultatsDesElimintationsDirectesDuJour()
         {
@@ -679,7 +679,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
                 }
 
                 System.Web.HttpContext.Current.Session.Add("ChargerRésultatsDesElimintationsDirectesDuJourSession", ScoresEliminitationsDirectesList);
-            }           
+            }
         }
         private void ChargerPoulesDuJour()
         {
@@ -720,7 +720,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
                 }
 
                 System.Web.HttpContext.Current.Session.Add("ChargerPoulesDuJourSession", PoulesDuJourList);
-            }                       
+            }
         }
         private void CalculerAgeDeChaqueTireur()
         {
@@ -734,7 +734,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
                 AgesList.Add(new ClassAge()
                 {
                     Tireur = tireur.Prenom + " " + tireur.Nom,
-                    Age = GetAgeByDateDeNaissance(Convert.ToDateTime(tireur.Birthdate)) 
+                    Age = GetAgeByDateDeNaissance(Convert.ToDateTime(tireur.Birthdate))
                 });
             }
         }
@@ -817,10 +817,10 @@ namespace CercleRoyalEscrimeTournaisien.Models
                     {
                         date.Arme = arme;
                     }
-                }                
+                }
 
                 System.Web.HttpContext.Current.Session.Add("ChargerDatesPourToutesLesPoulesSession", DatesPourToutesLesPoulesList);
-            }                
+            }
         }
         private T GetValueStartsWith<T>(string key)
         {
@@ -831,7 +831,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
                 return default(T);
 
             return (T)Convert.ChangeType(HttpContext.Current.Session[lastSessionKey], typeof(T));
-        }      
+        }
     }
 
     public class ClassPresence

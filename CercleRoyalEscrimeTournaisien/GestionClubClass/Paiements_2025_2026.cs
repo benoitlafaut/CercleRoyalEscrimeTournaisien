@@ -2206,7 +2206,7 @@ namespace WebApplication1.Models
                     IsLocationMatérielEnOrdre = true,
                     IsFicheSignaletiqueEnOrdre = true,
                     IsChaussettesPayéesEnOrdre = true,
-                    PaiementsEffectues = new List<string>() { "95 euros", "75 euros", "50 euros", "50 euros","28 euros", "50 euros" },
+                    PaiementsEffectues = new List<string>() { "95 euros", "75 euros", "50 euros", "50 euros", "28 euros", "50 euros" },
 
                     SeancesGratuites = new List<DateTime>()
                     {
@@ -2634,7 +2634,7 @@ namespace WebApplication1.Models
                     IsFicheSignaletiqueEnOrdre = true,
                     IsTeeShirtsPayéesEnOrdre = false,
 
-                    PaiementsEffectues = new List<string>() { "50 euros","75 euros" },
+                    PaiementsEffectues = new List<string>() { "50 euros", "75 euros" },
                     SeancesGratuites = new List<DateTime>()
                     {
                         new DateTime(2026,5,13),

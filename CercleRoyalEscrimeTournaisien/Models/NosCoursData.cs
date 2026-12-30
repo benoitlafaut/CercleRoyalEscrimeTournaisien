@@ -9,6 +9,6 @@ namespace CercleRoyalEscrimeTournaisien
         public string Date { get; set; }
         public string ForWhoBelongVideo { get; set; }
         public string Url1 { get; set; }
-        public string Url2 { get; set; }        
+        public string Url2 { get; set; }
     }
 }

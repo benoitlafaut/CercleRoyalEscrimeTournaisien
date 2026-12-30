@@ -9,12 +9,12 @@ namespace WebApplication1.Models
 {
     public class ListGuidTireur
     {
-       
+
         public string Période { get; set; }
         public List<MembreData> Membres { get; set; }
-        public ListGuidTireur(HttpServerUtilityBase serverTmp) 
+        public ListGuidTireur(HttpServerUtilityBase serverTmp)
         {
-            
+
             Membres = new List<MembreData>() { };
 
             Membres.Add(
@@ -117,7 +117,7 @@ namespace WebApplication1.Models
             );
             Membres.Add(
                 new MembreData() { GuidId = GuidConstantes.GuidLeanderCle, Nom = "Cle", Prénom = "Leander", Période = "2023-2024" }
-            ); 
+            );
             Membres.Add(
                 new MembreData() { GuidId = GuidConstantes.GuidArthurCouturiaux, Nom = "Couturiaux", Prénom = "Arthur", Période = "2023-2024" }
             );
@@ -211,9 +211,9 @@ namespace WebApplication1.Models
             Membres.Add(
                 new MembreData() { GuidId = GuidConstantes.GuidLouisonBinois, Nom = "Binois", Prénom = "Louison", Période = "2024-2025" }
             );
-           // Membres.Add(
-          //      new MembreData() { GuidId = GuidConstantes.GuidThéoHelleputte, Nom = "Helleputte", Prénom = "Théo", Période = "2024-2025" }
-          //  );
+            // Membres.Add(
+            //      new MembreData() { GuidId = GuidConstantes.GuidThéoHelleputte, Nom = "Helleputte", Prénom = "Théo", Période = "2024-2025" }
+            //  );
             Membres.Add(
                 new MembreData() { GuidId = GuidConstantes.GuidHéloïsePras, Nom = "Pras", Prénom = "Héloïse", Période = "2024-2025" }
             );
@@ -253,7 +253,7 @@ namespace WebApplication1.Models
             );
             Membres.Add(
                 new MembreData() { GuidId = GuidConstantes.GuidFélixTrannoy, Nom = "Trannoy", Prénom = "Félix", Période = period2025_2026 }
-            ); 
+            );
             Membres.Add(
                 new MembreData() { GuidId = GuidConstantes.GuidRégisTrannoy, Nom = "Trannoy", Prénom = "Régis", Période = period2025_2026 }
             );
@@ -263,7 +263,7 @@ namespace WebApplication1.Models
             Membres.Add(
                 new MembreData() { GuidId = GuidConstantes.GuidBaptisteMotte, Nom = "Motte", Prénom = "Baptiste", Période = period2025_2026 }
             );
-           
+
             Membres.Add(
                 new MembreData() { GuidId = GuidConstantes.GuidRémiSoyez, Nom = "Soyez", Prénom = "Rémi", Période = period2025_2026 }
             );
@@ -288,9 +288,9 @@ namespace WebApplication1.Models
             Membres.Add(
                 new MembreData() { GuidId = GuidConstantes.GuidLiliMestdag, Nom = "Mestdag", Prénom = "Lili", Période = period2025_2026 }
             );
-           // Membres.Add(
-           //    new MembreData() { GuidId = GuidConstantes.GuidMathildeCarette, Nom = "Carette", Prénom = "Mathilde", Période = period2025_2026 }
-           //);
+            // Membres.Add(
+            //    new MembreData() { GuidId = GuidConstantes.GuidMathildeCarette, Nom = "Carette", Prénom = "Mathilde", Période = period2025_2026 }
+            //);
             Membres.Add(
                new MembreData() { GuidId = GuidConstantes.GuidMaeVantroyen, Nom = "Vantroyen", Prénom = "Maé", Période = period2025_2026 }
             );
@@ -333,9 +333,9 @@ namespace WebApplication1.Models
             Membres.Add(
               new MembreData() { GuidId = GuidConstantes.GuidLucasVerheye, Nom = "Verheye", Prénom = "Lucas", Période = period2025_2026 }
           );
-          //  Membres.Add(
-          //    new MembreData() { GuidId = GuidConstantes.GuidGuillaumeXXX, Nom = "XXX", Prénom = "Guillaume", Période = period2025_2026 }
-          //);
+            //  Membres.Add(
+            //    new MembreData() { GuidId = GuidConstantes.GuidGuillaumeXXX, Nom = "XXX", Prénom = "Guillaume", Période = period2025_2026 }
+            //);
 
             Membres.Add(
                         new MembreData() { GuidId = GuidConstantes.GuidThéoCucheval_Rasson, Nom = "Cucheval_Rasson", Prénom = "Théo", Période = period2025_2026 }
@@ -392,7 +392,7 @@ namespace WebApplication1.Models
             // 2026-2027
 
             string period2026_2027 = "2026-2027";
-            Membres.AddRange(GetMembresForPeriod20262027(serverTmp, period2026_2027));            
+            Membres.AddRange(GetMembresForPeriod20262027(serverTmp, period2026_2027));
         }
 
         private List<MembreData> GetMembresForPeriod20262027(HttpServerUtilityBase serverTmp, string period2026_2027)
@@ -401,15 +401,15 @@ namespace WebApplication1.Models
             BaseDeDonnéesMapper baseDeDonnéesMapper = new BaseDeDonnéesMapper();
             List<TableListeTireursData> tireursDataList = baseDeDonnéesMapper.GetTableListeTireursData(serverTmp, period2026_2027, true);
 
-            foreach (TableListeTireursData tableListeTireursData  in tireursDataList)
+            foreach (TableListeTireursData tableListeTireursData in tireursDataList)
             {
                 membres.Add(
-                       new MembreData() 
-                       { 
-                           GuidId = new Guid(tableListeTireursData.GuidTireur), 
+                       new MembreData()
+                       {
+                           GuidId = new Guid(tableListeTireursData.GuidTireur),
                            Nom = tableListeTireursData.Nom,
-                           Prénom = tableListeTireursData.Prenom, 
-                           Période = tableListeTireursData.Periode                           
+                           Prénom = tableListeTireursData.Prenom,
+                           Période = tableListeTireursData.Periode
                        }
                 );
             }
@@ -417,7 +417,7 @@ namespace WebApplication1.Models
             return membres;
         }
 
-        public static Categorie SearchCategorie(int annee) 
+        public static Categorie SearchCategorie(int annee)
         {
             if (annee >= 1926 && annee <= 1956) { return Categorie.Vétéran_70; }
             if (annee >= 1957 && annee <= 1966) { return Categorie.Vétéran_60; }
@@ -438,8 +438,8 @@ namespace WebApplication1.Models
         public List<MembreData> MembresWithPeriod
         {
             get
-                {
-                return Membres.Where(x => x.Période == Période).OrderBy(x=>x.Nom).ToList();
+            {
+                return Membres.Where(x => x.Période == Période).OrderBy(x => x.Nom).ToList();
             }
         }
     }

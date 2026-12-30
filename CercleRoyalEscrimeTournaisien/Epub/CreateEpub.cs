@@ -1,8 +1,8 @@
-﻿using VersOne.Epub;
-using HtmlAgilityPack;
+﻿using HtmlAgilityPack;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using VersOne.Epub;
 
 namespace ReaderEpub_20211215
 {
@@ -22,10 +22,10 @@ namespace ReaderEpub_20211215
             EpubBook book = EpubReader.ReadBook(fileToCreate);
             foreach (EpubTextContentFile textContentFile in book.ReadingOrder)
             {
-                PrintTextContentFile(textContentFile);                
+                PrintTextContentFile(textContentFile);
             }
 
-            File.WriteAllLines(fileToCreate.Replace(".epub",".epublaf"), rowsToCreate.Select(i => i.ToString()).ToArray());
+            File.WriteAllLines(fileToCreate.Replace(".epub", ".epublaf"), rowsToCreate.Select(i => i.ToString()).ToArray());
         }
         private void PrintTextContentFile(EpubTextContentFile textContentFile)
         {
@@ -49,7 +49,7 @@ namespace ReaderEpub_20211215
             {
                 output = string.Empty;
             }
-            output = output.Replace("\n"," ").Replace("&lt;", "").Replace("&gt;", "");
+            output = output.Replace("\n", " ").Replace("&lt;", "").Replace("&gt;", "");
 
             output = output.Trim();
             return output;

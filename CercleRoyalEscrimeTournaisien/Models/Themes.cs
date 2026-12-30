@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace CercleRoyalEscrimeTournaisien.Models
+﻿namespace CercleRoyalEscrimeTournaisien.Models
 {
     public class clsThemes
     {
@@ -8,7 +6,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
         {
             Theme = string.Empty;
             UrlTheme = string.Empty;
-            TitreTheme = string.Empty;            
+            TitreTheme = string.Empty;
             PhotoAdditionnelle = string.Empty;
         }
         public string Theme { get; set; }

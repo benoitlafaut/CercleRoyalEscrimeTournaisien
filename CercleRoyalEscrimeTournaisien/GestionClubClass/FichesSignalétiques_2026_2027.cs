@@ -4,7 +4,7 @@ using System.Linq;
 
 namespace WebApplication1.Models
 {
-    public  class FichesSignalétiques_2026_2027
+    public class FichesSignalétiques_2026_2027
     {
         public void Add_FichesSignalétiques_Motte_Baptiste(string period, List<MembreData> Membres)
         {
@@ -53,13 +53,13 @@ namespace WebApplication1.Models
                new Signaletique()
                {
                    Categorie = ListGuidTireur.SearchCategorie(1975),
-                   DateDeNaissance = new DateTime(1975, 12,17),
+                   DateDeNaissance = new DateTime(1975, 12, 17),
                    Email = new List<string>() { "benoit.lafaut@gmail.com", "benoit.lafaut@aginsurance.be" },
                    Telephone = new List<string>() { "0478/347895", "069/730082" },
                    FicheSignaletiqueUrl = "../../FileToUpload/FichesSignaletiques/Lafaut_Benoit.pdf",
                };
         }
-        public  void Add_FichesSignalétiques_Motte_Sébastien(string period, List<MembreData> Membres)
+        public void Add_FichesSignalétiques_Motte_Sébastien(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidSébastienMotte && x.Période == period))
             {
@@ -129,7 +129,7 @@ namespace WebApplication1.Models
                   Email = new List<string>() { "valerie_regis@live.be" },
                   NomMaman = "Chirez Valérie",
                   NomPapa = "Trannoy Régis",
-                  Telephone = new List<string>() {  },
+                  Telephone = new List<string>() { },
                   FicheSignaletiqueUrl = "../../FileToUpload/FichesSignaletiques/Trannoy_Félix.pdf",
               };
         }
@@ -164,7 +164,7 @@ namespace WebApplication1.Models
               {
                   Categorie = ListGuidTireur.SearchCategorie(2013),
                   DateDeNaissance = new DateTime(2013, 1, 18),
-                  Email = new List<string>() { "vandyalain@hotmail.com","sandrine.robert@laposte.net" },
+                  Email = new List<string>() { "vandyalain@hotmail.com", "sandrine.robert@laposte.net" },
                   NomMaman = "Robert Sandrine",
                   NomPapa = "Vandy Alain",
                   Telephone = new List<string>() { "0495775873", "0033637455402" },
@@ -203,10 +203,10 @@ namespace WebApplication1.Models
               {
                   Categorie = ListGuidTireur.SearchCategorie(2012),
                   DateDeNaissance = new DateTime(2012, 03, 28),
-                  Email = new List<string>() { "justine.hardeman@gmail.com","benedict.colpaert@gmail.com" },
+                  Email = new List<string>() { "justine.hardeman@gmail.com", "benedict.colpaert@gmail.com" },
                   NomMaman = "Hardeman Justine",
                   NomPapa = "Colpaert Benedict",
-                  Telephone = new List<string>() { "0484907188","0484753639","0496379936" },
+                  Telephone = new List<string>() { "0484907188", "0484753639", "0496379936" },
                   FicheSignaletiqueUrl = "../../FileToUpload/FichesSignaletiques/Colpaert_Eleonora.pdf",
               };
         }
@@ -306,8 +306,8 @@ namespace WebApplication1.Models
                    FicheSignaletiqueUrl = "../../FileToUpload/FichesSignaletiques/Simon_Amado.pdf",
                };
         }
-       
-        public  void Add_FichesSignalétiques_Deblocq_Oscar(string period, List<MembreData> Membres)
+
+        public void Add_FichesSignalétiques_Deblocq_Oscar(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidOscarDeblocq && x.Période == period))
             {
@@ -326,9 +326,9 @@ namespace WebApplication1.Models
                    FicheSignaletiqueUrl = "../../FileToUpload/FichesSignaletiques/Deblocq_Oscar.pdf",
                };
         }
-        
-                
-        public  void Add_FichesSignalétiques_Soyez_Rémi(string period, List<MembreData> Membres)
+
+
+        public void Add_FichesSignalétiques_Soyez_Rémi(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidRémiSoyez && x.Période == period))
             {
@@ -346,10 +346,10 @@ namespace WebApplication1.Models
                    Telephone = new List<string>() { "" },
                    FicheSignaletiqueUrl = "../../FileToUpload/FichesSignaletiques/Soyez_Rémi.pdf",
                };
-        }      
-      
-        
-        public  void Add_FichesSignalétiques_Mestdagh_Jordan(string period, List<MembreData> Membres)
+        }
+
+
+        public void Add_FichesSignalétiques_Mestdagh_Jordan(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidJordanMestdagh && x.Période == period))
             {
@@ -383,7 +383,7 @@ namespace WebApplication1.Models
                    FicheSignaletiqueUrl = "../../FileToUpload/FichesSignaletiques/Mestdag_Lili.pdf",
                };
         }
-        public  void Add_FichesSignalétiques_Siu_Martin(string period, List<MembreData> Membres)
+        public void Add_FichesSignalétiques_Siu_Martin(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidMartinSiu && x.Période == period))
             {
@@ -417,8 +417,8 @@ namespace WebApplication1.Models
                    FicheSignaletiqueUrl = "../../FileToUpload/FichesSignaletiques/Cosentini_Benedict.pdf",
                };
         }
-       
-       
+
+
         public void Add_FichesSignalétiques_Schrouf_Solal(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidSolalSchrouf && x.Période == period))
@@ -431,14 +431,14 @@ namespace WebApplication1.Models
                {
                    Categorie = ListGuidTireur.SearchCategorie(2017),
                    DateDeNaissance = new DateTime(2017, 10, 3),
-                   Email = new List<string>() { "mschrouf@gmail.com","actouzet@gmail.com" },
+                   Email = new List<string>() { "mschrouf@gmail.com", "actouzet@gmail.com" },
                    Telephone = new List<string>() { "0622305449", "0650819039" },
                    FicheSignaletiqueUrl = "../../FileToUpload/FichesSignaletiques/Schrouf_Solal.pdf",
                };
         }
-        
-       
-       
+
+
+
 
         public void Add_FichesSignalétiques_Verheye_Lucas(string period, List<MembreData> Membres)
         {
@@ -452,8 +452,8 @@ namespace WebApplication1.Models
                {
                    Categorie = ListGuidTireur.SearchCategorie(2016),
                    DateDeNaissance = new DateTime(2016, 2, 2),
-                   Email = new List<string>() { "cambierclaire@hotmail.com","everheye@hotmail.com" },
-                   Telephone = new List<string>() { "0472/856136","0472/282433" },
+                   Email = new List<string>() { "cambierclaire@hotmail.com", "everheye@hotmail.com" },
+                   Telephone = new List<string>() { "0472/856136", "0472/282433" },
                    FicheSignaletiqueUrl = "../../FileToUpload/FichesSignaletiques/Verheye_Lucas.pdf",
                };
         }
@@ -469,8 +469,8 @@ namespace WebApplication1.Models
                {
                    Categorie = ListGuidTireur.SearchCategorie(2016),
                    DateDeNaissance = new DateTime(2016, 9, 30),
-                   Email = new List<string>() { "solenne.lebreton@hotmail.com","tom28170@hotmail.com" },
-                   Telephone = new List<string>() { "0496/716464","0477/976066" },
+                   Email = new List<string>() { "solenne.lebreton@hotmail.com", "tom28170@hotmail.com" },
+                   Telephone = new List<string>() { "0496/716464", "0477/976066" },
                    FicheSignaletiqueUrl = "../../FileToUpload/FichesSignaletiques/Lecomte_Gwendal.pdf",
                };
         }
@@ -542,7 +542,7 @@ namespace WebApplication1.Models
                    FicheSignaletiqueUrl = "../../FileToUpload/FichesSignaletiques/Vercouter_Raedwald.pdf",
                };
         }
-        
+
         public void Add_FichesSignalétiques_Ivanov_Anaelle(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidAnaelleIvanov && x.Période == period))
@@ -600,8 +600,8 @@ namespace WebApplication1.Models
                    FicheSignaletiqueUrl = "../../FileToUpload/FichesSignaletiques/Dransart_NoelMarie.pdf",
                };
         }
-       
-       
+
+
         public void Add_FichesSignalétiques_Bracquart_Romain(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidRomainBracquart && x.Période == period))
@@ -621,7 +621,7 @@ namespace WebApplication1.Models
                    FicheSignaletiqueUrl = "../../FileToUpload/FichesSignaletiques/Bracquart_Romain.pdf",
                };
         }
-       
+
         public void Add_FichesSignalétiques_Segard_Gabriel(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidGabrielSegard && x.Période == period))
@@ -637,7 +637,7 @@ namespace WebApplication1.Models
                    Email = new List<string>() { "barbaix.alison@gmail.com" },
                    NomMaman = "Barbaix Alison",
                    NomPapa = "",
-                   Telephone = new List<string>() { "0491/102588","0474/922401" },
+                   Telephone = new List<string>() { "0491/102588", "0474/922401" },
                    FicheSignaletiqueUrl = "../../FileToUpload/FichesSignaletiques/Segard_Gabriel.pdf",
                };
         }

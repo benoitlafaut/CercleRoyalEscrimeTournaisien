@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using WebApplication1.Models;
 
-namespace CercleRoyalEscrimeTournaisien 
+namespace CercleRoyalEscrimeTournaisien
 {
     [Serializable]
     public class NosCoursTireurSelectionneModel
@@ -11,21 +11,21 @@ namespace CercleRoyalEscrimeTournaisien
         public NosCoursTireurSelectionneModel()
         {
         }
-        public Categorie Categorie 
+        public Categorie Categorie
         {
             get { return ListGuidTireur.SearchCategorie(Convert.ToDateTime(TireurSelectionne?.Birthdate).Year); }
-        }  
-        
+        }
+
         public string BirthDate
         {
             get { return Convert.ToDateTime(TireurSelectionne.Birthdate).Year.ToString(); }
-        }       
-       
+        }
+
         public TableListeTireursData TireurSelectionne { get; set; }
-        public List<Fichier> ListDesFichiersPourTireurSelectionne 
+        public List<Fichier> ListDesFichiersPourTireurSelectionne
         {
-            get 
-            { 
+            get
+            {
                 NosCoursDBMapper nosCoursDBMapper = new NosCoursDBMapper();
                 return nosCoursDBMapper.GetListDesFichiersPourTireurSelectionne(TireurSelectionne);
             }

@@ -3,8 +3,8 @@
 namespace CercleRoyalEscrimeTournaisien
 {
     public class ClassEnumLanguage
-    {    
-        public  enum EnumLanguage
+    {
+        public enum EnumLanguage
         {
             [Display(Name = "fra")]
             Français = 1,

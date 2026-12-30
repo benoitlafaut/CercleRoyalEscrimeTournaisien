@@ -4,9 +4,9 @@ using System.Linq;
 
 namespace WebApplication1.Models
 {
-    public  class Paiements_2023_2024
+    public class Paiements_2023_2024
     {
-        public  JoursDePrésence ChargerPresences()
+        public JoursDePrésence ChargerPresences()
         {
             JoursDePrésence joursDePrésence = new JoursDePrésence()
             {
@@ -857,7 +857,7 @@ namespace WebApplication1.Models
                             GuidConstantes.GuidLisaWaeselynck,
                             GuidConstantes.GuidMaybelleCarlier,
 
-                            GuidConstantes.GuidFabriceRazanajao,                            
+                            GuidConstantes.GuidFabriceRazanajao,
                             GuidConstantes.GuidEvaDufrasne,
                         }
                     },
@@ -1208,7 +1208,7 @@ namespace WebApplication1.Models
 
             return joursDePrésence;
         }
-        public  void Add_Paiements_Leclercq_Cyril(string period, List<MembreData> Membres)
+        public void Add_Paiements_Leclercq_Cyril(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidCyrilLeclercq && x.Période == period))
             {
@@ -1227,8 +1227,8 @@ namespace WebApplication1.Models
                     IsFicheSignaletiqueEnOrdre = true,
                     IsLocationMatérielEnOrdre = true,
                     IsLicenceEnOrdre = true,
-                    
-                    
+
+
                     PaiementsEffectues = new List<string>() { },
                     SeancesGratuites = new List<DateTime>()
                     {
@@ -1236,7 +1236,7 @@ namespace WebApplication1.Models
                     IsMatérielLoue = true
                 };
         }
-        public  void Add_Paiements_Motte_Baptiste(string period, List<MembreData> Membres)
+        public void Add_Paiements_Motte_Baptiste(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidBaptisteMotte && x.Période == period))
             {
@@ -1255,7 +1255,7 @@ namespace WebApplication1.Models
                     IsLocationMatérielEnOrdre = true,
                     IsFicheSignaletiqueEnOrdre = true,
                     IsLicenceEnOrdre = true,
-                    
+
                     PaiementsEffectues = new List<string>() { },
                     SeancesGratuites = new List<DateTime>()
                     {
@@ -1263,7 +1263,7 @@ namespace WebApplication1.Models
                     IsMatérielLoue = true
                 };
         }
-        public  void Add_Paiements_Motte_Abel(string period, List<MembreData> Membres)
+        public void Add_Paiements_Motte_Abel(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidAbelMotte && x.Période == period))
             {
@@ -1282,7 +1282,7 @@ namespace WebApplication1.Models
                     IsFicheSignaletiqueEnOrdre = true,
                     IsLicenceEnOrdre = true,
                     IsLocationMatérielEnOrdre = true,
-                    
+
                     PaiementsEffectues = new List<string>() { },
                     SeancesGratuites = new List<DateTime>()
                     {
@@ -1292,7 +1292,7 @@ namespace WebApplication1.Models
                     IsMatérielLoue = true
                 };
         }
-        public  void Add_Paiements_Trannoy_Félix(string period, List<MembreData> Membres)
+        public void Add_Paiements_Trannoy_Félix(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidFélixTrannoy && x.Période == period))
             {
@@ -1312,7 +1312,7 @@ namespace WebApplication1.Models
                     IsFicheSignaletiqueEnOrdre = true,
                     IsLicenceEnOrdre = true,
                     IsLocationMatérielEnOrdre = true,
-                    
+
                     PaiementsEffectues = new List<string>() { "260 euros", "50 euros" },
                     SeancesGratuites = new List<DateTime>()
                     {
@@ -1321,7 +1321,7 @@ namespace WebApplication1.Models
                 };
         }
 
-        public  void Add_Paiements_Courret_Margaux(string period, List<MembreData> Membres)
+        public void Add_Paiements_Courret_Margaux(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidMargauxCourret && x.Période == period))
             {
@@ -1340,7 +1340,7 @@ namespace WebApplication1.Models
                     IsLocationMatérielEnOrdre = true,
                     IsFicheSignaletiqueEnOrdre = true,
                     IsLicenceEnOrdre = true,
-                    
+
                     PaiementsEffectues = new List<string>() { },
                     SeancesGratuites = new List<DateTime>()
                     {
@@ -1350,9 +1350,9 @@ namespace WebApplication1.Models
                     IsMatérielLoue = true
                 };
         }
-     
 
-        public  void Add_Paiements_Razanajao_Fabrice(string period, List<MembreData> Membres)
+
+        public void Add_Paiements_Razanajao_Fabrice(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidFabriceRazanajao && x.Période == period))
             {
@@ -1370,7 +1370,7 @@ namespace WebApplication1.Models
                     IsCotisationEnOrdre = true,
                     IsFicheSignaletiqueEnOrdre = true,
                     IsLicenceEnOrdre = true,
-                    
+
                     PaiementsEffectues = new List<string>() { },
                     SeancesGratuites = new List<DateTime>()
                     {
@@ -1379,7 +1379,7 @@ namespace WebApplication1.Models
                 };
         }
 
-        public  void Add_Paiements_Dufrasne_Eva(string period, List<MembreData> Membres)
+        public void Add_Paiements_Dufrasne_Eva(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidEvaDufrasne && x.Période == period))
             {
@@ -1398,7 +1398,7 @@ namespace WebApplication1.Models
                     IsFicheSignaletiqueEnOrdre = true,
                     IsLicenceEnOrdre = true,
                     IsLocationMatérielEnOrdre = true,
-                    
+
                     PaiementsEffectues = new List<string>() { },
                     SeancesGratuites = new List<DateTime>()
                     {
@@ -1409,7 +1409,7 @@ namespace WebApplication1.Models
                 };
         }
 
-        public  void Add_Paiements_Carlier_Maybelle(string period, List<MembreData> Membres)
+        public void Add_Paiements_Carlier_Maybelle(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidMaybelleCarlier && x.Période == period))
             {
@@ -1428,7 +1428,7 @@ namespace WebApplication1.Models
                     IsFicheSignaletiqueEnOrdre = true,
                     IsLicenceEnOrdre = false,
                     IsLocationMatérielEnOrdre = true,
-                    
+
                     PaiementsEffectues = new List<string>() { },
                     SeancesGratuites = new List<DateTime>()
                     {
@@ -1436,7 +1436,7 @@ namespace WebApplication1.Models
                     IsMatérielLoue = true
                 };
         }
-        public  void Add_Paiements_Deblocq_Oscar(string period, List<MembreData> Membres)
+        public void Add_Paiements_Deblocq_Oscar(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidOscarDeblocq && x.Période == period))
             {
@@ -1451,11 +1451,11 @@ namespace WebApplication1.Models
                     IsCotisationCarte2 = false,
                     IsCotisationCarte3 = false,
                     IsCotisationCarte4 = false,
-                    IsLocationMatérielEnOrdre=true,
+                    IsLocationMatérielEnOrdre = true,
                     IsCotisationEnOrdre = true,
                     IsFicheSignaletiqueEnOrdre = true,
                     IsLicenceEnOrdre = true,
-                    
+
                     PaiementsEffectues = new List<string>() { },
                     SeancesGratuites = new List<DateTime>()
                     {
@@ -1463,7 +1463,7 @@ namespace WebApplication1.Models
                     IsMatérielLoue = true
                 };
         }
-        public  void Add_Paiements_Deblocq_Judith(string period, List<MembreData> Membres)
+        public void Add_Paiements_Deblocq_Judith(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidJudithDeblocq && x.Période == period))
             {
@@ -1482,7 +1482,7 @@ namespace WebApplication1.Models
                     IsLocationMatérielEnOrdre = true,
                     IsFicheSignaletiqueEnOrdre = true,
                     IsLicenceEnOrdre = true,
-                    
+
                     PaiementsEffectues = new List<string>() { },
                     SeancesGratuites = new List<DateTime>()
                     {
@@ -1490,13 +1490,13 @@ namespace WebApplication1.Models
                     IsMatérielLoue = true
                 };
         }
-        public  void Add_Paiements_Barbery_Arthur(string period, List<MembreData> Membres)
+        public void Add_Paiements_Barbery_Arthur(string period, List<MembreData> Membres)
         {
-            if (!Membres.Any(x => x.GuidId ==GuidConstantes.GuidArthurBarbery && x.Période == period))
+            if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidArthurBarbery && x.Période == period))
             {
                 return;
             }
-            Membres.Where(x => x.GuidId ==GuidConstantes.GuidArthurBarbery && x.Période == period).FirstOrDefault().Paiement =
+            Membres.Where(x => x.GuidId == GuidConstantes.GuidArthurBarbery && x.Période == period).FirstOrDefault().Paiement =
                 new Paiement()
                 {
                     Periode = Periode.Period_2023_2024,
@@ -1506,10 +1506,10 @@ namespace WebApplication1.Models
                     IsCotisationCarte3 = false,
                     IsCotisationCarte4 = false,
                     IsCotisationEnOrdre = true,
-                    IsLocationMatérielEnOrdre =true,
+                    IsLocationMatérielEnOrdre = true,
                     IsFicheSignaletiqueEnOrdre = true,
                     IsLicenceEnOrdre = false,
-                    
+
                     PaiementsEffectues = new List<string>() { },
                     SeancesGratuites = new List<DateTime>()
                     {
@@ -1517,7 +1517,7 @@ namespace WebApplication1.Models
                     IsMatérielLoue = true
                 };
         }
-        public  void Add_Paiements_Waeselynck_Lisa(string period, List<MembreData> Membres)
+        public void Add_Paiements_Waeselynck_Lisa(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidLisaWaeselynck && x.Période == period))
             {
@@ -1536,7 +1536,7 @@ namespace WebApplication1.Models
                     IsFicheSignaletiqueEnOrdre = true,
                     IsLicenceEnOrdre = true,
                     IsLocationMatérielEnOrdre = true,
-                    
+
                     PaiementsEffectues = new List<string>() { },
                     SeancesGratuites = new List<DateTime>()
                     {
@@ -1544,8 +1544,8 @@ namespace WebApplication1.Models
                     IsMatérielLoue = true
                 };
         }
-     
-        public  void Add_Paiements_Soyez_Rémi(string period, List<MembreData> Membres)
+
+        public void Add_Paiements_Soyez_Rémi(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidRémiSoyez && x.Période == period))
             {
@@ -1563,8 +1563,8 @@ namespace WebApplication1.Models
                     IsCotisationEnOrdre = true,
                     IsFicheSignaletiqueEnOrdre = true,
                     IsLicenceEnOrdre = true,
-                     IsLocationMatérielEnOrdre= true,
-                    
+                    IsLocationMatérielEnOrdre = true,
+
                     PaiementsEffectues = new List<string>() { },
                     SeancesGratuites = new List<DateTime>()
                     {
@@ -1572,8 +1572,8 @@ namespace WebApplication1.Models
                     IsMatérielLoue = false
                 };
         }
-       
-        public  void Add_Paiements_Cle_Leander(string period, List<MembreData> Membres)
+
+        public void Add_Paiements_Cle_Leander(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidLeanderCle && x.Période == period))
             {
@@ -1592,7 +1592,7 @@ namespace WebApplication1.Models
                     IsCotisationEnOrdre = true,
                     IsFicheSignaletiqueEnOrdre = true,
                     IsLicenceEnOrdre = false,
-                    
+
                     PaiementsEffectues = new List<string>() { },
                     SeancesGratuites = new List<DateTime>()
                     {
@@ -1602,12 +1602,12 @@ namespace WebApplication1.Models
                     IsMatérielLoue = true
                 };
         }
-       
-      
-       
-       
-        
-        public  void Add_Paiements_Couturiaux_Arthur(string period, List<MembreData> Membres)
+
+
+
+
+
+        public void Add_Paiements_Couturiaux_Arthur(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidArthurCouturiaux && x.Période == period))
             {
@@ -1635,7 +1635,7 @@ namespace WebApplication1.Models
                     IsMatérielLoue = true
                 };
         }
-        public  void Add_Paiements_Mestdagh_Jordan(string period, List<MembreData> Membres)
+        public void Add_Paiements_Mestdagh_Jordan(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidJordanMestdagh && x.Période == period))
             {
@@ -1664,7 +1664,7 @@ namespace WebApplication1.Models
                     IsMatérielLoue = true
                 };
         }
-        public  void Add_Paiements_Siu_Martin(string period, List<MembreData> Membres)
+        public void Add_Paiements_Siu_Martin(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidMartinSiu && x.Période == period))
             {
@@ -1693,7 +1693,7 @@ namespace WebApplication1.Models
                     IsMatérielLoue = true
                 };
         }
-        public  void Add_Paiements_Vercouter_Raedwald(string period, List<MembreData> Membres)
+        public void Add_Paiements_Vercouter_Raedwald(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidRaedwaldVercouter && x.Période == period))
             {
@@ -1721,6 +1721,6 @@ namespace WebApplication1.Models
                     },
                     IsMatérielLoue = true
                 };
-        }  
+        }
     }
 }

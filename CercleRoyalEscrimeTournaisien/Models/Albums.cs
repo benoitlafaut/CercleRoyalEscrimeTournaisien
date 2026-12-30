@@ -8,7 +8,7 @@ namespace CercleRoyalEscrimeTournaisien
         public Albums()
         {
             NumeroAlbumCurrent = 12;
-            NumeroPhotoOfAlbumCurrent = 1;  
+            NumeroPhotoOfAlbumCurrent = 1;
         }
         public int NumeroAlbumCurrent { get; set; }
         public int NumeroPhotoOfAlbumCurrent { get; set; }
@@ -26,7 +26,7 @@ namespace CercleRoyalEscrimeTournaisien
                 return ListeDesAlbums.First(x => x.Key == NumeroAlbumCurrent.ToString()).Value;
             }
         }
-     
+
 
         public IDictionary<string, string> ListeDesAlbums
         {
@@ -50,7 +50,7 @@ namespace CercleRoyalEscrimeTournaisien
             }
         }
 
-       // public string NomAlbumSelected { get; set; }
+        // public string NomAlbumSelected { get; set; }
 
 
         public int GetMaxPhotosOfAlbumCurrent()

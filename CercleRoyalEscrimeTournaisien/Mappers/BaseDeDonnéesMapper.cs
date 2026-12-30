@@ -8,18 +8,18 @@ namespace CercleRoyalEscrimeTournaisien.Mappers
 {
     [Serializable]
     public class BaseDeDonnéesMapper
-    {     
+    {
 
         public List<TableListeTireursData> GetTableListeTireursData(HttpServerUtilityBase serverTmp, string période, bool hasRemoveAllTireursWithDateFinFilled)
         {
             List<TableListeTireursData> tireursDataList = this.GetValueStartsWith<List<TableListeTireursData>>("ChargerTableListeTireursDataSession");
 
-            if (hasRemoveAllTireursWithDateFinFilled) 
+            if (hasRemoveAllTireursWithDateFinFilled)
             {
                 if (tireursDataList != null)
                 {
                     return tireursDataList;
-                } 
+                }
             }
 
             tireursDataList = new List<TableListeTireursData>() { };
@@ -68,7 +68,7 @@ namespace CercleRoyalEscrimeTournaisien.Mappers
                                 IsLocationMaterielEnOrdre = (bool)reader["IsLocationMaterielEnOrdre"],
                                 IsFicheSignaletiqueEnOrdre = (bool)reader["IsFicheSignaletiqueEnOrdre"],
                                 IsTeeShirtsPayeesEnOrdre = (bool)reader["IsTeeShirtsPayeesEnOrdre"],
-                                IsMaterielLoue = (bool)reader["IsMaterielLoue"],    
+                                IsMaterielLoue = (bool)reader["IsMaterielLoue"],
                                 IsCotisationEnOrdre = (bool)reader["IsCotisationEnOrdre"],
                                 DateFinDEscrime = reader["DateFinDEscrime"] == DBNull.Value ? "" : (string)reader["DateFinDEscrime"],
                             });
@@ -109,12 +109,12 @@ namespace CercleRoyalEscrimeTournaisien.Mappers
         public List<TableDesLecons> GetTableDesLecons(string armeSelected, HttpServerUtilityBase serverTmp, string période)
         {
             List<TableDesLecons> tableDesLeconsList = this.GetValueStartsWith<List<TableDesLecons>>("ChargerTableDesLecons");
-            
+
             tableDesLeconsList = new List<TableDesLecons>() { };
 
             var path = serverTmp.MapPath("/App_Data/Poules.accdb");
             string ConnectionString = "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" + path + ";Mode=Read;Persist Security Info=True";
-            
+
             string mySelectQuery;
             if (string.IsNullOrEmpty(armeSelected))
             {

@@ -15,7 +15,7 @@ namespace CercleRoyalEscrimeTournaisien
                 name: "Default",
                 url: "{controller}/{action}/{id}",
                 defaults: new { controller = "Home", action = "Redirect", id = UrlParameter.Optional }
-            );        
+            );
 
         }
     }

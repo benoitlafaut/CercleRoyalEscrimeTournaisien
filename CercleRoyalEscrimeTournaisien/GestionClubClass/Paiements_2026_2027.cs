@@ -80,7 +80,7 @@ namespace WebApplication1.Models
                 HttpContext.Current.Session.Add("ChargerJoursDePrésenceSession", joursDePrésence);
 
                 return joursDePrésence;
-            }                        
+            }
         }
         private T GetValueStartsWith<T>(string key)
         {

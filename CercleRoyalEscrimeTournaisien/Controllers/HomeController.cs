@@ -1,22 +1,22 @@
-﻿using System.Web.Mvc;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web.UI;
-using System;
-using VersOne.Epub;
+﻿using CercleRoyalEscrimeTournaisien.Models;
 using HtmlAgilityPack;
-using System.IO;
-using CercleRoyalEscrimeTournaisien.Models;
-using System.Web.Script.Serialization;
+using System;
+using System.Collections.Generic;
 using System.Data;
+using System.IO;
+using System.Linq;
 using System.Reflection;
 using System.Runtime.Serialization.Formatters.Binary;
+using System.Web.Mvc;
+using System.Web.Script.Serialization;
+using System.Web.UI;
+using VersOne.Epub;
 
 
 namespace CercleRoyalEscrimeTournaisien
 {
     public class HomeController : Controller
-    {     
+    {
 
         [OutputCache(Location = OutputCacheLocation.None, NoStore = true)]
         public ActionResult Redirect()
@@ -31,7 +31,7 @@ namespace CercleRoyalEscrimeTournaisien
             return View(PartialViewNames.MainPage);
         }
 
-       
+
 
         [OutputCache(Location = OutputCacheLocation.None, NoStore = true)]
         public ActionResult Agenda()
@@ -193,7 +193,7 @@ namespace CercleRoyalEscrimeTournaisien
         }
 
 
-        
+
 
         [HttpPost]
         public JsonResult ChargerEpub(ModelViewEpubFile modelViewEpubFile)
@@ -223,10 +223,10 @@ namespace CercleRoyalEscrimeTournaisien
             ModelEpub20042023 modelEpub20042023 = new ModelEpub20042023()
             {
                 RowsToRead = (result.Split(new string[] { "\n", "\r\n" }, StringSplitOptions.RemoveEmptyEntries)).ToList()
-            };            
-            
+            };
+
             return Json(new { modelEpub20042023 = RenderRazorViewToString("ReadEpub20042023", modelEpub20042023) }, JsonRequestBehavior.AllowGet);
-        }        
+        }
 
         private static string Serialize(object o)
         {
@@ -413,10 +413,10 @@ namespace CercleRoyalEscrimeTournaisien
             foreach (HtmlNode node in htmlDocument.DocumentNode.SelectNodes("//text()"))
             {
                 string textFormatted = (GetText(node.InnerText)).Replace("«", "").Replace("&amp;", " et ").Replace("»", "").Replace("&#160;", " ").Replace("&nbsp;", " ").Replace("—", "");
-                
+
                 if (textFormatted != string.Empty)
                 {
-                   
+
 
                     if (!textFormatted.EndsWith(".")) { textFormatted += "."; }
                     RowsToCreate += " " + textFormatted;
@@ -462,16 +462,16 @@ namespace CercleRoyalEscrimeTournaisien
                 modelViewEpubFile.NewBooksListSelect.AddRange(searchResponse);
             }
 
-           
+
 
             return Json(new { modelViewEpubFile = RenderRazorViewToString("ScreenPDFPage", modelViewEpubFile) }, JsonRequestBehavior.AllowGet);
         }
 
-        
 
-      
 
-      
+
+
+
     }
 }
 

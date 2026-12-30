@@ -90,8 +90,8 @@ namespace CercleRoyalEscrimeTournaisien
             TryAdd(libelléTheme2,
                     "La flèche",
                     "https://www.youtube.com/embed/PPHrpJfwD64?start=220&end=230&autoplay=1",
-                    ""); 
-            
+                    "");
+
             TryAdd(libelléTheme2,
                     "La distance",
                     "https://www.youtube.com/embed/lRVTkVc8AJY?start=1&end=142&autoplay=1",
@@ -140,7 +140,7 @@ namespace CercleRoyalEscrimeTournaisien
                    "https://www.youtube.com/embed/mFYFQ8clY80?start=176&end=216&autoplay=1",
                    "");
 
-          
+
 
             #endregion
 
@@ -160,12 +160,12 @@ namespace CercleRoyalEscrimeTournaisien
                         "La garde à l'épée",
                         "https://www.youtube.com/embed/ozPcWw-MOQM?start=15&end=52&autoplay=1",
                     "");
- 
+
             TryAdd(libelléTheme3,
                         "Le fleuret",
                         "https://www.youtube.com/embed/rMjLZEYEbcs?start=310&end=351&autoplay=1",
                     "'lefleuret.jpg'");
-           
+
             TryAdd(libelléTheme3,
                         "L'épée",
                         "https://www.youtube.com/embed/rMjLZEYEbcs?start=353&end=378&autoplay=1",
@@ -205,10 +205,10 @@ namespace CercleRoyalEscrimeTournaisien
                   "'lapositionpreparatoire.jpg'");
             #endregion
 
-            AllTitresThemeDistinct = ALL_Themes.Select(x=>x.Theme).ToList().Distinct();
+            AllTitresThemeDistinct = ALL_Themes.Select(x => x.Theme).ToList().Distinct();
 
             ALL_ThemesSelected = ALL_Themes.Where(x => x.Theme == AllTitresThemeDistinct.ElementAt(Convert.ToInt32(NewSelectedIndexTheme)));
-            
+
         }
         public string ThemeSelectionne { get; set; }
         public string Newsletter { get; set; }

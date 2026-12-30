@@ -69,7 +69,7 @@ namespace CercleRoyalEscrimeTournaisien
                 if (tireurSelectionne == null) { return View(nosCoursParTireurLoginModel); }
                 nosCoursParTireurLoginModel.UserNameSelectionne = tireurSelectionne.Prenom + " " + tireurSelectionne.Nom;
             }
-            
+
             return View(nosCoursParTireurLoginModel);
         }
 
@@ -246,7 +246,7 @@ namespace CercleRoyalEscrimeTournaisien
         public ActionResult NosCoursTireurSelectionne()
         {
             TableListeTireursData tireurSelectionne = this.GetValueStartsWith<TableListeTireursData>("tireurSelectionne");
-            
+
             if (tireurSelectionne == null)
             {
                 return RedirectToAction("NosCoursParTireurLogin", "MainPage");
@@ -254,11 +254,11 @@ namespace CercleRoyalEscrimeTournaisien
 
             SauvegardeInDB(tireurSelectionne);
 
-            NosCoursTireurSelectionneModel nosCoursTireurSelectionneModel = new NosCoursTireurSelectionneModel() 
-            { 
+            NosCoursTireurSelectionneModel nosCoursTireurSelectionneModel = new NosCoursTireurSelectionneModel()
+            {
                 TireurSelectionne = tireurSelectionne
-            };            
-            
+            };
+
             return View(Constantes.NosCoursTireurSelectionne, nosCoursTireurSelectionneModel);
         }
         private void SauvegardeInDB(TableListeTireursData tireurSelectionne)
@@ -350,14 +350,14 @@ namespace CercleRoyalEscrimeTournaisien
             string period2026_2027 = "2026-2027";
 
             BaseDeDonnéesMapper baseDeDonnéesMapper = new BaseDeDonnéesMapper();
-            List<TableListeTireursData>  tireursData = baseDeDonnéesMapper.GetTableListeTireursData(Server, period2026_2027, true);
+            List<TableListeTireursData> tireursData = baseDeDonnéesMapper.GetTableListeTireursData(Server, period2026_2027, true);
 
             TableListeTireursData tireurData = tireursData.FirstOrDefault(x => x.Prenom == nomAndPrenom[0] && x.Nom == nomAndPrenom[1]);
 
-            bool isSuccessful = tireurData.Birthdate == passwordSelectionne || passwordSelectionne == "23/10/1970"; 
-      
+            bool isSuccessful = tireurData.Birthdate == passwordSelectionne || passwordSelectionne == "23/10/1970";
+
             System.Web.HttpContext.Current.Session.Add("tireurSelectionne", Serialize(new TableListeTireursData()));
-            
+
             if (isSuccessful)
             {
                 System.Web.HttpContext.Current.Session.Add("tireurSelectionne", Serialize(tireurData));
@@ -379,7 +379,7 @@ namespace CercleRoyalEscrimeTournaisien
             }
         }
 
-        
+
 
         [HttpPost]
         public JsonResult ChargerEpubNew28012024()
@@ -400,7 +400,7 @@ namespace CercleRoyalEscrimeTournaisien
             return result.Replace("&rsquo;", "'").Replace("&nbsp;", "").Replace("&mdash;", "").Replace("&ndash;", "");
         }
 
-       
+
 
         [HttpGet]
         public JsonResult GetAllUrls(ModelBDFile modelBDFile)
@@ -434,7 +434,7 @@ namespace CercleRoyalEscrimeTournaisien
         [HttpPost]
         [AllowAnonymous]
         [ValidateAntiForgeryToken]
-        public  ActionResult LogonControl(ModelLogon model)
+        public ActionResult LogonControl(ModelLogon model)
         {
             ModelLogonValidator modelLogonValidator = new ModelLogonValidator();
             ValidationResult validationResult = modelLogonValidator.Validate(model);
@@ -455,7 +455,7 @@ namespace CercleRoyalEscrimeTournaisien
         }
 
         [HttpPost]
-        public Task<ActionResult> TakeAccountTireursOK(string  isNotTakeAccountTireursOK, string period)
+        public Task<ActionResult> TakeAccountTireursOK(string isNotTakeAccountTireursOK, string period)
         {
             EscrimeursListe escrimeursListe = new EscrimeursListe(Server, period)
             {
@@ -467,7 +467,7 @@ namespace CercleRoyalEscrimeTournaisien
         [HttpPost]
         public Task<ActionResult> ChangePeriode(string period)
         {
-            EscrimeursListe escrimeursListe = new EscrimeursListe(Server,period)
+            EscrimeursListe escrimeursListe = new EscrimeursListe(Server, period)
             {
                 Periode = period
             };
@@ -475,17 +475,17 @@ namespace CercleRoyalEscrimeTournaisien
             return Task.FromResult<ActionResult>(View("AdministrationPage", escrimeursListe));
 
         }
-          
-       
 
-       
+
+
+
         [HttpGet]
         public Task<ActionResult> SwitchToDossierPhotos(Guid switchToDossierPhotosGuid)
         {
             SwitchToDossierPhotosViewModel switchToDossierPhotosViewModel = new SwitchToDossierPhotosViewModel
             {
                 SwitchToDossierPhotosGuid = switchToDossierPhotosGuid
-            };                 
+            };
 
             return Task.FromResult<ActionResult>(View("SwitchToDossierPhotos", switchToDossierPhotosViewModel));
         }
@@ -604,7 +604,7 @@ namespace CercleRoyalEscrimeTournaisien
 
             //    using (ExcelRange Rng = workSheet.Cells[1, 1, 1, 50])
             //    {
-                    
+
             //        Rng.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
             //        Rng.Style.VerticalAlignment = ExcelVerticalAlignment.Center;
             //    }
@@ -622,7 +622,7 @@ namespace CercleRoyalEscrimeTournaisien
             //            if (tireur.Signaletique.Email.Count > 0) { workSheet.Cells[indexRow, 5].Value = tireur.Signaletique.Email[0]; }
             //            if (tireur.Signaletique.Email.Count > 1) { workSheet.Cells[indexRow, 6].Value = tireur.Signaletique.Email[1]; }
             //            if (tireur.Signaletique.Email.Count > 2) { workSheet.Cells[indexRow, 7].Value = tireur.Signaletique.Email[2]; }
-    
+
             //            if (tireur.Signaletique.Telephone.Count > 0) { workSheet.Cells[indexRow, 8].Value = tireur.Signaletique.Telephone[0]; }
             //            if (tireur.Signaletique.Telephone.Count > 1) { workSheet.Cells[indexRow, 9].Value = tireur.Signaletique.Telephone[1]; }
             //            if (tireur.Signaletique.Telephone.Count > 2) { workSheet.Cells[indexRow, 10].Value = tireur.Signaletique.Telephone[2]; }
@@ -810,7 +810,7 @@ namespace CercleRoyalEscrimeTournaisien
                 {
                     try { System.IO.File.Delete(tempExportPath); } catch { }
                 }
-            }          
+            }
         }
         private static string GetInteropText(Excel.Worksheet ws, int row, int col)
         {
@@ -1427,7 +1427,7 @@ namespace CercleRoyalEscrimeTournaisien
 
             //return File(stream, "application/octet-stream", excelName);
         }
-     
+
 
         private static void MergeRange(Excel.Worksheet ws, int r1, int c1, int r2, int c2)
         {
@@ -1536,8 +1536,8 @@ namespace CercleRoyalEscrimeTournaisien
             finally { ReleaseCom(rng); }
         }
 
-        
-       
+
+
 
 
         private string TransformText(string pot)
@@ -1590,7 +1590,7 @@ namespace CercleRoyalEscrimeTournaisien
             else
             {
                 return string.Empty;
-            }            
+            }
         }
         private DateTime GetCellValueDate(object cellValue)
         {
@@ -1631,7 +1631,7 @@ namespace CercleRoyalEscrimeTournaisien
             }
         }
 
-       
+
         #endregion
     }
 

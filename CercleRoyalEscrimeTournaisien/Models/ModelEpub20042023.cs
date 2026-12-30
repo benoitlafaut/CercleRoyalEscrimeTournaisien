@@ -6,9 +6,9 @@ namespace CercleRoyalEscrimeTournaisien.Models
     [Serializable]
     public class ModelEpub20042023
     {
-        public ModelEpub20042023() 
+        public ModelEpub20042023()
         {
-            RowsToRead = new List<string>() { } ;
+            RowsToRead = new List<string>() { };
             CurrentStepToListen = 1;
             IsLivreCharge = false;
         }

@@ -5,7 +5,6 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.OleDb;
-using System.Data.SqlClient;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -121,7 +120,7 @@ namespace CercleRoyalEscrimeTournaisien
             return View(Constantes.Poules, poulesViewModel);
         }
 
-       
+
 
         [OutputCache(Location = OutputCacheLocation.None, NoStore = true)]
         public ActionResult AfficherLesLecons(string armeSelected)
@@ -174,7 +173,7 @@ namespace CercleRoyalEscrimeTournaisien
             poulesViewModel.InitSession();
 
             return Json(new
-            { 
+            {
             }, JsonRequestBehavior.AllowGet);
 
         }
@@ -369,7 +368,7 @@ namespace CercleRoyalEscrimeTournaisien
             BaseDeDonnéesMapper baseDeDonnéesMapper = new BaseDeDonnéesMapper();
             List<TableListeTireursData> tableTireurs = baseDeDonnéesMapper.GetTableListeTireursData(Server, period2026_2027, true);
             TableListeTireursData tireur = tableTireurs.FirstOrDefault(x => x.GuidTireur == guidTireur);
-            
+
             if (tireur == null)
             {
                 PoulesViewModel poulesViewModelNull = new PoulesViewModel(Server)
@@ -561,7 +560,7 @@ namespace CercleRoyalEscrimeTournaisien
                 conn.Open();
 
                 string mySelectQuery = "INSERT INTO TableDesLecons (GuidTireur,ArmeSelected)" +
-                    "Values ('" + newComerGuidTireur                   
+                    "Values ('" + newComerGuidTireur
                     + "','Fleuret')";
 
                 using (var cmd = new OleDbCommand(mySelectQuery, conn))
@@ -610,15 +609,15 @@ namespace CercleRoyalEscrimeTournaisien
             PoulesViewModel poulesViewModel = new PoulesViewModel(Server);
 
             BaseDeDonnéesMapper baseDeDonnéesMapper = new BaseDeDonnéesMapper();
-            List<TableListeTireursData> tableTireurs = baseDeDonnéesMapper.GetTableListeTireursData(Server, period2026_2027,true);
+            List<TableListeTireursData> tableTireurs = baseDeDonnéesMapper.GetTableListeTireursData(Server, period2026_2027, true);
 
-            List<string> tireursList =  poulesViewModel.PoulesDuJourList.Select(x=>x.Tireur).ToList();
+            List<string> tireursList = poulesViewModel.PoulesDuJourList.Select(x => x.Tireur).ToList();
             List<string> guidTireurList = new List<string>() { };
 
             foreach (string tireur in tireursList)
             {
                 String guid = tableTireurs.FirstOrDefault(x => x.Prenom + " " + x.Nom == tireur).GuidTireur;
-                
+
                 guidTireurList.Add(guid);
             }
 
@@ -701,7 +700,7 @@ namespace CercleRoyalEscrimeTournaisien
                     cmd.Parameters.AddWithValue("?", tableListeTireursData.SeancesGratuites);
                     cmd.Parameters.AddWithValue("?", tableListeTireursData.IsMaterielLoue);
                     cmd.Parameters.AddWithValue("?", tableListeTireursData.DateFinDEscrime);
-                    cmd.Parameters.AddWithValue("?", tableListeTireursData.GuidTireur);                    
+                    cmd.Parameters.AddWithValue("?", tableListeTireursData.GuidTireur);
 
                     using (var reader = cmd.ExecuteReader())
                     {
@@ -711,7 +710,7 @@ namespace CercleRoyalEscrimeTournaisien
 
             poulesViewModel.InitSession();
 
-            return Json(new { redirectUrl = Url.Action("ModifierLesDatasDUnTireur", "Poules") });        
+            return Json(new { redirectUrl = Url.Action("ModifierLesDatasDUnTireur", "Poules") });
         }
 
         [HttpPost]
@@ -731,11 +730,11 @@ namespace CercleRoyalEscrimeTournaisien
                 conn.Open();
                 using (var cmd = new OleDbCommand(mySelectQuery, conn))
                 {
- 
+
                     cmd.Parameters.AddWithValue("?", myRequestModifierUnTireur.NewComerBirthDate);
                     cmd.Parameters.AddWithValue("?", myRequestModifierUnTireur.NewComerGuidTireur.ToUpper());
                     cmd.Parameters.AddWithValue("?", period2026_2027);
-                    
+
                     using (var reader = cmd.ExecuteReader())
                     {
                     }
@@ -1109,7 +1108,7 @@ namespace CercleRoyalEscrimeTournaisien
 
             PoulesViewModel poulesViewModel = new PoulesViewModel(Server);
             string nomTireurSelectionne = poulesViewModel.ListTireurs.FirstOrDefault(x => x.Key == guidTireurSelected).Value;
-            
+
             var path = Server.MapPath("/App_Data/Poules.accdb");
             string ConnectionString = "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" + path + ";Mode=Read;Persist Security Info=True";
             string mySelectQuery = " SELECT DateDeLaPoule FROM TableDesTireursPourUnePouleDuJour Where Tireur = ? GROUP BY DateDeLaPoule";
@@ -1132,7 +1131,7 @@ namespace CercleRoyalEscrimeTournaisien
                 }
             }
 
-            TireurPresenceDates = TireurPresenceDates.OrderByDescending(d => DateTime.ParseExact(d,"dd/MM/yyyy",CultureInfo.InvariantCulture)).ToList();
+            TireurPresenceDates = TireurPresenceDates.OrderByDescending(d => DateTime.ParseExact(d, "dd/MM/yyyy", CultureInfo.InvariantCulture)).ToList();
 
             return PartialView("PartialViewDatePresenceList", TireurPresenceDates);
 
@@ -1147,7 +1146,7 @@ namespace CercleRoyalEscrimeTournaisien
 
 
             BaseDeDonnéesMapper baseDeDonnéesMapper = new BaseDeDonnéesMapper();
-            List<TableListeTireursData> tableTireurs = baseDeDonnéesMapper.GetTableListeTireursData(Server, period2026_2027,true);
+            List<TableListeTireursData> tableTireurs = baseDeDonnéesMapper.GetTableListeTireursData(Server, period2026_2027, true);
             List<TableListeTireursData> tableTireursFiltered = tableTireurs.Where(x => tireurs.Contains(x.GuidTireur)).ToList();
 
             List<TableListeTireursData> tableTireursFilteredWithCategorieU11 = new List<TableListeTireursData>() { };

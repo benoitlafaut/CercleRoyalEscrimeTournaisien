@@ -11,14 +11,14 @@ namespace WebApplication1.Models
     {
         public HttpServerUtilityBase ServerTmp { get; set; }
         public JoursDePrésence JoursDePrésence
-        { 
+        {
             get
             {
                 switch (Periode)
                 {
                     case "2022-2023":
-                        //Paiements_2022_2023 paiements_2022_2023 = new Paiements_2022_2023();
-                        //return paiements_2022_2023.ChargerPresences();
+                    //Paiements_2022_2023 paiements_2022_2023 = new Paiements_2022_2023();
+                    //return paiements_2022_2023.ChargerPresences();
                     case "2023-2024":
                         Paiements_2023_2024 paiements_2023_2024 = new Paiements_2023_2024();
                         return paiements_2023_2024.ChargerPresences();
@@ -35,7 +35,7 @@ namespace WebApplication1.Models
                         Paiements_2025_2026 paiements_Default = new Paiements_2025_2026();
                         return paiements_Default.ChargerPresences();
                 }
-            } 
+            }
         }
         public string Periode { get; set; }
         public List<MembreData> Membres { get; set; }
@@ -80,11 +80,11 @@ namespace WebApplication1.Models
                     Add_FichesSignalétiques_2025_2026();
                     Add_Paiements_2025_2026();
                     break;
-                case "2026-2027":                       
-                    Membres = new List<MembreData>(){ };                       
-                    Add_NewProcedure_ToAddFichesAndPaiements_2026_2027();                   
+                case "2026-2027":
+                    Membres = new List<MembreData>() { };
+                    Add_NewProcedure_ToAddFichesAndPaiements_2026_2027();
                     break;
-            }            
+            }
         }
         private void Add_FichesSignalétiques_2024_2025()
         {
@@ -135,22 +135,22 @@ namespace WebApplication1.Models
             fichesSignalétiques_2022_2023.Add_FichesSignalétiques_Leclercq_Cyril(period, Membres);
             fichesSignalétiques_2022_2023.Add_FichesSignalétiques_Deblocq_Judith(period, Membres);
             fichesSignalétiques_2022_2023.Add_FichesSignalétiques_Deblocq_Oscar(period, Membres);
-            fichesSignalétiques_2022_2023.Add_FichesSignalétiques_Carlier_Maybelle( period, Membres);
+            fichesSignalétiques_2022_2023.Add_FichesSignalétiques_Carlier_Maybelle(period, Membres);
             fichesSignalétiques_2022_2023.Add_FichesSignalétiques_Gillet_Thomas(period, Membres);
-            fichesSignalétiques_2022_2023.Add_FichesSignalétiques_Debruyne_Karel( period, Membres);
-            fichesSignalétiques_2022_2023.Add_FichesSignalétiques_Debruyne_Helena( period, Membres);
-            fichesSignalétiques_2022_2023.Add_FichesSignalétiques_Razanajao_Fabrice( period, Membres);
-            fichesSignalétiques_2022_2023.Add_FichesSignalétiques_Trannoy_Félix( period, Membres);
-            fichesSignalétiques_2022_2023.Add_FichesSignalétiques_Lemaire_Antoine( period, Membres);
+            fichesSignalétiques_2022_2023.Add_FichesSignalétiques_Debruyne_Karel(period, Membres);
+            fichesSignalétiques_2022_2023.Add_FichesSignalétiques_Debruyne_Helena(period, Membres);
+            fichesSignalétiques_2022_2023.Add_FichesSignalétiques_Razanajao_Fabrice(period, Membres);
+            fichesSignalétiques_2022_2023.Add_FichesSignalétiques_Trannoy_Félix(period, Membres);
+            fichesSignalétiques_2022_2023.Add_FichesSignalétiques_Lemaire_Antoine(period, Membres);
             fichesSignalétiques_2022_2023.Add_FichesSignalétiques_Delmotte_Maxime(period, Membres);
-            fichesSignalétiques_2022_2023.Add_FichesSignalétiques_Dooms_Jules( period, Membres);
-            fichesSignalétiques_2022_2023.Add_FichesSignalétiques_Dooms_Gabriel( period, Membres);
-            fichesSignalétiques_2022_2023.Add_FichesSignalétiques_Carlier_Arthur( period, Membres);
-            fichesSignalétiques_2022_2023.Add_FichesSignalétiques_Motte_Baptiste( period, Membres);
-            fichesSignalétiques_2022_2023.Add_FichesSignalétiques_Brabant_Eliot( period, Membres);
-            fichesSignalétiques_2022_2023.Add_FichesSignalétiques_Waeselynck_Lisa( period, Membres);
-            fichesSignalétiques_2022_2023.Add_FichesSignalétiques_Barbery_Arthur( period, Membres);
-            fichesSignalétiques_2022_2023.Add_FichesSignalétiques_Dransart_NoelMarie( period, Membres);
+            fichesSignalétiques_2022_2023.Add_FichesSignalétiques_Dooms_Jules(period, Membres);
+            fichesSignalétiques_2022_2023.Add_FichesSignalétiques_Dooms_Gabriel(period, Membres);
+            fichesSignalétiques_2022_2023.Add_FichesSignalétiques_Carlier_Arthur(period, Membres);
+            fichesSignalétiques_2022_2023.Add_FichesSignalétiques_Motte_Baptiste(period, Membres);
+            fichesSignalétiques_2022_2023.Add_FichesSignalétiques_Brabant_Eliot(period, Membres);
+            fichesSignalétiques_2022_2023.Add_FichesSignalétiques_Waeselynck_Lisa(period, Membres);
+            fichesSignalétiques_2022_2023.Add_FichesSignalétiques_Barbery_Arthur(period, Membres);
+            fichesSignalétiques_2022_2023.Add_FichesSignalétiques_Dransart_NoelMarie(period, Membres);
             fichesSignalétiques_2022_2023.Add_FichesSignalétiques_Dransart_Iann(period, Membres);
         }
         #endregion
@@ -162,7 +162,7 @@ namespace WebApplication1.Models
 
             foreach (TableListeTireursData tireurData in tableTireurs)
             {
-                
+
                 string seancesGratuites = tireurData.SeancesGratuites;
                 string[] arySeancesGratuites = seancesGratuites.Split(new string[] { "," }, StringSplitOptions.RemoveEmptyEntries);
                 List<DateTime> arySeancesGratuitesDate = new List<DateTime>() { };
@@ -204,7 +204,7 @@ namespace WebApplication1.Models
                         FicheSignaletiqueUrl = tireurData.FicheSignaletiqueUrl,
                         NomMaman = tireurData.NomMere,
                         NomPapa = tireurData.NomPere,
-                        Telephone = CheckTelephones(tireurData.TelephoneMere, tireurData.TelephonePere, tireurData.TelephonePropre),                        
+                        Telephone = CheckTelephones(tireurData.TelephoneMere, tireurData.TelephonePere, tireurData.TelephonePropre),
                     }
                 });
             }
@@ -215,7 +215,7 @@ namespace WebApplication1.Models
 
         private List<string> CheckTelephones(string telephoneMere, string telephonePere, string telephonePropre)
         {
-            List<string> phonesList = new List<string>() {  };
+            List<string> phonesList = new List<string>() { };
             if (!string.IsNullOrEmpty(telephoneMere)) { phonesList.Add(telephoneMere); }
             if (!string.IsNullOrEmpty(telephonePere)) { phonesList.Add(telephonePere); }
             if (!string.IsNullOrEmpty(telephonePropre)) { phonesList.Add(telephonePropre); }
@@ -228,28 +228,28 @@ namespace WebApplication1.Models
             const string period = "2023-2024";
             FichesSignalétiques_2023_2024 fichesSignalétiques_2023_2024 = new FichesSignalétiques_2023_2024();
 
-            fichesSignalétiques_2023_2024.Add_FichesSignalétiques_Trannoy_Félix( period, Membres);
-            fichesSignalétiques_2023_2024.Add_FichesSignalétiques_Motte_Baptiste( period, Membres);
-            fichesSignalétiques_2023_2024.Add_FichesSignalétiques_Motte_Abel( period, Membres);
-            fichesSignalétiques_2023_2024.Add_FichesSignalétiques_Leclercq_Cyril( period, Membres);
-            fichesSignalétiques_2023_2024.Add_FichesSignalétiques_Courret_Margaux( period, Membres);
-            fichesSignalétiques_2023_2024.Add_FichesSignalétiques_Razanajao_Fabrice( period, Membres);
-            fichesSignalétiques_2023_2024.Add_FichesSignalétiques_Dufrasne_Eva( period, Membres);
-            fichesSignalétiques_2023_2024.Add_FichesSignalétiques_Carlier_Maybelle( period, Membres);
-            fichesSignalétiques_2023_2024.Add_FichesSignalétiques_Deblocq_Oscar( period, Membres);
-            fichesSignalétiques_2023_2024.Add_FichesSignalétiques_Deblocq_Judith( period, Membres);
-            fichesSignalétiques_2023_2024.Add_FichesSignalétiques_Barbery_Arthur( period, Membres);
-            fichesSignalétiques_2023_2024.Add_FichesSignalétiques_Waeselynck_Lisa( period, Membres);
-            fichesSignalétiques_2023_2024.Add_FichesSignalétiques_Soyez_Rémi( period, Membres);
-            fichesSignalétiques_2023_2024.Add_FichesSignalétiques_Cle_Leander( period, Membres);
-            fichesSignalétiques_2023_2024.Add_FichesSignalétiques_Couturiaux_Arthur( period, Membres);
-            fichesSignalétiques_2023_2024.Add_FichesSignalétiques_Mestdagh_Jordan( period, Membres);
-            fichesSignalétiques_2023_2024.Add_FichesSignalétiques_Siu_Martin( period, Membres);
+            fichesSignalétiques_2023_2024.Add_FichesSignalétiques_Trannoy_Félix(period, Membres);
+            fichesSignalétiques_2023_2024.Add_FichesSignalétiques_Motte_Baptiste(period, Membres);
+            fichesSignalétiques_2023_2024.Add_FichesSignalétiques_Motte_Abel(period, Membres);
+            fichesSignalétiques_2023_2024.Add_FichesSignalétiques_Leclercq_Cyril(period, Membres);
+            fichesSignalétiques_2023_2024.Add_FichesSignalétiques_Courret_Margaux(period, Membres);
+            fichesSignalétiques_2023_2024.Add_FichesSignalétiques_Razanajao_Fabrice(period, Membres);
+            fichesSignalétiques_2023_2024.Add_FichesSignalétiques_Dufrasne_Eva(period, Membres);
+            fichesSignalétiques_2023_2024.Add_FichesSignalétiques_Carlier_Maybelle(period, Membres);
+            fichesSignalétiques_2023_2024.Add_FichesSignalétiques_Deblocq_Oscar(period, Membres);
+            fichesSignalétiques_2023_2024.Add_FichesSignalétiques_Deblocq_Judith(period, Membres);
+            fichesSignalétiques_2023_2024.Add_FichesSignalétiques_Barbery_Arthur(period, Membres);
+            fichesSignalétiques_2023_2024.Add_FichesSignalétiques_Waeselynck_Lisa(period, Membres);
+            fichesSignalétiques_2023_2024.Add_FichesSignalétiques_Soyez_Rémi(period, Membres);
+            fichesSignalétiques_2023_2024.Add_FichesSignalétiques_Cle_Leander(period, Membres);
+            fichesSignalétiques_2023_2024.Add_FichesSignalétiques_Couturiaux_Arthur(period, Membres);
+            fichesSignalétiques_2023_2024.Add_FichesSignalétiques_Mestdagh_Jordan(period, Membres);
+            fichesSignalétiques_2023_2024.Add_FichesSignalétiques_Siu_Martin(period, Membres);
             fichesSignalétiques_2023_2024.Add_FichesSignalétiques_Vercouter_Raedwald(period, Membres);
         }
         #endregion
-        
-         
+
+
         private void Add_FichesSignalétiques_2025_2026()
         {
             const string period = "2025-2026";
@@ -368,8 +368,8 @@ namespace WebApplication1.Models
             paiements_2022_2023.Add_Paiements_Delmotte_Maxime(period, Membres);
             paiements_2022_2023.Add_Paiements_Dooms_Gabriel(period, Membres);
             paiements_2022_2023.Add_Paiements_Dooms_Jules(period, Membres);
-            paiements_2022_2023.Add_Paiements_Carlier_Arthur( period, Membres);
-            paiements_2022_2023.Add_Paiements_Motte_Baptiste( period, Membres);
+            paiements_2022_2023.Add_Paiements_Carlier_Arthur(period, Membres);
+            paiements_2022_2023.Add_Paiements_Motte_Baptiste(period, Membres);
             paiements_2022_2023.Add_Paiements_Brabant_Eliot(period, Membres);
             paiements_2022_2023.Add_Paiements_Waeselynck_Lisa(period, Membres);
             paiements_2022_2023.Add_Paiements_Barbery_Arthur(period, Membres);
@@ -419,7 +419,7 @@ namespace WebApplication1.Models
             paiements.Add_Paiements_Deblocq_Judith(period, Membres);
             paiements.Add_Paiements_Vandy_Rebecca(period, Membres);
             paiements.Add_Paiements_Punchoo_Eliot(period, Membres);
-           // paiements.Add_Paiements_CousineARemiJudith(period, Membres);
+            // paiements.Add_Paiements_CousineARemiJudith(period, Membres);
             paiements.Add_Paiements_Deblocq_Oscar(period, Membres);
             paiements.Add_Paiements_Barbery_Arthur(period, Membres);
             paiements.Add_Paiements_Soyez_Rémi(period, Membres);
@@ -492,7 +492,7 @@ namespace WebApplication1.Models
             paiements.Add_Paiements_Lafaut_Benoît(period, Membres);
             paiements.Add_Paiements_Trovato_Simeon(period, Membres);
             paiements.Add_Paiements_Segard_Gabriel(period, Membres);
-            paiements.Add_Paiements_Duthye_Esteban(period, Membres); 
+            paiements.Add_Paiements_Duthye_Esteban(period, Membres);
             paiements.Add_Paiements_Cucheval_JeanMarc(period, Membres);
             paiements.Add_Paiements_Tanis_Matthieu(period, Membres);
             paiements.Add_Paiements_Bauffe_Florian(period, Membres);

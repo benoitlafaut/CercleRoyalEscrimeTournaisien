@@ -34,7 +34,7 @@ namespace CercleRoyalEscrimeTournaisien
         public bool IsCotisationCarte4 { get; set; }
         public bool IsCotisationCarte5 { get; set; }
         public bool IsCotisationCarte6 { get; set; }
-        
+
         public bool IsCotisationEnOrdre { get; set; }
         public bool IsLocationMaterielEnOrdre { get; set; }
         public bool IsFicheSignaletiqueEnOrdre { get; set; }

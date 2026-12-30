@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Reflection;
-using System.Web.Mvc;
 using static CercleRoyalEscrimeTournaisien.ClassEnumLanguage;
 
 namespace CercleRoyalEscrimeTournaisien.Models
@@ -11,9 +10,9 @@ namespace CercleRoyalEscrimeTournaisien.Models
     [Serializable]
     public class ModelEpub122024
     {
-        public ModelEpub122024() 
+        public ModelEpub122024()
         {
-            RowsToRead = new List<string>() { } ;
+            RowsToRead = new List<string>() { };
             CurrentStep = 0;
             MotFR = string.Empty;
             MotDE = string.Empty;
@@ -39,7 +38,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
         public string FileNameBook { get; set; }
         public int CurrentStepFinal
         {
-            get 
+            get
             {
                 if (RowsToRead.Count == 0) { return 0; }
                 if (CurrentStep + 10 > RowsToRead.Count) { return RowsToRead.Count; }
@@ -62,7 +61,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
         public string PhraseIT { get; set; }
         public string LanguageForLanguageDefaultSelected { get; set; }
         public string LanguageItemsForTraduceAutomaticallySelected { get; set; }
-        public bool IsMobileDeviceDetected { get; set; }       
+        public bool IsMobileDeviceDetected { get; set; }
         public List<EnumLanguageItem> CheckBoxLanguageItemsForTraduceAutomatically
         {
             get
@@ -81,8 +80,8 @@ namespace CercleRoyalEscrimeTournaisien.Models
         }
         public string TimeArretAutomatique { get; set; }
         public string Rate { get; set; } = "0.7";
-        public List<EnumLanguageItem> CheckBoxLanguageItemsForLanguageDefault 
-        { 
+        public List<EnumLanguageItem> CheckBoxLanguageItemsForLanguageDefault
+        {
             get
             {
                 List<EnumLanguageItem> list = new List<EnumLanguageItem>()
@@ -97,7 +96,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
                 return list;
             }
         }
-        public string GetDisplayName( Enum enumValue)
+        public string GetDisplayName(Enum enumValue)
         {
             return enumValue.GetType()
                             .GetMember(enumValue.ToString())

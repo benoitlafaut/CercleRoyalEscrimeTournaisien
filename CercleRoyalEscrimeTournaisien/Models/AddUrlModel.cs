@@ -1,7 +1,6 @@
 ﻿using CercleRoyalEscrimeTournaisien.Mappers;
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
 using System.Web;
 using WebApplication1.Models;
@@ -14,7 +13,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
         private HttpServerUtilityBase _serverTmp { get; set; }
         public AddUrlToDBModel(HttpServerUtilityBase serverTmp)
         {
-            this._serverTmp = serverTmp;            
+            this._serverTmp = serverTmp;
         }
         public string Url1 { get; set; }
         public string Url2 { get; set; }
@@ -38,7 +37,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
                 return tableTireurs
                     .Where(t => Guid.TryParse(t.GuidTireur, out _))
                     .GroupBy(t => Guid.Parse(t.GuidTireur))
-                    .ToDictionary(g => g.Key, g => g.Last().Prenom + " " + g.Last().Nom);               
+                    .ToDictionary(g => g.Key, g => g.Last().Prenom + " " + g.Last().Nom);
             }
         }
     }

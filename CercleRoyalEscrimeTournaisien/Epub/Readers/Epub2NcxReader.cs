@@ -312,7 +312,7 @@ namespace VersOne.Epub.Internal
                         break;
                 }
             }
-           
+
             result.NavigationLabels = new List<Epub2NcxNavigationLabel>();
             foreach (XElement navigationPageTargetChildNode in navigationPageTargetNode.Elements())
                 switch (navigationPageTargetChildNode.GetLowerCaseLocalName())

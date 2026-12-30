@@ -23,10 +23,10 @@ namespace WebApplication1.Models
                   NomPapa = "Leclercq Yves",
                   Telephone = new List<string>() { "0493/812784", "0493/812787" },
                   FicheSignaletiqueUrl = "../../FileToUpload/FichesSignaletiques/Leclercq_Cyril.pdf",
-//Groupe = new List<string>() { GetEnumDescription(Groupe.One) } ,                  
+                  //Groupe = new List<string>() { GetEnumDescription(Groupe.One) } ,                  
               };
         }
-        public  void Add_FichesSignalétiques_Deblocq_Judith(string period, List<MembreData> Membres)
+        public void Add_FichesSignalétiques_Deblocq_Judith(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidJudithDeblocq && x.Période == period))
             {
@@ -43,12 +43,12 @@ namespace WebApplication1.Models
                   NomPapa = "Deblocq Vincent",
                   Telephone = new List<string>() { "0473/352418", "0479/503655" },
                   FicheSignaletiqueUrl = "../../FileToUpload/FichesSignaletiques/Deblocq_Judith.pdf",
-               //   Groupe = new List<string>() { GetEnumDescription(Groupe.One) },
+                  //   Groupe = new List<string>() { GetEnumDescription(Groupe.One) },
               };
         }
-        public  void Add_FichesSignalétiques_Deblocq_Oscar(string period, List<MembreData> Membres)
+        public void Add_FichesSignalétiques_Deblocq_Oscar(string period, List<MembreData> Membres)
         {
-            if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidOscarDeblocq && x.Période == period ))
+            if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidOscarDeblocq && x.Période == period))
             {
                 return;
             }
@@ -63,10 +63,10 @@ namespace WebApplication1.Models
                   NomPapa = "Deblocq Vincent",
                   Telephone = new List<string>() { "0473/352418", "0479/503655" },
                   FicheSignaletiqueUrl = "../../FileToUpload/FichesSignaletiques/Deblocq_Oscar.pdf",
-                 // Groupe = new List<string>() { GetEnumDescription( Groupe.One), GetEnumDescription(Groupe.Two) },
+                  // Groupe = new List<string>() { GetEnumDescription( Groupe.One), GetEnumDescription(Groupe.Two) },
               };
         }
-        public  void Add_FichesSignalétiques_Carlier_Maybelle(string period, List<MembreData> Membres)
+        public void Add_FichesSignalétiques_Carlier_Maybelle(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidMaybelleCarlier && x.Période == period))
             {
@@ -83,12 +83,12 @@ namespace WebApplication1.Models
                   NomPapa = "",
                   Telephone = new List<string>() { "0471/535515" },
                   FicheSignaletiqueUrl = "",
-               //   Groupe = new List<string>() { GetEnumDescription(Groupe.Two) },
+                  //   Groupe = new List<string>() { GetEnumDescription(Groupe.Two) },
               };
         }
-        public  void Add_FichesSignalétiques_Gillet_Thomas(string period, List<MembreData> Membres)
+        public void Add_FichesSignalétiques_Gillet_Thomas(string period, List<MembreData> Membres)
         {
-            if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidThomasGillet && x.Période == period ))
+            if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidThomasGillet && x.Période == period))
             {
                 return;
             }
@@ -103,10 +103,10 @@ namespace WebApplication1.Models
                   NomPapa = "Gillet Vincent",
                   Telephone = new List<string>() { "0475/230601", "0483/451488", "0487258346" },
                   FicheSignaletiqueUrl = "../../FileToUpload/FichesSignaletiques/Gillet_Thomas.pdf",
-              //    Groupe = new List<string>() { GetEnumDescription(Groupe.Two) },
+                  //    Groupe = new List<string>() { GetEnumDescription(Groupe.Two) },
               };
         }
-        public  void Add_FichesSignalétiques_Debruyne_Helena(string period, List<MembreData> Membres)
+        public void Add_FichesSignalétiques_Debruyne_Helena(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidHelenaDebruyne && x.Période == period))
             {
@@ -123,10 +123,10 @@ namespace WebApplication1.Models
                   NomPapa = "Debruyne Pieter",
                   Telephone = new List<string>() { "0470/428854" },
                   FicheSignaletiqueUrl = "",
-             //     Groupe = new List<string>() { GetEnumDescription(Groupe.One) },
+                  //     Groupe = new List<string>() { GetEnumDescription(Groupe.One) },
               };
         }
-        public  void Add_FichesSignalétiques_Debruyne_Karel(string period, List<MembreData> Membres)
+        public void Add_FichesSignalétiques_Debruyne_Karel(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidKarelDebruyne && x.Période == period))
             {
@@ -143,10 +143,10 @@ namespace WebApplication1.Models
                   NomPapa = "Debruyne Pieter",
                   Telephone = new List<string>() { "0470/428854" },
                   FicheSignaletiqueUrl = "../../FileToUpload/FichesSignaletiques/Debruyne_Karel.pdf",
-              //    Groupe = new List<string>() { GetEnumDescription(Groupe.One), GetEnumDescription(Groupe.Two) },
+                  //    Groupe = new List<string>() { GetEnumDescription(Groupe.One), GetEnumDescription(Groupe.Two) },
               };
         }
-        public  void Add_FichesSignalétiques_Lemaire_Antoine(string period, List<MembreData> Membres)
+        public void Add_FichesSignalétiques_Lemaire_Antoine(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidAntoineLemaire && x.Période == period))
             {
@@ -163,10 +163,10 @@ namespace WebApplication1.Models
                   NomPapa = "Lemaire Thierry",
                   Telephone = new List<string>() { "0475/971303", "0472/574080" },
                   FicheSignaletiqueUrl = "../../FileToUpload/FichesSignaletiques/Lemaire_Antoine.pdf",
-                 // Groupe = new List<string>() { GetEnumDescription(Groupe.Two) },
+                  // Groupe = new List<string>() { GetEnumDescription(Groupe.Two) },
               };
         }
-        public  void Add_FichesSignalétiques_Razanajao_Fabrice(string period, List<MembreData> Membres)
+        public void Add_FichesSignalétiques_Razanajao_Fabrice(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidFabriceRazanajao && x.Période == period))
             {
@@ -176,24 +176,24 @@ namespace WebApplication1.Models
             Membres.FirstOrDefault(x => x.GuidId == GuidConstantes.GuidFabriceRazanajao && x.Période == period).Signaletique =
               new Signaletique()
               {
-                  Categorie = ListGuidTireur.SearchCategorie(2002) ,
+                  Categorie = ListGuidTireur.SearchCategorie(2002),
                   DateDeNaissance = new DateTime(2002, 5, 29),
                   Email = new List<string>() { "bedidamada@gmail.com", "bedidakely@live.be" },
                   NomMaman = "Andrianasoloson Nera Tiana",
                   NomPapa = "Razanajao Harilala",
                   Telephone = new List<string>() { "0493/507810", "0493/306050" },
                   FicheSignaletiqueUrl = "../../FileToUpload/FichesSignaletiques/Razanajao_Fabrice.pdf",
-            //      Groupe = new List<string>() {  GetEnumDescription(Groupe.Two) },
+                  //      Groupe = new List<string>() {  GetEnumDescription(Groupe.Two) },
               };
         }
-        public  void Add_FichesSignalétiques_Trannoy_Félix(string period, List<MembreData> Membres)
+        public void Add_FichesSignalétiques_Trannoy_Félix(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidFélixTrannoy && x.Période == period))
             {
                 return;
             }
 
-            Membres.FirstOrDefault(x => x.GuidId == GuidConstantes.GuidFélixTrannoy  && x.Période == period).Signaletique =
+            Membres.FirstOrDefault(x => x.GuidId == GuidConstantes.GuidFélixTrannoy && x.Période == period).Signaletique =
               new Signaletique()
               {
                   Categorie = ListGuidTireur.SearchCategorie(2023),
@@ -203,10 +203,10 @@ namespace WebApplication1.Models
                   NomPapa = "Trannoy Régis",
                   Telephone = new List<string>() { "0472/289741", "0477/566152" },
                   FicheSignaletiqueUrl = "../../FileToUpload/FichesSignaletiques/Trannoy_Félix.pdf",
-            //      Groupe = new List<string>() { GetEnumDescription(Groupe.One) },
+                  //      Groupe = new List<string>() { GetEnumDescription(Groupe.One) },
               };
         }
-        public  void Add_FichesSignalétiques_Delmotte_Maxime(string period, List<MembreData> Membres)
+        public void Add_FichesSignalétiques_Delmotte_Maxime(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidMaximeDelmotte && x.Période == period))
             {
@@ -223,12 +223,12 @@ namespace WebApplication1.Models
                   NomPapa = "",
                   Telephone = new List<string>() { "0497/694208" },
                   FicheSignaletiqueUrl = "../../FileToUpload/FichesSignaletiques/Delmotte_Maxime.pdf",
-            //      Groupe = new List<string>() { GetEnumDescription(Groupe.Two) },
+                  //      Groupe = new List<string>() { GetEnumDescription(Groupe.Two) },
               };
         }
-        public  void Add_FichesSignalétiques_Dooms_Gabriel(string period, List<MembreData> Membres)
+        public void Add_FichesSignalétiques_Dooms_Gabriel(string period, List<MembreData> Membres)
         {
-            if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidGabrielDooms  && x.Période == period))
+            if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidGabrielDooms && x.Période == period))
             {
                 return;
             }
@@ -243,12 +243,12 @@ namespace WebApplication1.Models
                   NomPapa = "Dooms Louis",
                   Telephone = new List<string>() { "0474/283813", "0494/421591" },
                   FicheSignaletiqueUrl = "../../FileToUpload/FichesSignaletiques/Dooms_Gabriel.pdf",
-             //     Groupe = new List<string>() { GetEnumDescription(Groupe.One) },
+                  //     Groupe = new List<string>() { GetEnumDescription(Groupe.One) },
               };
         }
-        public  void Add_FichesSignalétiques_Dooms_Jules(string period, List<MembreData> Membres)
+        public void Add_FichesSignalétiques_Dooms_Jules(string period, List<MembreData> Membres)
         {
-            if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidJulesDooms  && x.Période == period))
+            if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidJulesDooms && x.Période == period))
             {
                 return;
             }
@@ -263,10 +263,10 @@ namespace WebApplication1.Models
                   NomPapa = "Dooms Louis",
                   Telephone = new List<string>() { "0474/283813", "0494/421591" },
                   FicheSignaletiqueUrl = "../../FileToUpload/FichesSignaletiques/Dooms_Jules.pdf",
-           //       Groupe = new List<string>() { GetEnumDescription(Groupe.One) },
+                  //       Groupe = new List<string>() { GetEnumDescription(Groupe.One) },
               };
         }
-        public  void Add_FichesSignalétiques_Carlier_Arthur(string period, List<MembreData> Membres)
+        public void Add_FichesSignalétiques_Carlier_Arthur(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidArthurCarlier && x.Période == period))
             {
@@ -283,10 +283,10 @@ namespace WebApplication1.Models
                   NomPapa = "Carlier Alexis",
                   Telephone = new List<string>() { "0033626433883", "0033672403024" },
                   FicheSignaletiqueUrl = "../../FileToUpload/FichesSignaletiques/Carlier_Arthur.pdf",
-             //     Groupe = new List<string>() { GetEnumDescription(Groupe.One) },
+                  //     Groupe = new List<string>() { GetEnumDescription(Groupe.One) },
               };
         }
-        public  void Add_FichesSignalétiques_Motte_Baptiste(string period, List<MembreData> Membres)
+        public void Add_FichesSignalétiques_Motte_Baptiste(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidBaptisteMotte && x.Période == period))
             {
@@ -303,10 +303,10 @@ namespace WebApplication1.Models
                   NomMaman = "Vercauteren Delphine",
                   Telephone = new List<string>() { "0496/799495", "0473/766523" },
                   FicheSignaletiqueUrl = "../../FileToUpload/FichesSignaletiques/Motte_Baptiste.pdf",
-         //         Groupe = new List<string>() { GetEnumDescription(Groupe.One) },
+                  //         Groupe = new List<string>() { GetEnumDescription(Groupe.One) },
               };
         }
-        public  void Add_FichesSignalétiques_Brabant_Eliot(string period, List<MembreData> Membres)
+        public void Add_FichesSignalétiques_Brabant_Eliot(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidEliotBrabant && x.Période == period))
             {
@@ -323,10 +323,10 @@ namespace WebApplication1.Models
                   NomPapa = "Brabant Julien",
                   Telephone = new List<string>() { "0470/813478", "0491/756677" },
                   FicheSignaletiqueUrl = "../../FileToUpload/FichesSignaletiques/Brabant_Eliot.pdf",
-              //    Groupe = new List<string>() { GetEnumDescription(Groupe.Two) },
+                  //    Groupe = new List<string>() { GetEnumDescription(Groupe.Two) },
               };
         }
-        public  void Add_FichesSignalétiques_Waeselynck_Lisa(string period, List<MembreData> Membres)
+        public void Add_FichesSignalétiques_Waeselynck_Lisa(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidLisaWaeselynck && x.Période == period))
             {
@@ -343,10 +343,10 @@ namespace WebApplication1.Models
                   NomPapa = "",
                   Telephone = new List<string>() { "0472951152" },
                   FicheSignaletiqueUrl = "",
-            //      Groupe = new List<string>() { GetEnumDescription(Groupe.Two) },
+                  //      Groupe = new List<string>() { GetEnumDescription(Groupe.Two) },
               };
         }
-        public  void Add_FichesSignalétiques_Barbery_Arthur(string period, List<MembreData> Membres)
+        public void Add_FichesSignalétiques_Barbery_Arthur(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidArthurBarbery && x.Période == period))
             {
@@ -358,16 +358,16 @@ namespace WebApplication1.Models
               {
                   Categorie = ListGuidTireur.SearchCategorie(2010),
                   DateDeNaissance = new DateTime(2010, 9, 26),
-                  Email = new List<string>() { "arthurbarbery@icloud.com","sb.sophie.bellet@gmail.com", "jfbarbery@yahoo.fr" },
+                  Email = new List<string>() { "arthurbarbery@icloud.com", "sb.sophie.bellet@gmail.com", "jfbarbery@yahoo.fr" },
                   NomMaman = "Bellet Sophie",
                   NomPapa = "Barbery JF",
-                  Telephone = new List<string>() { "0033632904612", "0491649753","0488573000" },
+                  Telephone = new List<string>() { "0033632904612", "0491649753", "0488573000" },
                   FicheSignaletiqueUrl = "../../FileToUpload/FichesSignaletiques/Barbery_Arthur.pdf",
-            //      Groupe = new List<string>() { GetEnumDescription(Groupe.Two) },
+                  //      Groupe = new List<string>() { GetEnumDescription(Groupe.Two) },
               };
         }
 
-        public  void Add_FichesSignalétiques_Dransart_NoelMarie(string period, List<MembreData> Membres)
+        public void Add_FichesSignalétiques_Dransart_NoelMarie(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidNoelMarieDransart && x.Période == period))
             {
@@ -384,10 +384,10 @@ namespace WebApplication1.Models
                   NomPapa = "Dransart Pierre-Emmanuel",
                   Telephone = new List<string>() { "0033647413691", "0033674801500" },
                   FicheSignaletiqueUrl = "../../FileToUpload/FichesSignaletiques/Dransart_Noel_Marie.pdf",
-         //         Groupe = new List<string>() { GetEnumDescription(Groupe.One) },
+                  //         Groupe = new List<string>() { GetEnumDescription(Groupe.One) },
               };
         }
-        public  void Add_FichesSignalétiques_Dransart_Iann(string period, List<MembreData> Membres)
+        public void Add_FichesSignalétiques_Dransart_Iann(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidIannDransart && x.Période == period))
             {
@@ -404,7 +404,7 @@ namespace WebApplication1.Models
                   NomPapa = "Dransart Pierre-Emmanuel",
                   Telephone = new List<string>() { "0033647413691", "0033674801500" },
                   FicheSignaletiqueUrl = "../../FileToUpload/FichesSignaletiques/Dransart_Iann.pdf",
-       ///           Groupe = new List<string>() { GetEnumDescription(Groupe.One) },
+                  ///           Groupe = new List<string>() { GetEnumDescription(Groupe.One) },
               };
         }
     }

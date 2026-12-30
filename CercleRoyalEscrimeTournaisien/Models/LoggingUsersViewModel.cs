@@ -9,7 +9,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
     [Serializable]
     public class LoggingUsersViewModel
     {
-        public LoggingUsersViewModel(HttpServerUtilityBase serverTmp) 
+        public LoggingUsersViewModel(HttpServerUtilityBase serverTmp)
         {
             this.ServerTmp = serverTmp;
             ChargerUsersConnectés();
@@ -29,7 +29,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
             OleDbConnection myConnection = new OleDbConnection(ConnectionString);
             OleDbCommand myCommand = new OleDbCommand(mySelectQuery, myConnection);
             myCommand.Connection.Open();
-            OleDbDataReader myReader = myCommand.ExecuteReader(CommandBehavior.CloseConnection);   
+            OleDbDataReader myReader = myCommand.ExecuteReader(CommandBehavior.CloseConnection);
 
             while (myReader.Read())
             {

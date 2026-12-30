@@ -12,8 +12,8 @@ namespace CercleRoyalEscrimeTournaisien
             DateCurrent = DateTime.Now;
         }
 
-        public DateTime DateCurrent{ get; set; }
-        public  string TexteEnDessousDuCalendar
+        public DateTime DateCurrent { get; set; }
+        public string TexteEnDessousDuCalendar
         {
             get
             {
@@ -28,7 +28,7 @@ namespace CercleRoyalEscrimeTournaisien
             }
         }
 
-        public  string GetNomOfMois(int mois)
+        public string GetNomOfMois(int mois)
         {
             switch (mois)
             {
@@ -60,10 +60,10 @@ namespace CercleRoyalEscrimeTournaisien
 
             return string.Empty;
         }
-    
 
 
-   
+
+
         DateArmes JourNull = new DateArmes()
         {
             ArmeManieeOfDay = TypeArme.None,
@@ -171,7 +171,8 @@ namespace CercleRoyalEscrimeTournaisien
                 {
                     j++;
 
-                };
+                }
+                ;
 
                 List<DateArmes> getPartOfAllDays = getAllDays.Skip(i).Take(j - i + 1).ToList();
 
@@ -213,7 +214,7 @@ namespace CercleRoyalEscrimeTournaisien
             return list;
         }
 
-        private List<DateTime> GetAllSeancesForSabre ()
+        private List<DateTime> GetAllSeancesForSabre()
         {
             List<DateTime> list = new List<DateTime>() { };
             list.Add(new DateTime(2026, 10, 14));
@@ -233,7 +234,7 @@ namespace CercleRoyalEscrimeTournaisien
             list.Add(new DateTime(2027, 3, 21));
             list.Add(new DateTime(2027, 3, 24));
             list.Add(new DateTime(2027, 3, 26));
-       
+
             list.Add(new DateTime(2027, 5, 26));
             list.Add(new DateTime(2027, 5, 28));
             list.Add(new DateTime(2027, 5, 30));
@@ -248,7 +249,7 @@ namespace CercleRoyalEscrimeTournaisien
         private List<DateTime> GetAllHolidays()
         {
             List<DateTime> list = new List<DateTime>() { };
-            
+
             list.Add(new DateTime(2026, 10, 19));
             list.Add(new DateTime(2026, 10, 20));
             list.Add(new DateTime(2026, 10, 21));

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using System.Windows.Forms;
 
 namespace CercleRoyalEscrimeTournaisien.Models
 {
@@ -24,7 +23,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
             Anglais = 4,
             Néerlandais = 5
         }
-       
+
         public Mp3()
         {
             SelectedLanguage = LanguageMP3.Anglais;
@@ -57,12 +56,12 @@ namespace CercleRoyalEscrimeTournaisien.Models
             });
             SelectedFile = string.Empty;
 
-            
+
 
 
             var currentLanguageSelected = HttpContext.Current.Request.Cookies["currentLanguageSelected"];
-            if (currentLanguageSelected != null) 
-            { 
+            if (currentLanguageSelected != null)
+            {
                 string[] currentLanguage = currentLanguageSelected.Value.Split('/');
                 SelectedLanguage = (LanguageMP3)Enum.Parse(typeof(LanguageMP3), currentLanguage[0]);
                 SelectedNameDossier = (NameDossier)Enum.Parse(typeof(NameDossier), currentLanguage[1]);
@@ -83,14 +82,14 @@ namespace CercleRoyalEscrimeTournaisien.Models
         public string SelectedFile { get; set; }
         public IndexMp3 Allemand { get; set; }
         public IndexMp3 Espagnol { get; set; }
-        public IndexMp3 Anglais { get; set; }    
+        public IndexMp3 Anglais { get; set; }
     }
 
     [Serializable]
     public class IndexMp3
-    {       
+    {
         public string NomDossier { get; set; }
         public int NumeroDossier { get; set; }
         public int NumeroFichier { get; set; }
-    }   
+    }
 }

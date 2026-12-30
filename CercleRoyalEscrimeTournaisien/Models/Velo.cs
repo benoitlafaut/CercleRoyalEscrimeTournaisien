@@ -5,7 +5,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
     [Serializable]
     public class Velo
     {
-        public Velo() 
+        public Velo()
         {
             SequencyListenHour = "1";
 

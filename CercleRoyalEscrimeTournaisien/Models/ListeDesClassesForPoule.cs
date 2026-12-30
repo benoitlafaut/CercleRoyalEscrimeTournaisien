@@ -10,7 +10,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
         public int NombreDeTouchesMax { get; set; }
         public bool Selected { get; set; }
     }
-    
+
     public class ClassAge
     {
         public string Tireur { get; set; }

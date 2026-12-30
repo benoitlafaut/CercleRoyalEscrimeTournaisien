@@ -1,6 +1,4 @@
-﻿using System.Collections.Generic;
-
-namespace CercleRoyalEscrimeTournaisien.Models
+﻿namespace CercleRoyalEscrimeTournaisien.Models
 {
     public class MyRequestToEnregistrerNombreDeTouches
     {

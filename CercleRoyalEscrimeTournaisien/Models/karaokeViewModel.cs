@@ -2,15 +2,15 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Web;
 using System.Text;
+using System.Web;
 
 namespace CercleRoyalEscrimeTournaisien.Models
 {
     [Serializable]
     public class KaraokeViewModel
     {
-        public KaraokeViewModel() 
+        public KaraokeViewModel()
         {
             ChargerArtistes();
             //ChanteurSelected = "2";
@@ -78,10 +78,10 @@ namespace CercleRoyalEscrimeTournaisien.Models
             get
             {
                 if (ChanteurSelected == "0") { return new Dictionary<string, string>(); }
-                if (string.IsNullOrEmpty(ChanteurSelected)) { return new Dictionary<string, string>();  }
-                return ArtistesList.FirstOrDefault(x=>x.Index == ChanteurSelected).ChansonsList.ToDictionary(x => x.Index, x => x.Chanson);
+                if (string.IsNullOrEmpty(ChanteurSelected)) { return new Dictionary<string, string>(); }
+                return ArtistesList.FirstOrDefault(x => x.Index == ChanteurSelected).ChansonsList.ToDictionary(x => x.Index, x => x.Chanson);
             }
-        }        
+        }
         public string UrlChansonEmbed
         {
             get
@@ -94,11 +94,11 @@ namespace CercleRoyalEscrimeTournaisien.Models
         private void ChargerLyricsChanson()
         {
             List<RowsListenWithLRC> RowsListenWithLRC = new List<RowsListenWithLRC>() { };
-            if (string.IsNullOrEmpty(ChansonSelected) || ChansonSelected == "0") 
+            if (string.IsNullOrEmpty(ChansonSelected) || ChansonSelected == "0")
             {
                 RowsToRead = new List<string>() { };
                 MomentsToRead = new List<string>() { };
-                return; 
+                return;
             }
             if (string.IsNullOrEmpty(ChanteurSelected) || ChanteurSelected == "0")
             {
@@ -110,7 +110,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
             string FilePath = HttpContext.Current.Server.MapPath("/VideoLyrics/");
             FilePath += ArtistesList.FirstOrDefault(x => x.Index == ChanteurSelected).ChansonsList.FirstOrDefault(x => x.Index == ChansonSelected).Chanson + ".txt";
 
-            List<string> rowsToRead  = File.ReadAllLines(FilePath, Encoding.Default).ToList();
+            List<string> rowsToRead = File.ReadAllLines(FilePath, Encoding.Default).ToList();
 
             foreach (string row in rowsToRead)
             {
@@ -132,7 +132,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
 
         public List<Artiste> ArtistesList { get; set; }
         public string ChanteurSelected { get; set; }
-        
+
         private string ChansonSelectedField;
         public string ChansonSelected
         {
@@ -156,7 +156,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
     {
         public string Index { get; set; }
         public string NomDeLArtiste { get; set; }
-        public List<ChansonData> ChansonsList  { get; set; }
+        public List<ChansonData> ChansonsList { get; set; }
     }
 
     public class ChansonData

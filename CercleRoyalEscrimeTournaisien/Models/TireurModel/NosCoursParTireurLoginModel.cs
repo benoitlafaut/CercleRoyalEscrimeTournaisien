@@ -5,7 +5,7 @@ using System.Web;
 
 namespace CercleRoyalEscrimeTournaisien
 {
-    [Serializable]    
+    [Serializable]
     public class NosCoursParTireurLoginModel
     {
         private string period2026_2027 = "2026-2027";
@@ -20,11 +20,11 @@ namespace CercleRoyalEscrimeTournaisien
         {
             System.Web.HttpContext.Current.Session.Remove("ChargerTableListeTireursDataSession");
             BaseDeDonnéesMapper baseDeDonnéesMapper = new BaseDeDonnéesMapper();
-            Tireurs = baseDeDonnéesMapper.GetTableListeTireursData(_serverTmp, period2026_2027, true);         
+            Tireurs = baseDeDonnéesMapper.GetTableListeTireursData(_serverTmp, period2026_2027, true);
         }
 
         public string UserNameSelectionne { get; set; }
         public string PasswordSelectionne { get; set; }
         public List<TableListeTireursData> Tireurs { get; set; }
-    }  
+    }
 }

@@ -73,7 +73,7 @@ namespace VersOne.Epub.Internal
 
             foreach (var li in nav.Lis)
             {
-                if  (li.Anchor?.Href != null && li.Anchor.Href.Length > 0 && li.Anchor.Href[0] != '/')
+                if (li.Anchor?.Href != null && li.Anchor.Href.Length > 0 && li.Anchor.Href[0] != '/')
                 {
                     var relativeHref = $"{rootFolder}/{li.Anchor.Href}";
                     li.Anchor.Href = relativeHref;

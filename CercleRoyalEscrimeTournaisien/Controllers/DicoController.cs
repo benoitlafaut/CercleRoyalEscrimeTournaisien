@@ -1,10 +1,10 @@
-﻿using System.Data.OleDb;
-using System.Data;
-using System.IO;
-using System.Web.Mvc;
-using CercleRoyalEscrimeTournaisien.Models;
+﻿using CercleRoyalEscrimeTournaisien.Models;
 using System.Collections.Generic;
+using System.Data;
+using System.Data.OleDb;
+using System.IO;
 using System.Linq;
+using System.Web.Mvc;
 
 namespace CercleRoyalEscrimeTournaisien
 {
@@ -21,7 +21,7 @@ namespace CercleRoyalEscrimeTournaisien
 
             string mySelectQuery = "SELECT * FROM TTradFrancais WHERE 1=1";
             foreach (char c in textInput)
-            { 
+            {
                 mySelectQuery += $" AND fMotFrancais LIKE '%{c}%'";
             }
 
@@ -77,7 +77,7 @@ namespace CercleRoyalEscrimeTournaisien
             }
         }
 
-      
+
         #endregion
     }
 }

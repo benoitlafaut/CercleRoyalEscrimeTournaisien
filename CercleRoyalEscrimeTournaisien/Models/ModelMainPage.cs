@@ -9,7 +9,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
             CurrentVideo = 0;
         }
 
-        public List<ClassVideo> VideoUrls 
+        public List<ClassVideo> VideoUrls
         {
             get
             {

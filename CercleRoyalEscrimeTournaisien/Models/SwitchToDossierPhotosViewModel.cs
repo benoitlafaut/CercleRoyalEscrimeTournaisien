@@ -11,10 +11,10 @@ namespace CercleRoyalEscrimeTournaisien.Models
     [Serializable]
     public class SwitchToDossierPhotosViewModel
     {
-        public SwitchToDossierPhotosViewModel() 
+        public SwitchToDossierPhotosViewModel()
         {
-        }       
-   
+        }
+
         public Guid SwitchToDossierPhotosGuid { get; set; }
 
         public List<string> ImagesPath
@@ -49,5 +49,5 @@ namespace CercleRoyalEscrimeTournaisien.Models
                     return string.Empty;
             }
         }
-    }  
+    }
 }

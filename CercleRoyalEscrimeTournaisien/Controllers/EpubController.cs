@@ -53,7 +53,7 @@ namespace CercleRoyalEscrimeTournaisien
                 modelEpub122024.CurrentStep = Convert.ToInt32(currentRow);
                 System.Web.HttpContext.Current.Session.Add("rowsToRead", Serialize(result));
 
-                ClassNumberOfPage classNumberOfPage = CheckInDBForNumberOfPage(Request.Files[0].FileName.Replace("'"," "));
+                ClassNumberOfPage classNumberOfPage = CheckInDBForNumberOfPage(Request.Files[0].FileName.Replace("'", " "));
                 if (classNumberOfPage.IsPresent)
                 {
                     modelEpub122024.CurrentStep = classNumberOfPage.NumberOfPage;
@@ -250,13 +250,13 @@ namespace CercleRoyalEscrimeTournaisien
                 return Convert.ToBase64String(stream.ToArray());
             }
         }
-       
+
         private string ChangeCharactesr(string result)
         {
             return result.Replace("— ", "").Replace("- ", "").Replace("&rsquo;", "'").Replace("&nbsp;", "").Replace("&mdash;", "").Replace("&ndash;", "");
-        }       
+        }
 
-       
+
         #endregion
     }
 }

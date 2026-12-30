@@ -41,10 +41,10 @@ namespace CercleRoyalEscrimeTournaisien
         }
         public List<ClassActivite> ActivitesList
         {
-            get 
+            get
             {
-                return new List<ClassActivite>() 
-                { 
+                return new List<ClassActivite>()
+                {
                     new ClassActivite()
                     {
                         IsTitre=true, Content = "Posté le 01 mars 2019"
@@ -76,7 +76,7 @@ namespace CercleRoyalEscrimeTournaisien
                      new ClassActivite()
                     {
                         IsTitre=false, Content = "Ce 21 octobre 2017, à la compétition de Lessines, Thomas et Victor se battent ensemble."
-                    },     
+                    },
                     new ClassActivite()
                     {
                         IsTitre=true, Content = "Posté le 29 octobre 2017"

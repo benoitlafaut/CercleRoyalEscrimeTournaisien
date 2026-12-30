@@ -1,12 +1,9 @@
-﻿using CercleRoyalEscrimeTournaisien.Models;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Net;
 using System.Text;
-using System.Web;
-using WebGrease.Configuration;
 
 namespace CercleRoyalEscrimeTournaisien.Mappers
 {
@@ -26,7 +23,7 @@ namespace CercleRoyalEscrimeTournaisien.Mappers
             System.Web.HttpContext.Current.Session.Add("GetListDesFichiersPourTireurSelectionne", listDesFichiersPourTireurSelectionne);
             return listDesFichiersPourTireurSelectionne.OrderByDescending(x => x.Date).ToList();
         }
-        
+
         public FtpFileDownload GetFile(Uri fileUrl)
         {
             if (fileUrl == null || !string.Equals(fileUrl.Scheme, Uri.UriSchemeFtp, StringComparison.OrdinalIgnoreCase))
@@ -156,7 +153,7 @@ namespace CercleRoyalEscrimeTournaisien.Mappers
             catch
             {
                 return new List<Fichier>() { };
-            }                
+            }
         }
 
         private DateTime GetDateFile(Uri itemUri)
@@ -172,19 +169,18 @@ namespace CercleRoyalEscrimeTournaisien.Mappers
             return resp.LastModified;
         }
 
-       
+
     }
 }
 
-    public class FtpFileDownload
+public class FtpFileDownload
+{
+    public FtpFileDownload(MemoryStream stream, string fileName)
     {
-        public FtpFileDownload(MemoryStream stream, string fileName)
-        {
-            Stream = stream;
-            FileName = fileName;
-        }
-        public MemoryStream Stream { get; }
-        public string FileName { get; }        
+        Stream = stream;
+        FileName = fileName;
     }
+    public MemoryStream Stream { get; }
+    public string FileName { get; }
+}
 
-    

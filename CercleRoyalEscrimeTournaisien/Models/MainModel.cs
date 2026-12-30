@@ -14,10 +14,10 @@ namespace CercleRoyalEscrimeTournaisien.Models
         ScreenQuelquesSitesInteressants = 8,
         ScreenNosCours = 9,
         ScreenDico = 10,
-        ScreenEpub_20221112=11,
+        ScreenEpub_20221112 = 11,
         ScreenPDFPage = 12,
-        PagePersoManager=13,
-        ReadEpub20042023=14,
+        PagePersoManager = 13,
+        ReadEpub20042023 = 14,
         ReadEpub28012024 = 15
     }
     public static class MainModel

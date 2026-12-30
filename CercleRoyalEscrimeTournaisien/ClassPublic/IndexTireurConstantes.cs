@@ -1,8 +1,8 @@
 ﻿namespace CercleRoyalEscrimeTournaisien
 {
     public class IndexTireurConstantes
-    {    
-        public  enum TireurIndex
+    {
+        public enum TireurIndex
         {
             RémiSoyez = 1,
             ElodieMass = 2,

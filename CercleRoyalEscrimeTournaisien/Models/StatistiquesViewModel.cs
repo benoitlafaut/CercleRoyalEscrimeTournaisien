@@ -28,7 +28,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
                 Dictionary<string, string> listTireursToShowAndChoose = new Dictionary<string, string>() { };
 
                 foreach (var tireur in StatistiquesList)
-                {                   
+                {
                     if (tireur.Tireur1Name != null)
                     {
                         if (!listTireursToShowAndChoose.ContainsKey(tireur.Tireur1Name))
@@ -100,7 +100,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
                     { "All tireurs", "All tireurs" }
                 };
 
-                Dictionary<string, string> listTireursToShowAndChooseForAdversaires = new Dictionary<string, string> {};
+                Dictionary<string, string> listTireursToShowAndChooseForAdversaires = new Dictionary<string, string> { };
 
                 foreach (var tireur in StatistiquesList)
                 {
@@ -123,7 +123,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
 
                 listTireursToShowAndChooseForAdversaires = listTireursToShowAndChooseForAdversaires.OrderBy(x => x.Value).ToDictionary(x => x.Key, x => x.Value);
 
-                Dictionary<string,string> list = new Dictionary<string, string>() { };
+                Dictionary<string, string> list = new Dictionary<string, string>() { };
 
                 foreach (var tireur in listTireursToShowAndChooseForAdversairesBegin)
                 {
@@ -194,7 +194,7 @@ namespace CercleRoyalEscrimeTournaisien.Models
                                 int scoreDuTireur1 = (int)myReader["ScoreDuTireur1"];
                                 int scoreDuTireur2 = (int)myReader["ScoreDuTireur2"];
                                 string dateDeLaPoule = myReader["DateDeLaPoule"].ToString().Trim();
-                                
+
                                 StatistiquesList.Add(new ClassStatistiques()
                                 {
                                     Poule = poule,

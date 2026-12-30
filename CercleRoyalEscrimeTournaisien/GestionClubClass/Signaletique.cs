@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.ComponentModel.DataAnnotations;
 
 namespace WebApplication1.Models
 {
@@ -17,7 +16,7 @@ namespace WebApplication1.Models
         Two = 2
     }
 
-    
+
     public class Signaletique
     {
         public Guid EscrimeurId { get; set; }
@@ -29,5 +28,5 @@ namespace WebApplication1.Models
         public string NomPapa { get; set; }
         public string FicheSignaletiqueUrl { get; set; }
         public List<string> Groupe { get; set; }
-    }    
+    }
 }

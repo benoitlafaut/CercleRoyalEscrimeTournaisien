@@ -272,7 +272,7 @@ namespace WebApplication1.Models
                          DatePrésence = new DateTime(2025,5,25),
                          EscrimeurId = new List<Guid>()
                          {
-                                
+
                                   GuidConstantes.GuidMartinSiu,
                 GuidConstantes.GuidFélixTrannoy,
                 //GuidConstantes.GuidAuroreCarlier,
@@ -876,7 +876,7 @@ namespace WebApplication1.Models
                             GuidConstantes.GuidHéloïsePras,
                             //GuidConstantes.GuidElodieMass,
                             //GuidConstantes.GuidRebeccaVandy,
-                            GuidConstantes.GuidEliotPunchoo,   
+                            GuidConstantes.GuidEliotPunchoo,
                          }
                      },
                      new JourDePrésence()
@@ -908,7 +908,7 @@ namespace WebApplication1.Models
                                 //GuidConstantes.GuidHéloïsePras,
                                 GuidConstantes.GuidElodieMass,
                                 GuidConstantes.GuidRebeccaVandy,
-                                GuidConstantes.GuidEliotPunchoo, 
+                                GuidConstantes.GuidEliotPunchoo,
                          }
                      },
                     new JourDePrésence()
@@ -2345,7 +2345,7 @@ namespace WebApplication1.Models
                              GuidConstantes.GuidRebeccaVandy,
                              //GuidConstantes.GuidValentinXXX,
                          }
-                     },        
+                     },
                     new JourDePrésence()
                      {
                          DatePrésence = new DateTime(2024,11,10),
@@ -2921,7 +2921,7 @@ namespace WebApplication1.Models
                     IsFicheSignaletiqueEnOrdre = true,
                     IsLicenceEnOrdre = true,
 
-                    PaiementsEffectues = new List<string>() { "75 euros",  "290 euros" },
+                    PaiementsEffectues = new List<string>() { "75 euros", "290 euros" },
 
                     SeancesGratuites = new List<DateTime>()
                     {
@@ -2978,7 +2978,7 @@ namespace WebApplication1.Models
                     IsLicenceEnOrdre = true,
                     IsLocationMatérielEnOrdre = true,
 
-                    PaiementsEffectues = new List<string>() { "95 euros","75 euros", "50 euros" },
+                    PaiementsEffectues = new List<string>() { "95 euros", "75 euros", "50 euros" },
                     SeancesGratuites = new List<DateTime>()
                     {
                         new DateTime(2023,9,6),
@@ -3068,7 +3068,7 @@ namespace WebApplication1.Models
                     IsLicenceEnOrdre = true,
                     IsLocationMatérielEnOrdre = true,
 
-                    PaiementsEffectues = new List<string>() { "170 euros", "50 euros","50 euros", "50 euros", "50 euros" },
+                    PaiementsEffectues = new List<string>() { "170 euros", "50 euros", "50 euros", "50 euros", "50 euros" },
                     SeancesGratuites = new List<DateTime>()
                     {
                     },
@@ -3248,7 +3248,7 @@ namespace WebApplication1.Models
         //            IsMatérielLoue = true
         //        };
         //}
-       
+
         public void Add_Paiements_Deblocq_Judith(string period, List<MembreData> Membres)
         {
             if (!Membres.Any(x => x.GuidId == GuidConstantes.GuidJudithDeblocq && x.Période == period))
@@ -3411,7 +3411,7 @@ namespace WebApplication1.Models
                     IsCotisationEnOrdre = true,
                     IsFicheSignaletiqueEnOrdre = true,
                     IsLicenceEnOrdre = true,
-                    IsLocationMatérielEnOrdre= true,
+                    IsLocationMatérielEnOrdre = true,
 
                     PaiementsEffectues = new List<string>() { },
                     SeancesGratuites = new List<DateTime>()
