@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Net;
 using System.Text;
+using System.Threading.Tasks;
 
 namespace CercleRoyalEscrimeTournaisien.Mappers
 {
@@ -14,6 +15,7 @@ namespace CercleRoyalEscrimeTournaisien.Mappers
         private string ftpServerPourLeTireur = "ftp://cercleroyalescrimetournaisien.be/";
         private string ftpUser = "comptetireur";
         private string ftpPassword = "be#LA#1975";
+        
         public List<Fichier> GetListDesFichiersPourTireurSelectionne(TableListeTireursData tireurSelectionne)
         {
             List<Fichier> listDesFichiersPourTireurSelectionne = new List<Fichier>() { };
@@ -23,39 +25,43 @@ namespace CercleRoyalEscrimeTournaisien.Mappers
             System.Web.HttpContext.Current.Session.Add("GetListDesFichiersPourTireurSelectionne", listDesFichiersPourTireurSelectionne);
             return listDesFichiersPourTireurSelectionne.OrderByDescending(x => x.Date).ToList();
         }
-
-        public FtpFileDownload GetFile(Uri fileUrl)
+        public void GetFile(Uri fileUrl, Stream targetStream)
         {
-            if (fileUrl == null || !string.Equals(fileUrl.Scheme, Uri.UriSchemeFtp, StringComparison.OrdinalIgnoreCase))
-                throw new ArgumentException("L'URI doit utiliser le schéma ftp://", nameof(fileUrl));
+            if (fileUrl == null) throw new ArgumentNullException(nameof(fileUrl));
+            if (targetStream == null) throw new ArgumentNullException(nameof(targetStream));
 
             var request = (FtpWebRequest)WebRequest.Create(fileUrl);
             request.Method = WebRequestMethods.Ftp.DownloadFile;
             request.Credentials = new NetworkCredential(ftpUser, ftpPassword);
             request.UsePassive = true;
-            request.UseBinary = true;
             request.KeepAlive = false;
-            request.EnableSsl = false;
-            request.Timeout = 15000;
-            request.ReadWriteTimeout = 30000;
+            request.Timeout = 120000;
+            request.ReadWriteTimeout = 600000;
 
-            var ms = new MemoryStream();
-
-            using (var response = (FtpWebResponse)request.GetResponse())
-            using (var ftpStream = response.GetResponseStream())
+            try
             {
-                ftpStream.CopyTo(ms);
+                using (var response = (FtpWebResponse)request.GetResponse())
+                using (var ftpStream = response.GetResponseStream())
+                {
+                    const int bufferSize = 2062144; // 256 Ko (à comparer avec 81920 et 1048576)
+                    var buffer = new byte[bufferSize];
+                    int bytesRead;
+
+                    while ((bytesRead = ftpStream.Read(buffer, 0, buffer.Length)) > 0)
+                    {
+                        targetStream.Write(buffer, 0, bytesRead);
+                    }
+                    targetStream.Flush();
+                }
             }
-
-            ms.Position = 0;
-
-            string rawName = Path.GetFileName(fileUrl.AbsolutePath);
-            string fileName = Uri.UnescapeDataString(rawName ?? string.Empty);
-            if (string.IsNullOrWhiteSpace(fileName))
-                fileName = "download.bin";
-
-            return new FtpFileDownload(ms, fileName);
+            catch (WebException ex)
+            {
+                var ftpResp = ex.Response as FtpWebResponse;
+                // Logguer ex.Status, ftpResp?.StatusCode, ftpResp?.StatusDescription, ex.InnerException?.Message, fileUrl
+                throw;
+            }
         }
+     
 
         private List<Fichier> GetListDesFichiersGeneraux(TableListeTireursData tireurSelectionne)
         {
@@ -76,17 +82,85 @@ namespace CercleRoyalEscrimeTournaisien.Mappers
 
             foreach (string entry in listFiles)
             {
+                Task.Run(() =>
+                {
+                    CopyToServerInternal(ftpServer, entry);
+                });
+
                 Uri itemUri = new Uri(ftpServer + entry);
+                var mapped = System.Web.Hosting.HostingEnvironment.MapPath("~/App_Data/ftp-cache/" + ftpServer.Replace("ftp://cercleroyalescrimetournaisien.be", ""));
+
                 listDesFichiersGenerauxPourTireurSelectionne.Add(new Fichier()
                 {
                     GuidId = Guid.NewGuid(),
                     NomFichier = entry,
-                    Url1Fichier = itemUri,
+                    Url1Fichier = new Uri(mapped + entry),
                     Url2Fichier = null,
                     Date = GetDateFile(itemUri)
                 });
             }
             return listDesFichiersGenerauxPourTireurSelectionne;
+        }
+
+        private void CopyToServerInternal(string ftpBaseUrl, string entry)
+        {
+            if (string.IsNullOrWhiteSpace(entry)) return;
+
+            // Garde uniquement le nom de fichier (sans sous-dossier ni ../)
+            var safeFileName = Path.GetFileName(entry.Trim());
+            if (string.IsNullOrWhiteSpace(safeFileName)) return;
+
+            var baseUri = new Uri(ftpBaseUrl.EndsWith("/") ? ftpBaseUrl : ftpBaseUrl + "/");
+            var fileUri = new Uri(baseUri, entry.Trim());
+
+            var cacheDir = GetCacheDirectory(ftpBaseUrl.Replace("ftp://cercleroyalescrimetournaisien.be",""));
+            var finalPath = Path.Combine(cacheDir, entry);
+            var tempPath = finalPath + ".tmp";
+
+            // Déjà présent et non vide : on ne retélécharge pas
+            if (File.Exists(finalPath) && new FileInfo(finalPath).Length > 0)
+            {
+                return;
+            }
+
+            try
+            {
+                using (var fileStream = new FileStream(
+                    tempPath,
+                    FileMode.Create,
+                    FileAccess.Write,
+                    FileShare.None,
+                    bufferSize: 262144,
+                    useAsync: false))
+                {
+                    GetFile(fileUri, fileStream);
+                }
+
+                if (File.Exists(finalPath))
+                {
+                    File.Delete(finalPath);
+                }
+                File.Move(tempPath, finalPath);
+            }
+            catch
+            {
+                if (File.Exists(tempPath))
+                {
+                    try { File.Delete(tempPath); } catch { }
+                }
+                throw;
+            }
+        }
+        private string GetCacheDirectory(string ftpBaseUrl)
+        {
+            var mapped = System.Web.Hosting.HostingEnvironment.MapPath("~/App_Data/ftp-cache/" + ftpBaseUrl);
+            if (string.IsNullOrWhiteSpace(mapped))
+            {
+                mapped = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "App_Data", "ftp-cache");
+            }
+
+            Directory.CreateDirectory(mapped);
+            return mapped;
         }
         private List<Fichier> GetListDesFichiersPersonnels(TableListeTireursData tireurSelectionne)
         {
@@ -112,6 +186,11 @@ namespace CercleRoyalEscrimeTournaisien.Mappers
                 {
                     Uri itemUri = new Uri(ftpServerTireur + entry);
 
+                    Task.Run(() =>
+                    {
+                            CopyToServerInternal(ftpServerTireur, entry);
+                    });
+
                     string rawName = Path.GetFileName(itemUri.AbsolutePath);
                     string fileName = Uri.UnescapeDataString(rawName ?? string.Empty);
                     string ext = Path.GetExtension(fileName);
@@ -119,11 +198,13 @@ namespace CercleRoyalEscrimeTournaisien.Mappers
 
                     if (ext != ".srt")
                     {
+                        var mapped = System.Web.Hosting.HostingEnvironment.MapPath("~/App_Data/ftp-cache/" + ftpServerTireur.Replace("ftp://cercleroyalescrimetournaisien.be", ""));
+
                         listDesFichiersGenerauxPourTireurSelectionne.Add(new Fichier()
                         {
                             GuidId = Guid.NewGuid(),
                             NomFichier = entry,
-                            Url1Fichier = itemUri,
+                            Url1Fichier = new Uri(mapped + entry),
                             Url2Fichier = null,
                             NomFichierWithoutExtension = nomFichierWithoutExtension,
                             Date = GetDateFile(itemUri)
@@ -142,9 +223,11 @@ namespace CercleRoyalEscrimeTournaisien.Mappers
 
                     if (ext == ".srt")
                     {
+                        var mapped = System.Web.Hosting.HostingEnvironment.MapPath("~/App_Data/ftp-cache/" + ftpServerTireur.Replace("ftp://cercleroyalescrimetournaisien.be", ""));
+
                         listDesFichiersGenerauxPourTireurSelectionne
                             .FirstOrDefault(x => x.NomFichierWithoutExtension == nomFichierWithoutExtension)
-                            .Url2Fichier = itemUri;
+                            .Url2Fichier = new Uri(mapped + entry);
                     }
                 }
 
@@ -168,19 +251,5 @@ namespace CercleRoyalEscrimeTournaisien.Mappers
             var resp = (FtpWebResponse)req.GetResponse();
             return resp.LastModified;
         }
-
-
     }
 }
-
-public class FtpFileDownload
-{
-    public FtpFileDownload(MemoryStream stream, string fileName)
-    {
-        Stream = stream;
-        FileName = fileName;
-    }
-    public MemoryStream Stream { get; }
-    public string FileName { get; }
-}
-

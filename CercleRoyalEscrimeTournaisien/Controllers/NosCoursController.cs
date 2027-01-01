@@ -1,11 +1,8 @@
-﻿using CercleRoyalEscrimeTournaisien.Mappers;
-using CercleRoyalEscrimeTournaisien.Models;
+﻿using CercleRoyalEscrimeTournaisien.Models;
 using System;
 using System.Collections.Generic;
-using System.Data.OleDb;
-using System.Globalization;
+using System.IO;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 using System.Web.UI;
 
@@ -20,72 +17,40 @@ namespace CercleRoyalEscrimeTournaisien
         public ActionResult Index()
         {
             return View(new AddUrlToDBModel(Server));
-        }
-
-        [HttpPost]
-        public ActionResult SaveUrl(string sujet, string date, string url1, string url2, string forWhoBelongVideoSelected)
+        }        
+        
+        public ActionResult CheckPdf(string guidId, bool fileSrt = false)
         {
-            string dateOutput = string.Empty;
+            var listDesFichiersPourTireurSelectionne = this.GetValueStartsWith<List<Fichier>>("GetListDesFichiersPourTireurSelectionne");
+            var fichier = listDesFichiersPourTireurSelectionne?.FirstOrDefault(x => x.GuidId.ToString() == guidId);
+            var fileUrl = fileSrt ? fichier?.Url2Fichier : fichier?.Url1Fichier;
+            var fileName = (Path.GetFileName(fileUrl.AbsolutePath)).Replace("\"", "_");
 
-            var path = Server.MapPath("/App_Data/NosCours.accdb");
-            string ConnectionString = "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" + path + ";Persist Security Info=True";
+            string localPath = fileUrl.IsFile ? fileUrl.LocalPath : fileUrl.ToString();
 
-            string mySelectQuery = "INSERT INTO TableNosCours ([Sujet], [Date], [Url1], [Url2], [ForWhoBelongVideo])" +
-                 " Values (@param1, @param2,@param3, @param4, @param5)";
+            localPath = Uri.UnescapeDataString(localPath);
 
-            if (DateTime.TryParseExact(date, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime dateInput))
-            {
-                dateOutput = dateInput.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture);
-            }
-
-            using (var conn = new OleDbConnection(ConnectionString))
-            {
-                conn.Open();
-                using (var cmd = new OleDbCommand(mySelectQuery, conn))
-                {
-                    cmd.Parameters.AddWithValue("@param1", sujet);
-                    cmd.Parameters.AddWithValue("@param2", dateOutput);
-                    cmd.Parameters.AddWithValue("@param3", url1);
-                    cmd.Parameters.AddWithValue("@param3", url2);
-                    cmd.Parameters.AddWithValue("@param5", forWhoBelongVideoSelected);
-
-                    using (var reader = cmd.ExecuteReader())
-                    {
-
-                    }
-                }
-            }
-
-            return Json(new { Success = true });
+            return Json(new { success = System.IO.File.Exists(localPath) }, JsonRequestBehavior.AllowGet);           
         }
-
         public ActionResult VoirPdf(string guidId, bool fileSrt = false)
         {
-            List<Fichier> listDesFichiersPourTireurSelectionne = this.GetValueStartsWith<List<Fichier>>("GetListDesFichiersPourTireurSelectionne");
+            var listDesFichiersPourTireurSelectionne = this.GetValueStartsWith<List<Fichier>>("GetListDesFichiersPourTireurSelectionne");
+            var fichier = listDesFichiersPourTireurSelectionne?.FirstOrDefault(x => x.GuidId.ToString() == guidId);
+            var fileUrl = fileSrt ? fichier?.Url2Fichier : fichier?.Url1Fichier;
+            var fileName = (Path.GetFileName(fileUrl.AbsolutePath)).Replace("\"", "_");
 
-            Uri fileUrl;
-            if (fileSrt)
+            string localPath = fileUrl.IsFile ? fileUrl.LocalPath : fileUrl.ToString();
+
+            localPath = Uri.UnescapeDataString(localPath);
+
+            if (!System.IO.File.Exists(localPath))
             {
-                fileUrl = listDesFichiersPourTireurSelectionne.FirstOrDefault(x => x.GuidId.ToString() == guidId).Url2Fichier;
+                Response.StatusCode = 204;
+                return new HttpStatusCodeResult(204, "Fichier introuvable.");
             }
-            else
-            {
-                fileUrl = listDesFichiersPourTireurSelectionne.FirstOrDefault(x => x.GuidId.ToString() == guidId).Url1Fichier;
-            }
 
-            NosCoursDBMapper nosCoursDBMapper = new NosCoursDBMapper();
-            var download = nosCoursDBMapper.GetFile(fileUrl);
-
-            var cookie = new HttpCookie("pdf_dl_" + guidId, "done")
-            {
-                Path = "/",
-                HttpOnly = false, // doit être lisible par JS
-                Expires = DateTime.UtcNow.AddMinutes(5)
-            };
-            Response.Cookies.Add(cookie);
-
-            return File(download.Stream.ToArray(), "application/octet-stream", download.FileName);
-        }
+            return File(fileUrl.LocalPath, "application/octet-stream", fileName);
+        }   
 
         private T GetValueStartsWith<T>(string key)
         {

@@ -10,10 +10,10 @@ namespace CercleRoyalEscrimeTournaisien.Models
     public class AddUrlToDBModel
     {
         private string period2026_2027 = "2026-2027";
-        private HttpServerUtilityBase _serverTmp { get; set; }
+        private HttpServerUtilityBase ServerTmp { get; set; }
         public AddUrlToDBModel(HttpServerUtilityBase serverTmp)
         {
-            this._serverTmp = serverTmp;
+            this.ServerTmp = serverTmp;
         }
         public string Url1 { get; set; }
         public string Url2 { get; set; }
@@ -25,12 +25,11 @@ namespace CercleRoyalEscrimeTournaisien.Models
             get
             {
                 BaseDeDonnéesMapper baseDeDonnéesMapper = new BaseDeDonnéesMapper();
-                List<TableListeTireursData> tableTireurs = baseDeDonnéesMapper.GetTableListeTireursData(_serverTmp, period2026_2027, true);
+                List<TableListeTireursData> tableTireurs = baseDeDonnéesMapper.GetTableListeTireursData(ServerTmp, period2026_2027, true);
 
                 tableTireurs.Insert(0, new TableListeTireursData
                 {
                     GuidTireur = GuidConstantes.GuidAllTireurNosCours.ToString(),
-                    Prenom = "",
                     Nom = "Pour tous les tireurs"
                 });
 

@@ -7,10 +7,7 @@ namespace CercleRoyalEscrimeTournaisien
 {
     [Serializable]
     public class NosCoursTireurSelectionneModel
-    {
-        public NosCoursTireurSelectionneModel()
-        {
-        }
+    {      
         public Categorie Categorie
         {
             get { return ListGuidTireur.SearchCategorie(Convert.ToDateTime(TireurSelectionne?.Birthdate).Year); }

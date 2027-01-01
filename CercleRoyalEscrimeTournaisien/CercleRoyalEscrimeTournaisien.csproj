@@ -260,6 +260,7 @@
     <Compile Include="GestionClubClass\Paiements_2025_2026.cs" />
     <Compile Include="Mappers\NosCoursDBMapper.cs" />
     <Compile Include="Mappers\BaseDeDonnéesMapper.cs" />
+    <Compile Include="Models\FtpCacheCleaner.cs" />
     <Compile Include="Models\ListeDesClassesForPoule.cs" />
     <Compile Include="Models\AddUrlModel.cs" />
     <Compile Include="Models\MyRequestToModifierUnTireur.cs" />

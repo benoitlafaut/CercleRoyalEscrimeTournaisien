@@ -5,6 +5,12 @@ namespace CercleRoyalEscrimeTournaisien
     [Serializable]
     public class TableListeTireursData
     {
+        public TableListeTireursData()
+        {
+            Prenom = string.Empty;
+            Nom = string.Empty;
+        }
+
         public string Periode { get; set; }
         public string GuidTireur { get; set; }
         public int Index { get; set; }
