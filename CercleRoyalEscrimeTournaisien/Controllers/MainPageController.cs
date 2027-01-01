@@ -344,7 +344,15 @@ namespace CercleRoyalEscrimeTournaisien
         public JsonResult NosCoursParTireurLoginButtonSuivant(string userNameSelectionne, string passwordSelectionne)
         {
             string[] nomAndPrenom = userNameSelectionne.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-
+           
+            if (nomAndPrenom.Length == 3)
+            {
+                nomAndPrenom = new[]
+                    {
+                        nomAndPrenom[0],
+                        nomAndPrenom[1] + " " + nomAndPrenom[2]
+                    };
+            }
 
             string period2026_2027 = "2026-2027";
 
